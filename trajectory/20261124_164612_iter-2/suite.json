@@ -1,0 +1,865 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "id": "legacy-tail",
+      "tokens": 3,
+      "profile": 0,
+      "mhc_scale": [
+        0.5,
+        -0.75,
+        1.25
+      ],
+      "mhc_base": [
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625,
+        0.125,
+        0.1875,
+        0.25,
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625,
+        0.125,
+        0.1875,
+        0.25,
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625
+      ],
+      "baseline_ticks": 13071000,
+      "candidate_ticks": 9606000,
+      "baseline_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.006046,
+          "state_sync_ms": 0.007402,
+          "rng_capture_ms": 5.325296,
+          "input_isolation_ms": 0.178466,
+          "reference_ms": 0.201562,
+          "candidate_ms": 0.000871,
+          "oracle_ms": 0.640063,
+          "cleanup_ms": 0.116817,
+          "total_ms": 6.753163
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      },
+      "candidate_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.000633,
+          "state_sync_ms": 0.002108,
+          "rng_capture_ms": 0.118202,
+          "input_isolation_ms": 0.063103,
+          "reference_ms": 0.040908,
+          "candidate_ms": 0.000485,
+          "oracle_ms": 0.281449,
+          "cleanup_ms": 0.114056,
+          "total_ms": 0.841349
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      }
+    },
+    {
+      "id": "single-token",
+      "tokens": 1,
+      "profile": 1,
+      "mhc_scale": [
+        0.5,
+        -0.75,
+        1.25
+      ],
+      "mhc_base": [
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625,
+        0.125,
+        0.1875,
+        0.25,
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625,
+        0.125,
+        0.1875,
+        0.25,
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625
+      ],
+      "baseline_ticks": 5674000,
+      "candidate_ticks": 5674000,
+      "baseline_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.002523,
+          "state_sync_ms": 0.00385,
+          "rng_capture_ms": 0.220423,
+          "input_isolation_ms": 0.123011,
+          "reference_ms": 0.10799,
+          "candidate_ms": 0.000693,
+          "oracle_ms": 0.550924,
+          "cleanup_ms": 0.122764,
+          "total_ms": 1.380883
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      },
+      "candidate_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.000634,
+          "state_sync_ms": 0.001801,
+          "rng_capture_ms": 0.123991,
+          "input_isolation_ms": 0.06257,
+          "reference_ms": 0.040987,
+          "candidate_ms": 0.000515,
+          "oracle_ms": 0.302566,
+          "cleanup_ms": 0.121814,
+          "total_ms": 0.885987
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      }
+    },
+    {
+      "id": "single-block",
+      "tokens": 2,
+      "profile": 1,
+      "mhc_scale": [
+        0.5,
+        -0.75,
+        1.25
+      ],
+      "mhc_base": [
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625,
+        0.125,
+        0.1875,
+        0.25,
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625,
+        0.125,
+        0.1875,
+        0.25,
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625
+      ],
+      "baseline_ticks": 7054000,
+      "candidate_ticks": 7053000,
+      "baseline_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.001949,
+          "state_sync_ms": 0.003622,
+          "rng_capture_ms": 0.19421,
+          "input_isolation_ms": 0.119657,
+          "reference_ms": 0.10896,
+          "candidate_ms": 0.00093,
+          "oracle_ms": 0.356952,
+          "cleanup_ms": 0.115857,
+          "total_ms": 1.217053
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      },
+      "candidate_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.000584,
+          "state_sync_ms": 0.001574,
+          "rng_capture_ms": 0.12595,
+          "input_isolation_ms": 0.062114,
+          "reference_ms": 0.041333,
+          "candidate_ms": 0.000604,
+          "oracle_ms": 0.254712,
+          "cleanup_ms": 0.113413,
+          "total_ms": 0.828029
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      }
+    },
+    {
+      "id": "multi-block",
+      "tokens": 8,
+      "profile": 1,
+      "mhc_scale": [
+        0.5,
+        -0.75,
+        1.25
+      ],
+      "mhc_base": [
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625,
+        0.125,
+        0.1875,
+        0.25,
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625,
+        0.125,
+        0.1875,
+        0.25,
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625
+      ],
+      "baseline_ticks": 29858000,
+      "candidate_ticks": 22928000,
+      "baseline_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.002681,
+          "state_sync_ms": 0.003562,
+          "rng_capture_ms": 0.199108,
+          "input_isolation_ms": 0.111503,
+          "reference_ms": 0.100786,
+          "candidate_ms": 0.000643,
+          "oracle_ms": 0.349352,
+          "cleanup_ms": 0.11462,
+          "total_ms": 1.126756
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      },
+      "candidate_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.000683,
+          "state_sync_ms": 0.001573,
+          "rng_capture_ms": 0.123684,
+          "input_isolation_ms": 0.061451,
+          "reference_ms": 0.040265,
+          "candidate_ms": 0.000515,
+          "oracle_ms": 0.247507,
+          "cleanup_ms": 0.11175,
+          "total_ms": 0.812345
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      }
+    },
+    {
+      "id": "large-values-tail",
+      "tokens": 9,
+      "profile": 2,
+      "mhc_scale": [
+        0.5,
+        -0.75,
+        1.25
+      ],
+      "mhc_base": [
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625,
+        0.125,
+        0.1875,
+        0.25,
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625,
+        0.125,
+        0.1875,
+        0.25,
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625
+      ],
+      "baseline_ticks": 32273000,
+      "candidate_ticks": 26821000,
+      "baseline_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.002048,
+          "state_sync_ms": 0.003513,
+          "rng_capture_ms": 0.196604,
+          "input_isolation_ms": 0.11187,
+          "reference_ms": 0.10132,
+          "candidate_ms": 0.000614,
+          "oracle_ms": 0.381671,
+          "cleanup_ms": 0.120706,
+          "total_ms": 1.170969
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      },
+      "candidate_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.000564,
+          "state_sync_ms": 0.001454,
+          "rng_capture_ms": 0.122794,
+          "input_isolation_ms": 0.06252,
+          "reference_ms": 0.04167,
+          "candidate_ms": 0.000495,
+          "oracle_ms": 0.256819,
+          "cleanup_ms": 0.114215,
+          "total_ms": 0.826624
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      }
+    },
+    {
+      "id": "large-values-full",
+      "tokens": 16,
+      "profile": 2,
+      "mhc_scale": [
+        0.5,
+        -0.75,
+        1.25
+      ],
+      "mhc_base": [
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625,
+        0.125,
+        0.1875,
+        0.25,
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625,
+        0.125,
+        0.1875,
+        0.25,
+        -0.25,
+        -0.1875,
+        -0.125,
+        -0.0625,
+        0.0,
+        0.0625
+      ],
+      "baseline_ticks": 54756000,
+      "candidate_ticks": 43852000,
+      "baseline_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.002372,
+          "state_sync_ms": 0.003361,
+          "rng_capture_ms": 0.197481,
+          "input_isolation_ms": 0.123254,
+          "reference_ms": 0.118313,
+          "candidate_ms": 0.000672,
+          "oracle_ms": 0.415528,
+          "cleanup_ms": 0.125428,
+          "total_ms": 1.312194
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      },
+      "candidate_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.000574,
+          "state_sync_ms": 0.00163,
+          "rng_capture_ms": 0.124173,
+          "input_isolation_ms": 0.062615,
+          "reference_ms": 0.043048,
+          "candidate_ms": 0.000474,
+          "oracle_ms": 0.258821,
+          "cleanup_ms": 0.115161,
+          "total_ms": 0.835484
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      }
+    },
+    {
+      "id": "four-tokens-zero-pre-scale",
+      "tokens": 4,
+      "profile": 3,
+      "mhc_scale": [
+        0.0,
+        1.0,
+        -0.5
+      ],
+      "mhc_base": [
+        -2.25,
+        -1.0,
+        0.25,
+        1.5,
+        2.75,
+        -2.25,
+        -1.0,
+        0.25,
+        1.5,
+        2.75,
+        -2.25,
+        -1.0,
+        0.25,
+        1.5,
+        2.75,
+        -2.25,
+        -1.0,
+        0.25,
+        1.5,
+        2.75,
+        -2.25,
+        -1.0,
+        0.25,
+        1.5
+      ],
+      "baseline_ticks": 15052000,
+      "candidate_ticks": 11587000,
+      "baseline_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.002323,
+          "state_sync_ms": 0.004239,
+          "rng_capture_ms": 0.19672,
+          "input_isolation_ms": 0.11681,
+          "reference_ms": 0.134135,
+          "candidate_ms": 0.000988,
+          "oracle_ms": 0.34984,
+          "cleanup_ms": 0.113708,
+          "total_ms": 1.172574
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      },
+      "candidate_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.000642,
+          "state_sync_ms": 0.001453,
+          "rng_capture_ms": 0.118481,
+          "input_isolation_ms": 0.059759,
+          "reference_ms": 0.041091,
+          "candidate_ms": 0.000445,
+          "oracle_ms": 0.241715,
+          "cleanup_ms": 0.110071,
+          "total_ms": 0.792514
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      }
+    },
+    {
+      "id": "five-tokens-zero-post-scale",
+      "tokens": 5,
+      "profile": 4,
+      "mhc_scale": [
+        -1.0,
+        0.0,
+        2.0
+      ],
+      "mhc_base": [
+        -2.0,
+        -0.5,
+        1.0,
+        2.5,
+        -2.25,
+        -0.75,
+        0.75,
+        2.25,
+        -2.5,
+        -1.0,
+        0.5,
+        2.0,
+        -2.75,
+        -1.25,
+        0.25,
+        1.75,
+        -3.0,
+        -1.5,
+        0.0,
+        1.5,
+        3.0,
+        -1.75,
+        -0.25,
+        1.25
+      ],
+      "baseline_ticks": 18649000,
+      "candidate_ticks": 15923000,
+      "baseline_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.002648,
+          "state_sync_ms": 0.003923,
+          "rng_capture_ms": 0.198845,
+          "input_isolation_ms": 0.114805,
+          "reference_ms": 0.106533,
+          "candidate_ms": 0.000702,
+          "oracle_ms": 0.395684,
+          "cleanup_ms": 0.12275,
+          "total_ms": 1.196984
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      },
+      "candidate_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.000623,
+          "state_sync_ms": 0.001443,
+          "rng_capture_ms": 0.12531,
+          "input_isolation_ms": 0.059848,
+          "reference_ms": 0.040834,
+          "candidate_ms": 0.000434,
+          "oracle_ms": 0.255461,
+          "cleanup_ms": 0.113421,
+          "total_ms": 0.81984
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      }
+    },
+    {
+      "id": "six-tokens-zero-comb-scale",
+      "tokens": 6,
+      "profile": 5,
+      "mhc_scale": [
+        2.0,
+        -2.0,
+        0.0
+      ],
+      "mhc_base": [
+        -1.75,
+        0.0,
+        1.75,
+        -2.75,
+        -1.0,
+        0.75,
+        2.5,
+        -2.0,
+        -0.25,
+        1.5,
+        -3.0,
+        -1.25,
+        0.5,
+        2.25,
+        -2.25,
+        -0.5,
+        1.25,
+        3.0,
+        -1.5,
+        0.25,
+        2.0,
+        -2.5,
+        -0.75,
+        1.0
+      ],
+      "baseline_ticks": 20662000,
+      "candidate_ticks": 17935000,
+      "baseline_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.002707,
+          "state_sync_ms": 0.003567,
+          "rng_capture_ms": 0.194931,
+          "input_isolation_ms": 0.121179,
+          "reference_ms": 0.1438,
+          "candidate_ms": 0.001127,
+          "oracle_ms": 0.373863,
+          "cleanup_ms": 0.120259,
+          "total_ms": 1.231869
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      },
+      "candidate_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.000652,
+          "state_sync_ms": 0.001828,
+          "rng_capture_ms": 0.123877,
+          "input_isolation_ms": 0.067092,
+          "reference_ms": 0.047871,
+          "candidate_ms": 0.000919,
+          "oracle_ms": 0.265493,
+          "cleanup_ms": 0.116554,
+          "total_ms": 0.931719
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      }
+    },
+    {
+      "id": "seven-tokens-mixed-scales",
+      "tokens": 7,
+      "profile": 6,
+      "mhc_scale": [
+        -0.25,
+        1.5,
+        -2.0
+      ],
+      "mhc_base": [
+        -1.5,
+        0.5,
+        2.5,
+        -1.75,
+        0.25,
+        2.25,
+        -2.0,
+        0.0,
+        2.0,
+        -2.25,
+        -0.25,
+        1.75,
+        -2.5,
+        -0.5,
+        1.5,
+        -2.75,
+        -0.75,
+        1.25,
+        -3.0,
+        -1.0,
+        1.0,
+        3.0,
+        -1.25,
+        0.75
+      ],
+      "baseline_ticks": 25463000,
+      "candidate_ticks": 20011000,
+      "baseline_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.002767,
+          "state_sync_ms": 0.003508,
+          "rng_capture_ms": 0.198015,
+          "input_isolation_ms": 0.1152,
+          "reference_ms": 0.110941,
+          "candidate_ms": 0.000573,
+          "oracle_ms": 0.447478,
+          "cleanup_ms": 0.122681,
+          "total_ms": 1.25366
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      },
+      "candidate_oracle": {
+        "status": "pass",
+        "reason": "all 7 compared output leaf/leaves agree",
+        "timings_ms": {
+          "state_snapshot_ms": 0.000593,
+          "state_sync_ms": 0.001601,
+          "rng_capture_ms": 0.123214,
+          "input_isolation_ms": 0.062497,
+          "reference_ms": 0.043019,
+          "candidate_ms": 0.00084,
+          "oracle_ms": 0.256806,
+          "cleanup_ms": 0.110239,
+          "total_ms": 0.868649
+        },
+        "oracle": {
+          "status": "pass",
+          "compared_leaves": 7,
+          "reason": "all 7 compared output leaf/leaves agree",
+          "mismatches": []
+        },
+        "errors": [],
+        "reference_invocations": 1,
+        "candidate_invocations": 1
+      }
+    }
+  ]
+}
