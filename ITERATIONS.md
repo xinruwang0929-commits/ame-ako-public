@@ -39,6 +39,7 @@ seven-tokens-mixed-scales(7). Numbers in parentheses are token counts.
 | 1 | Variant 2: 2-token blocking + tile reuse | 201,794,000 | -9.31% | improved (2 single-block cases regress) |
 | 2 | Variant 3: 4-token blocking, original tile access | 181,390,000 | -18.48% | improved (no per-case regression) |
 | 3 | Variant 4: 4-token blocking + tile reuse | 174,566,000 | -21.55% | improved (2 single-block cases regress); fastest of the four |
+| 4 | Local change 1: variant 4 + AME sigmoid | 84,030,000 | -62.24% | improved (no per-case regression) |
 
 ## Iterations
 
@@ -93,3 +94,17 @@ seven-tokens-mixed-scales(7). Numbers in parentheses are token counts.
   - Per-case regressions vs base: single-token (1 token) +173,000 (+3.05%); single-block (2 tokens) +969,000 (+13.74%)
 - **Analysis:** Fastest of the four variants. The two factors are sub-additive: blocking alone gives -18.48%, reuse alone -9.31%, together -21.55% instead of -27.79%. On top of 4-token blocking, reuse is worth another 3.76% (181,390,000 to 174,566,000); on top of reuse, blocking is worth 13.49% (201,794,000 to 174,566,000). The single-block cases regress for the same reason as in iter-1 (one extra packing loop per group, nothing to amortize), so here blocking is the larger and safer factor and reuse is the smaller one that costs on very short inputs.
 - **Next:** Two local changes on top of this candidate (the fastest passing one), each run on all ten cases.
+
+### Iter 4 — Local change 1: sigmoid computed on the tile with AME elementwise ops
+
+- **Hypothesis:** After iter 3, `expf` is the largest region: 43.4% of ticks on the seven-token case (56 calls, about 152 cycles each including the two-cycle fetch penalty), and the scalar sigmoid epilogue is another part of the 22.9% epilogue region. The scale of the improvement is the same for every token count, so the two single-block cases that regressed in iter 1 and iter 3 should recover here.
+- **Changes:** `solution/pre_split_mixes.4tok_reuse_amesig.mlir`, iter 3's candidate plus one local change in the sigmoid path. Groups 0 and 1 no longer call `expf` per element. The sigmoid is computed on the whole tile: `t = mmul.ew(z, -log2 e)`, `e = mexp2.ew(t)`, `d = madd.ew(e, 1)`, `s = mrec.ew(d)`, then `mss.rm` and a scalar copy of the valid rows; pre's `+ epsilon` and post's `x 2` are applied in that scalar copy. Two constant tiles (`-log2 e`, `1.0`) are packed and loaded once per call. Every sigmoid step uses the previous result as its type seed and that result has no later use, so the backend updates one matrix register in place. Blocking, tile reuse and the comb path are unchanged from iter 3.
+- **Numerics (checked before spending the attempt):** this is the only candidate whose outputs are not bit-identical to the original. The simulator evaluates `mexp2.ew` as `std::exp2` and `mrec.ew` as `1.0L / av` in `long double`, then rounds to FP32 (ztt_arith.isa:1758-1764). An offline emulation of the whole path over the ten cases' inputs, compared with the validator's torch reference, gave a maximum `|error| / tolerance` of 0.0132 (largest absolute error 2.38e-7), against the unchanged tolerance `rtol=1e-5, atol=1e-6`.
+- **Bench** (`scripts/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
+  - Candidate: solution/pre_split_mixes.4tok_reuse_amesig.mlir
+  - Exit code 0 / `CORRECT=True` / ten-case MutaKernel: 10 of 10 pass
+  - kernel_ticks per case: legacy-tail: 5683000; single-token: 4579000; single-block: 4583000; multi-block: 10241000; large-values-tail: 11441000; large-values-full: 16521000; four-tokens-zero-pre-scale: 6241000; five-tokens-zero-post-scale: 7777000; six-tokens-zero-comb-scale: 8247000; seven-tokens-mixed-scales: 8717000
+  - Total ticks: 84,030,000 (vs base 222,512,000: -62.24%; vs iter 3: -51.85%)
+  - Per-case regressions vs base: none (every case improves, from -19.30% on single-token to -69.83% on large-values-full)
+- **Analysis:** All ten cases pass under the unchanged correctness check. A side effect accounts for part of the gain: with no call left in the kernel, the backend keeps the reused tiles and the constant tiles in matrix registers for the whole call instead of spilling them to the stack and reloading per block, so the per-block AME section drops from about 36 to about 24 instructions. The single-block cases now beat the original (-19.30% and -35.03%), which removes the regression that tile reuse introduced in iter 1 and iter 3.
+- **Next:** Local change 2 on top of this candidate: for full blocks, read the input tile with `mls.st` and write the comb tile with `mss.st` directly in the original matrices, keeping the scalar path for tail blocks.
