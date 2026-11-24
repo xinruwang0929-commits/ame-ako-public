@@ -40,6 +40,7 @@ seven-tokens-mixed-scales(7). Numbers in parentheses are token counts.
 | 2 | Variant 3: 4-token blocking, original tile access | 181,390,000 | -18.48% | improved (no per-case regression) |
 | 3 | Variant 4: 4-token blocking + tile reuse | 174,566,000 | -21.55% | improved (2 single-block cases regress); fastest of the four |
 | 4 | Local change 1: variant 4 + AME sigmoid | 84,030,000 | -62.24% | improved (no per-case regression) |
+| 5 | Local change 2: full blocks access the matrices directly with AME | 44,620,000 | -79.95% | improved vs base (single-block +9.99% vs iter 4) |
 
 ## Iterations
 
@@ -108,3 +109,18 @@ seven-tokens-mixed-scales(7). Numbers in parentheses are token counts.
   - Per-case regressions vs base: none (every case improves, from -19.30% on single-token to -69.83% on large-values-full)
 - **Analysis:** All ten cases pass under the unchanged correctness check. A side effect accounts for part of the gain: with no call left in the kernel, the backend keeps the reused tiles and the constant tiles in matrix registers for the whole call instead of spilling them to the stack and reloading per block, so the per-block AME section drops from about 36 to about 24 instructions. The single-block cases now beat the original (-19.30% and -35.03%), which removes the regression that tile reuse introduced in iter 1 and iter 3.
 - **Next:** Local change 2 on top of this candidate: for full blocks, read the input tile with `mls.st` and write the comb tile with `mss.st` directly in the original matrices, keeping the scalar path for tail blocks.
+
+### Iter 5 — Local change 2: full blocks read and write the original matrices directly with AME memory ops
+
+- **Hypothesis:** After iter 4 the AME section is only 5% of ticks. 89% is scalar staging: input-tile packing 42.4%, the scalar copy of results 29.2%, scale/bias packing 17.4% (seven-token case). For a full block the tiles line up with the matrices: 4 input rows of 4 floats at a 96-byte stride, comb rows at 64 bytes, and pre/post rows as 16 contiguous floats. AME memory ops can move all of them directly, with no scalar staging.
+- **Changes:** `solution/pre_split_mixes.4tok_reuse_amesig_direct.mlir`, iter 4's candidate plus one local change in the block body, which now branches on `valid == 4`. Full blocks: `mls.st` loads the input tile from x (stride 96), `mmul.ew` and `madd.ew` update it in place; comb groups store with `mss.st` (stride 64); sigmoid groups compute the sigmoid on the tile, add epsilon (`madd.ew` with an epsilon tile) or double it (`madd.ew` s + s), and store with `mss.rm` straight into pre/post. Addresses come from `memref.extract_aligned_pointer_as_index` on the input and output memrefs (the driver passes offset 0). Tail blocks (1, 2 or 3 tokens left) keep the iter-4 scalar path, so nothing outside the valid rows is read or written. Everything else is unchanged from iter 4.
+- **Constraints checked before the attempt (compile-only):** Type: every tile carries the FP32 RNE descriptor and each op takes the previous result as its seed. Layout: `mls.st`/`mss.st` move `len` = 4 segments of 64 bytes at `base + segment x stride` (ztt_mem.isa:296-470), so tile row r, column c is x[start+r][base+c]; base addresses only need 4-byte alignment. Lifetime: no tile crosses an `scf.if`, and with no call in the kernel the reused and constant tiles stay in matrix registers. The disassembly shows the full-block path as `msettyp`, `mls.st (a5),t5` with t5 = 96, `mmul.ew`, `madd.ew`, then either `mss.st (a3),a5` with a5 = 64 or the four sigmoid ops and `mss.rm`.
+- **Bench** (`scripts/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
+  - Candidate: solution/pre_split_mixes.4tok_reuse_amesig_direct.mlir
+  - Exit code 0 / `CORRECT=True` / ten-case MutaKernel: 10 of 10 pass
+  - kernel_ticks per case: legacy-tail: 5351000; single-token: 4499000; single-block: 5041000; multi-block: 3079000; large-values-tail: 4963000; large-values-full: 3107000; four-tokens-zero-pre-scale: 2662000; five-tokens-zero-post-scale: 4698000; six-tokens-zero-comb-scale: 5306000; seven-tokens-mixed-scales: 5914000
+  - Total ticks: 44,620,000 (vs base 222,512,000: -79.95%; vs iter 4: -46.90%)
+  - Per-case regressions vs base: none (from -20.71% on single-token to -94.33% on large-values-full)
+  - Per-case regressions vs iter 4 (previous candidate): single-block (2 tokens) +458,000 (+9.99%). The other nine cases improve against iter 4 as well.
+- **Analysis:** This is the lowest total of all tested candidates. The eight cases that contain at least one full block improve by 32% to 81% against iter 4, led by large-values-full (8 blocks to 4, all full). The three cases without a full block (legacy-tail, single-token, single-block) never execute the new path. The single-block case is slower than iter 4 although the tail path does the same work; the cause is examined in the notes below the iteration list.
+- **Next:** Save this candidate verbatim as `solution/pre_split_mixes.mlir` and run the full evaluation on that file.
