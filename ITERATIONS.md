@@ -199,6 +199,7 @@ Regressions against the original are in bold: the two single-block cases in both
 
 ### Caveats
 
-- From iter 4 on, the sigmoid outputs are not bit-identical to the original: the sigmoid is evaluated as 1 / (1 + 2^(-z log2 e)). All ten cases pass the unchanged MutaKernel check (`rtol=1e-5, atol=1e-6`); the largest measured deviation is 2.38e-7 absolute. comb outputs are bit-identical.
+- From iter 4 on, the sigmoid outputs are not bit-identical to the original: the sigmoid is evaluated as 1 / (1 + 2^(-z log2 e)). All ten cases pass the unchanged MutaKernel check (`rtol=1e-5, atol=1e-6`); the largest measured deviation from the reference is 2.38e-7 absolute (seven-token case, real simulator outputs; the offline bound over all ten cases is the same). In that case the comb outputs were bit-identical to the reference (112 of 112 elements).
+- iter 5 produces exactly the same outputs as iter 4. On the seven-token case, which contains a full block, `pre.hex`, `post.hex` and `comb.hex` are identical between the two candidates, so the direct `mls.st`/`mss.st`/`mss.rm` path is bit-exact with the scalar path it replaces.
 - The timing model is gem5 Atomic SE: one cycle per instruction plus a second cycle for a four-byte instruction that straddles a four-byte boundary. Memory latency, AME op latency and matrix-unit behaviour are not modeled, so this ranking does not predict timing-mode performance.
 - single-block (2 tokens) is 9.99% slower than in iter 4, for the code-layout reason given under Notes, while still 28.54% faster than the original.
