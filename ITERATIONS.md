@@ -38,6 +38,7 @@ seven-tokens-mixed-scales(7). Numbers in parentheses are token counts.
 | baseline | Unmodified copy of the original | 222,512,000 | 0.00% | baseline |
 | 1 | Variant 2: 2-token blocking + tile reuse | 201,794,000 | -9.31% | improved (2 single-block cases regress) |
 | 2 | Variant 3: 4-token blocking, original tile access | 181,390,000 | -18.48% | improved (no per-case regression) |
+| 3 | Variant 4: 4-token blocking + tile reuse | 174,566,000 | -21.55% | improved (2 single-block cases regress); fastest of the four |
 
 ## Iterations
 
@@ -79,3 +80,16 @@ seven-tokens-mixed-scales(7). Numbers in parentheses are token counts.
   - Per-case regressions vs base: none (single-token 0, single-block -1,000 which is one cycle of code-layout difference)
 - **Analysis:** Every case with at least 3 tokens improves by 13% to 27%. Cases with a single block (1 and 2 tokens) are unchanged, as expected: a 4-token block does the same work as the original 2-token block when no second block exists. The improvement tracks the reduction in the number of blocks: 16 tokens go from 8 blocks to 4 (-19.9%), 3 tokens from 2 blocks to 1 (-26.5%). Tail correctness for 1, 2 and 3 remaining tokens is covered by single-token (1), single-block (2), legacy-tail (one block of 3), five-tokens (4+1), six-tokens (4+2), seven-tokens (4+3) and large-values-tail (4+4+1); all pass.
 - **Next:** iter-3 = variant 4, 4-token blocking + tile reuse.
+
+### Iter 3 — Variant 4: 4-token blocking + tile reuse
+
+- **Hypothesis:** Both factors at once. With 4 tokens per block the reused scale and bias tiles serve twice as many tokens before the next reload, so the reuse should still help on top of the blocking, but by less than it did at 2 tokens.
+- **Changes:** `solution/pre_split_mixes.4tok_reuse.mlir`. Identical to the iter-1 candidate except for the same two constants as iter-2 (block step 2 to 4, valid-row cap 2 to 4); the disassembly differs from iter-1's in exactly those 7 constant operands.
+- **Bench** (`scripts/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
+  - Candidate: solution/pre_split_mixes.4tok_reuse.mlir
+  - Exit code 0 / `CORRECT=True` / ten-case MutaKernel: 10 of 10 pass
+  - kernel_ticks per case: legacy-tail: 9455000; single-token: 5847000; single-block: 8023000; multi-block: 20481000; large-values-tail: 25447000; large-values-full: 40933000; four-tokens-zero-pre-scale: 11279000; five-tokens-zero-post-scale: 15775000; six-tokens-zero-comb-scale: 17679000; seven-tokens-mixed-scales: 19647000
+  - Total ticks: 174,566,000 (vs base 222,512,000: -21.55%)
+  - Per-case regressions vs base: single-token (1 token) +173,000 (+3.05%); single-block (2 tokens) +969,000 (+13.74%)
+- **Analysis:** Fastest of the four variants. The two factors are sub-additive: blocking alone gives -18.48%, reuse alone -9.31%, together -21.55% instead of -27.79%. On top of 4-token blocking, reuse is worth another 3.76% (181,390,000 to 174,566,000); on top of reuse, blocking is worth 13.49% (201,794,000 to 174,566,000). The single-block cases regress for the same reason as in iter-1 (one extra packing loop per group, nothing to amortize), so here blocking is the larger and safer factor and reuse is the smaller one that costs on very short inputs.
+- **Next:** Two local changes on top of this candidate (the fastest passing one), each run on all ten cases.

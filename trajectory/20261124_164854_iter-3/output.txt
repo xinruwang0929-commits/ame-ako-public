@@ -1,0 +1,12 @@
+legacy-tail: pass/pass, 13071000 -> 9455000 ticks
+single-token: pass/pass, 5674000 -> 5847000 ticks
+single-block: pass/pass, 7054000 -> 8023000 ticks
+multi-block: pass/pass, 29858000 -> 20481000 ticks
+large-values-tail: pass/pass, 32273000 -> 25447000 ticks
+large-values-full: pass/pass, 54756000 -> 40933000 ticks
+four-tokens-zero-pre-scale: pass/pass, 15052000 -> 11279000 ticks
+five-tokens-zero-post-scale: pass/pass, 18649000 -> 15775000 ticks
+six-tokens-zero-comb-scale: pass/pass, 20662000 -> 17679000 ticks
+seven-tokens-mixed-scales: pass/pass, 25463000 -> 19647000 ticks
+CORRECT=True
+METRIC kernel_ticks=174566000
