@@ -1,0 +1,58 @@
+[
+  {
+    "id": "original",
+    "splits": 3,
+    "tokens": 3,
+    "hidden": 9,
+    "profile": 0
+  },
+  {
+    "id": "minimum",
+    "splits": 1,
+    "tokens": 1,
+    "hidden": 1,
+    "profile": 0
+  },
+  {
+    "id": "two-tokens-hidden-tail",
+    "splits": 2,
+    "tokens": 2,
+    "hidden": 3,
+    "profile": 0
+  },
+  {
+    "id": "four-tokens-hidden-aligned",
+    "splits": 4,
+    "tokens": 4,
+    "hidden": 8,
+    "profile": 0
+  },
+  {
+    "id": "five-tokens-zero-pre-scale",
+    "splits": 3,
+    "tokens": 5,
+    "hidden": 5,
+    "profile": 1
+  },
+  {
+    "id": "six-tokens-zero-post-scale",
+    "splits": 5,
+    "tokens": 6,
+    "hidden": 7,
+    "profile": 2
+  },
+  {
+    "id": "seven-tokens-hidden-tail",
+    "splits": 1,
+    "tokens": 7,
+    "hidden": 11,
+    "profile": 1
+  },
+  {
+    "id": "eight-tokens-multiple-blocks",
+    "splits": 5,
+    "tokens": 8,
+    "hidden": 16,
+    "profile": 2
+  }
+]
