@@ -93,6 +93,7 @@ report was restored by repeating the run. The latest detailed report lives at
 | baseline (rerun) | — | Unmodified original | 698,211,000 | 0.00% | baseline |
 | 1 | baseline | 2-token blocking, original tile access | 686,899,000 | -1.62% | improved (minimum +1.59%) |
 | 2 | baseline | 4-token blocking, original tile access | 677,479,000 | -2.97% | improved (minimum +1.59%); fastest blocking version |
+| 3 | iter 2 | 4-token blocking + tile reuse (scale/bias hoisted) | 674,567,000 | -3.39% | improved total by 0.43%; 4 cases regress vs iter 2 |
 
 ## Iterations
 
@@ -236,3 +237,72 @@ report was restored by repeating the run. The latest detailed report lives at
   2% of the ticks, so removing sections and zero fill cannot give more.
 - **Next:** iter-3 = tile reuse on top of this candidate (scale and bias tiles moved out
   of the token loop).
+
+### Iter 3 — Tile reuse: scale and bias tiles moved out of the token loop
+
+- **Parent:** iter-2 (`pre_big_fuse.step1_4tok.mlir`, run `iter-2`), the passing blocking
+  version with the lowest total.
+- **Hypothesis:** The scale and bias tiles depend only on the column group, not on the
+  token, yet iter-2 repacks them for every tile. Packing and loading them once per
+  group removes that work from the token loop.
+- **Changes:** `solution/pre_big_fuse/pre_big_fuse.step2_reuse.mlir`. The column-group
+  loop is now the outermost loop. Each group packs its scale and bias tile once (all 16
+  elements) and loads both with a single-use type seed. Inside the token-block loop only
+  the input tile is packed; the AME section keeps the original `%cfg` seeding and takes
+  the reused tiles as operands of `mmul.ew` and `madd.ew`. Each token keeps its own RMS
+  and split sums; with the group loop outside, the RMS is now computed inside each
+  group. `pre_apply` runs in the pre group right after the block's pre values are
+  computed, so the pre values stay in the per-row buffer.
+- **Diagnostics (not used for ranking):**
+  - Compile check through the harness pass list: all anchors present, 638 static
+    instructions in `pre_big_fuse` (iter-2: 736).
+  - Tile lifetime in `kernel.dis`: the backend spills both reused tiles to the stack
+    right after the group-level `mls.rm` (`mss.1r`) and restores a copy before each use
+    (`msettyp` + `mls.1r`, 7 instructions). Each block-level AME section is now
+    `msettyp`, two spills of the `%cfg` seed, restores of two seed copies and of the
+    scale and bias tiles, then `mls.rm`, `mmul.ew`, `madd.ew`, `mss.rm`: 6 copy
+    sequences of 7 instructions and 5 AME instructions, about 47 in place of the
+    parent's 8 sequences and 7 AME instructions (about 64).
+  - Scalar spills: stack frame 0x1f0 bytes (iter-2: 0x7f0), 19 callee-saved registers
+    saved in the prologue (iter-2: 20); no new scalar spill in the loops.
+  - Single-case pipeline runs on (3 splits, 3 tokens, hidden 9), (1, 1, 1),
+    (3, 5, hidden 5, profile 1), (1, 7, hidden 11, profile 1) and (5, 6, hidden 7,
+    profile 2): host reference passed; `post_mix`, `comb_mix` and `layer_input`
+    bit-identical to the original's.
+- **Bench** (`scripts/pre_big_fuse/validate-pre-big-fuse.py`, eight fixed cases from
+  `scripts/pre_big_fuse/cases.json`):
+  - Candidate: solution/pre_big_fuse/pre_big_fuse.step2_reuse.mlir
+  - Exit code 0 / `CORRECT=True` / eight-case MutaKernel: 8 of 8 pass
+  - kernel_ticks per case: original: 54668000; minimum: 18543000;
+    two-tokens-hidden-tail: 35566000; four-tokens-hidden-aligned: 76751000;
+    five-tokens-zero-pre-scale: 88499000; six-tokens-zero-post-scale: 111023000;
+    seven-tokens-hidden-tail: 126850000; eight-tokens-multiple-blocks: 162667000
+  - Total ticks: 674,567,000 (vs parent iter-2 677,479,000: -0.43%;
+    vs base 698,211,000: -3.39%)
+  - Per-case regressions vs parent (iter-2): minimum (1 token) +750,000 (+4.21%),
+    two-tokens-hidden-tail (2) +175,000 (+0.49%), four-tokens-hidden-aligned (4)
+    +1,151,000 (+1.52%), eight-tokens-multiple-blocks (8) +1,438,000 (+0.89%).
+    Improvements: original -1.44%, five-tokens-zero-pre-scale -2.12%,
+    six-tokens-zero-post-scale -2.66%, seven-tokens-hidden-tail -0.53%.
+  - Per-case regressions vs base: minimum (1 token) +1,029,000 (+5.88%). The other
+    seven improve: original -4.36%, two-tokens-hidden-tail -1.08%,
+    four-tokens-hidden-aligned -2.34%, five-tokens-zero-pre-scale -4.39%,
+    six-tokens-zero-post-scale -5.31%, seven-tokens-hidden-tail -4.11%,
+    eight-tokens-multiple-blocks -2.53%.
+- **Outputs:** post_mix, comb_mix and layer_input pass in all eight cases and are
+  bit-identical to the original's (diagnostic runs).
+- **Analysis:** Tile reuse is possible in this kernel and correct, but it is worth only
+  0.43% on top of the 4-token block, and four cases get slower than iter-2. It pays
+  where there are several blocks (five, six and three tokens: the scale and bias tiles
+  are packed once per group instead of once per block). It costs on the cases with a
+  single block (1, 2 and 4 tokens), which now run three separate block loops that each
+  recompute `valid`, restore the spilled tiles in every AME section, and compute every
+  token's RMS three times instead of once because the group loop is outside the block
+  loop. The eight-tokens case also regresses: with five splits the two extra RMS
+  computations cost roughly 60 cycles per token each, about as much as the packing of
+  the one extra block that the reuse saves. Small inputs do regress, as the plan
+  expected. The total is still the lowest of the passing candidates, so this is the
+  parent of iter-4.
+- **Next:** iter-4 = reload and packing optimizations on this candidate: unroll the
+  channel loop of `pre_apply` so the pre values are loaded once, restructure the split
+  sums, and use single-use seeds in the AME sections.

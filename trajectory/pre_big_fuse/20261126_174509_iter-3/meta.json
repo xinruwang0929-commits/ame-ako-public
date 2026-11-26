@@ -1,0 +1,21 @@
+{
+  "label": "iter-3",
+  "candidate": "solution/pre_big_fuse/pre_big_fuse.step2_reuse.mlir",
+  "sha256": "fa2f1a0806d1780d077dc8a6c7ae25d66233447c20923fe5c2a6f238f6f4ed66",
+  "exit_code": 0,
+  "passed": true,
+  "completed_cases": 8,
+  "total_ticks": 674567000,
+  "parent_label": "iter-2",
+  "parent_suite": "trajectory/pre_big_fuse/20261126_173025_iter-2/suite.json",
+  "vs": {
+    "parent": {
+      "ticks": 677479000,
+      "change": "-0.43%"
+    },
+    "baseline": {
+      "ticks": 698211000,
+      "change": "-3.39%"
+    }
+  }
+}
