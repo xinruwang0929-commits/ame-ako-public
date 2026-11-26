@@ -1,13 +1,13 @@
 #!/bin/bash
 # Benchmark wrapper with trajectory tracking
-# Usage: bash scripts/bench.sh <label> <candidate.mlir>
+# Usage: bash scripts/pre_split_mixes/bench.sh <label> <candidate.mlir>
 #   label      baseline | iter-N | final   (iteration labels must match iter-N)
 #   candidate  MLIR file evaluated by the user-provided validator
 set -eo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 
-LABEL="${1:?usage: bash scripts/bench.sh <label> <candidate.mlir>}"
-CANDIDATE="${2:?usage: bash scripts/bench.sh <label> <candidate.mlir>}"
+LABEL="${1:?usage: bash scripts/pre_split_mixes/bench.sh <label> <candidate.mlir>}"
+CANDIDATE="${2:?usage: bash scripts/pre_split_mixes/bench.sh <label> <candidate.mlir>}"
 # User-provided evaluation: run exactly this command, with only the candidate path substituted.
 PY=/mnt/d/01work/agent/wsl-env/.venv/bin/python
 SUITE=outputs/pre_split_mixes/comparison/suite.json
@@ -16,19 +16,19 @@ TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 # --- Bench command ---
 # Run benchmark without exiting on failure — we need trajectory even for failed runs
 set +e
-"$PY" scripts/validate-pre-split.py --candidate "$CANDIDATE" 2>&1 | tee _bench_output.txt
+"$PY" scripts/pre_split_mixes/validate-pre-split.py --candidate "$CANDIDATE" 2>&1 | tee _bench_output.txt
 BENCH_EXIT=${PIPESTATUS[0]}
 set -e
 # --- End bench command ---
 
 # --- Trajectory ---
 if [ -n "$LABEL" ]; then
-    TRAJ_DIR="trajectory/${TIMESTAMP}_${LABEL}"
+    TRAJ_DIR="trajectory/pre_split_mixes/${TIMESTAMP}_${LABEL}"
 else
-    TRAJ_DIR="trajectory/${TIMESTAMP}"
+    TRAJ_DIR="trajectory/pre_split_mixes/${TIMESTAMP}"
 fi
 mkdir -p "$TRAJ_DIR"
-cp -r solution/* "$TRAJ_DIR/"
+cp -r solution/pre_split_mixes/*.mlir "$TRAJ_DIR/"
 [ -f _bench_output.txt ] && mv _bench_output.txt "$TRAJ_DIR/output.txt"
 echo "Trajectory saved to: $TRAJ_DIR"
 
@@ -36,7 +36,7 @@ echo "Trajectory saved to: $TRAJ_DIR"
 # The next evaluation deletes and rewrites suite.json, so keep this run's copy
 # and print the per-case kernel_ticks table right away.
 [ -f "$SUITE" ] && cp "$SUITE" "$TRAJ_DIR/suite.json"
-REF_DIR=$(ls -d trajectory/*_baseline 2>/dev/null | tail -n 1 || true)
+REF_DIR=$(ls -d trajectory/pre_split_mixes/*_baseline 2>/dev/null | tail -n 1 || true)
 REF_SUITE=""
 [ -n "$REF_DIR" ] && [ -f "$REF_DIR/suite.json" ] && REF_SUITE="$REF_DIR/suite.json"
 python3 - "$CANDIDATE" "$BENCH_EXIT" "$TRAJ_DIR/suite.json" "$REF_SUITE" <<'PY_SUM'

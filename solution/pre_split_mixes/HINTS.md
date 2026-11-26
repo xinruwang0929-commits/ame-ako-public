@@ -10,7 +10,7 @@
 ## 评测契约（用户提供的评测，不增减任何参数）
 
 - 每个候选都跑完 `scripts/pre_split_mixes/cases.json` 的十组固定用例，命令固定为：
-  `/mnt/d/01work/agent/wsl-env/.venv/bin/python scripts/validate-pre-split.py --candidate solution/<候选文件>.mlir`
+  `/mnt/d/01work/agent/wsl-env/.venv/bin/python scripts/pre_split_mixes/validate-pre-split.py --candidate solution/<候选文件>.mlir`
 - 排名门槛：退出码为 0、十组 MutaKernel 全部通过、输出 `CORRECT=True`。候选无法编译、仿真或通过校验时，记录具体原因和失败用例。
 - 每次运行后立即记录各组 `kernel_ticks` 和总和，因为下一次评测会刷新 `outputs/pre_split_mixes/comparison/suite.json`。
 - 按总 ticks 从低到高排序，同时报告每组相对原始版的变化，标出任何单组退步。
@@ -26,11 +26,11 @@
 - 一次只改变一个因素，便于判断收益来自分块还是 tile 复用。
 - 检查 4-token 方案在只剩 1、2、3 个 token 时是否仍然正确；检查 tile 复用是否满足类型、布局和寄存器生命周期约束。
 - 四种方案比较完成后，可以从最快的通过版再试最多两次有明确依据的局部改动，每次仍跑完十组。
-- 最后把已测试候选中总 ticks 最低且全部通过的版本保存为 `solution/pre_split_mixes.mlir`，并对这个最终文件再跑一次完整评测。
+- 最后把已测试候选中总 ticks 最低且全部通过的版本保存为 `solution/pre_split_mixes/pre_split_mixes.mlir`，并对这个最终文件再跑一次完整评测。
 
 ## AKO4ALL 在本任务中的对应
 
 - 没有 GPU kernel，`ncu` 不适用。profile 的来源是反汇编（`kernel.dis`）和 gem5 的 `exec.log` 指令流。
 - 分支沿用用户已建好的 `opt/case-a`，不另建分支。
-- 提交时只暂存明确列出的路径：`solution/`、`ITERATIONS.md`、`HINTS.md`、`scripts/bench.sh`、本次迭代的 `trajectory/` 目录。
+- 提交时只暂存明确列出的路径：`solution/`、`ITERATIONS.md`、`HINTS.md`、`scripts/pre_split_mixes/bench.sh`、本次迭代的 `trajectory/` 目录。
 - `build/`、`outputs/`、`references/`、`kernels/`、`external/`、`scripts/` 下用户自己的文件都不暂存。

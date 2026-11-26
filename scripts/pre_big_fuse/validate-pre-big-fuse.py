@@ -13,7 +13,7 @@ import sys
 
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 KERNEL = "pre_big_fuse"
 DEFAULT = ROOT / "kernels/pre_big_fuse/pre_big_fuse.mlir"
 MUTA = ROOT / "references/mutakernel-validation"

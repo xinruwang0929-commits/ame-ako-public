@@ -9,7 +9,7 @@ wrapper to the first instruction back in main.
 From the lab root:
 
 ```bash
-/mnt/d/01work/agent/wsl-env/.venv/bin/python scripts/validate-pre-big-fuse.py \
+/mnt/d/01work/agent/wsl-env/.venv/bin/python scripts/pre_big_fuse/validate-pre-big-fuse.py \
   --candidate solution/pre_big_fuse/pre_big_fuse.base.mlir
 ```
 

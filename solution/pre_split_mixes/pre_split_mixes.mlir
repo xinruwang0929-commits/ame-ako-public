@@ -92,7 +92,7 @@ module {
     %owned = arith.cmpi ne, %bit, %zero64 : i64
     %status = scf.if %owned -> (i32) {
       // 打包三个常量 tile。每个调用只做一次，所以直接写 16 个常量下标的 store，不用循环。
-      memref.store %flog, %klog[%c0, %c0] : memref<4x4xf32>
+      memref.store %flog, %klog[%c0, %c0] : memref<4x4xf32>  //把 -log₂(e) 写入同一个 4×4 缓冲的 16 个位置
       memref.store %flog, %klog[%c0, %c1] : memref<4x4xf32>
       memref.store %flog, %klog[%c0, %c2] : memref<4x4xf32>
       memref.store %flog, %klog[%c0, %c3] : memref<4x4xf32>
@@ -108,7 +108,7 @@ module {
       memref.store %flog, %klog[%c3, %c1] : memref<4x4xf32>
       memref.store %flog, %klog[%c3, %c2] : memref<4x4xf32>
       memref.store %flog, %klog[%c3, %c3] : memref<4x4xf32>
-      memref.store %f1, %kon[%c0, %c0] : memref<4x4xf32>
+      memref.store %f1, %kon[%c0, %c0] : memref<4x4xf32>   //	同样写满 16 个位置，这次填 1.0。后面计算 sigmoid 的分母 1 + exp(...) 时使用
       memref.store %f1, %kon[%c0, %c1] : memref<4x4xf32>
       memref.store %f1, %kon[%c0, %c2] : memref<4x4xf32>
       memref.store %f1, %kon[%c0, %c3] : memref<4x4xf32>
@@ -124,7 +124,7 @@ module {
       memref.store %f1, %kon[%c3, %c1] : memref<4x4xf32>
       memref.store %f1, %kon[%c3, %c2] : memref<4x4xf32>
       memref.store %f1, %kon[%c3, %c3] : memref<4x4xf32>
-      memref.store %eps, %keps[%c0, %c0] : memref<4x4xf32>
+      memref.store %eps, %keps[%c0, %c0] : memref<4x4xf32>  //同样写满 16 个位置，这次填 epsilon，供 pre 输出使用
       memref.store %eps, %keps[%c0, %c1] : memref<4x4xf32>
       memref.store %eps, %keps[%c0, %c2] : memref<4x4xf32>
       memref.store %eps, %keps[%c0, %c3] : memref<4x4xf32>
@@ -141,9 +141,9 @@ module {
       memref.store %eps, %keps[%c3, %c2] : memref<4x4xf32>
       memref.store %eps, %keps[%c3, %c3] : memref<4x4xf32>
       // 三个常量 tile 各用一个只在此处使用的类型种子装载，之后所有组和块都复用它们。
-      %seed_klog = llvm.mlir.undef : !tile
-      %cfg_klog = ame.msettyp %seed_klog, %desc : (!tile, i64) -> !tile
-      %klog_tile = ame.mls.rm %cfg_klog, %klogp : (!tile, !llvm.ptr) -> !tile
+      %seed_klog = llvm.mlir.undef : !tile      //创建一个未定义的 !tile 种子值
+      %cfg_klog = ame.msettyp %seed_klog, %desc : (!tile, i64) -> !tile    //调用 ame.msettyp，结合种子 %seed_klog 和 i64 描述符 %desc，产出已完成类型/模式配置的 !tile 值 %cfg_klog。
+      %klog_tile = ame.mls.rm %cfg_klog, %klogp : (!tile, !llvm.ptr) -> !tile  //调用 ame.mls.rm，以 %cfg_klog 为配置、从裸指针 %klogp读取 16 个 f32 元素，得到就绪的矩阵寄存器值 %klog_tile
       %seed_kon = llvm.mlir.undef : !tile
       %cfg_kon = ame.msettyp %seed_kon, %desc : (!tile, i64) -> !tile
       %kon_tile = ame.mls.rm %cfg_kon, %konp : (!tile, !llvm.ptr) -> !tile
@@ -155,17 +155,17 @@ module {
       // Groups 0 and 1 are pre and post. Groups 2..5 cover comb.
       // 每组读 4 列。scale 下标依次为 0、1、2、2、2、2，对应 pre、post 和四组 comb。
       scf.for %group = %c0 to %c6 step %c1 {
-        %base = arith.muli %group, %c4 : index
+        %base = arith.muli %group, %c4 : index  //起始列
         %scale_idx = arith.minui %group, %c2 : index
         %factor = memref.load %scales[%scale_idx] : memref<3xf32>
         // 打包 scale 广播 tile 和 bias tile，整组只做一次：scale 的 16 个元素都是本组系数，
         // bias tile 的每一行都是本组的 4 个列偏置。
-        scf.for %r = %c0 to %c4 step %c1 {
-          scf.for %lane = %c0 to %c4 step %c1 {
-            %col = arith.addi %base, %lane : index
-            %d = memref.load %bias[%col] : memref<24xf32>
-            memref.store %factor, %s[%r, %lane] : memref<4x4xf32>
-            memref.store %d, %b[%r, %lane] : memref<4x4xf32>
+        scf.for %r = %c0 to %c4 step %c1 {   //任意行 r，对应4×4 暂存矩阵的 4 行
+          scf.for %lane = %c0 to %c4 step %c1 {   //组内列 lane(组内偏移)，对应每组里的 4 个元素
+            %col = arith.addi %base, %lane : index  //计算全局列下标 %col
+            %d = memref.load %bias[%col] : memref<24xf32>  //从一维偏置数组 %bias 的 %col 位置读取一个 f32 偏置值 %d
+            memref.store %factor, %s[%r, %lane] : memref<4x4xf32> //最终 %s 的全部 16 个元素都会是同一个 %factor
+            memref.store %d, %b[%r, %lane] : memref<4x4xf32>//%b 的每一行（%r = 0..3）都会填入相同的 4 个列偏置，形成一个 4×4 的偏置矩阵块。
           }
         }
         // 两个复用的 tile 各用一个只在此处使用的类型种子装载，后端不需要为种子做 tile 拷贝。
@@ -180,20 +180,20 @@ module {
         %sigmoid_group = arith.cmpi ult, %group, %c2 : index
         %is_pre = arith.cmpi eq, %group, %c0 : index
         // 本组的列起点在输入矩阵和 comb 输出中的字节偏移，组内所有块共用。
-        %xcol = arith.muli %base, %c4 : index
-        %xgroup = arith.addi %xi, %xcol : index
-        %comb_group = arith.subi %group, %c2 : index
-        %comb_base = arith.muli %comb_group, %c4 : index
-        %comb_col = arith.muli %comb_base, %c4 : index
-        %combgroup = arith.addi %combi, %comb_col : index
+        %xcol = arith.muli %base, %c4 : index    //当前组第 0 行在输入矩阵 %x 里的列字节偏移 %xcol
+        %xgroup = arith.addi %xi, %xcol : index  //当前组在 %x 中第 0 行的起始字节地址 %xgroup
+        %comb_group = arith.subi %group, %c2 : index      //用 group - 2 把组号映射到 comb 内部的组索引（仅当 group >= 2 走 comb 分支时有效）
+        %comb_base = arith.muli %comb_group, %c4 : index  //当前组在 comb 输出矩阵中的起始列号
+        %comb_col = arith.muli %comb_base, %c4 : index    //comb 第 0 行的列字节偏移 %comb_col
+        %combgroup = arith.addi %combi, %comb_col : index //当前组在 %comb 中第 0 行的起始字节地址 %combgroup
 
         // 每次处理最多四行。N=3 时只有一个块，有效行为 3，走尾块路径。
         scf.for %start = %c0 to %n step %c4 {
           %remaining = arith.subi %n, %start : index
           %valid = arith.minui %remaining, %c4 : index
           // 本块在 x 中的行起点（字节），两条路径共用。
-          %xoff = arith.muli %start, %c96 : index
-          %full = arith.cmpi eq, %valid, %c4 : index
+          %xoff = arith.muli %start, %c96 : index //计算当前 token 块（起始行号 %start）在输入矩阵 %x 中相对于第 0 行的行字节偏移 %xoff
+          %full = arith.cmpi eq, %valid, %c4 : index //%valid == 4 选择满块或尾块路径
           scf.if %full {
             // 满块：4 行都有效，直接在原矩阵上访存，不经过任何标量打包或回写。
             %xa = arith.addi %xgroup, %xoff : index
@@ -202,11 +202,11 @@ module {
             // 每一步都用上一步的结果做类型种子，且该结果此后不再使用，因此都是原地更新。
             %seed_f = llvm.mlir.undef : !tile
             %cfg_f = ame.msettyp %seed_f, %desc : (!tile, i64) -> !tile
-            %x_tile = ame.mls.st %cfg_f, %xap, %stride96 :
+            %x_tile = ame.mls.st %cfg_f, %xap, %stride96 :  //从输入矩阵 %x 中按跨步（Strided）加载一个 4×4 的 FP32 矩阵块到矩阵寄存器 %x_tile 中
                 (!tile, !llvm.ptr, i64) -> !tile
-            %product = ame.mmul.ew %x_tile, %x_tile, %s_tile :
+            %product = ame.mmul.ew %x_tile, %x_tile, %s_tile ://逐元素乘法
                 (!tile, !tile, !tile) -> !tile
-            %z = ame.madd.ew %product, %product, %b_tile :
+            %z = ame.madd.ew %product, %product, %b_tile :  //逐元素乘加
                 (!tile, !tile, !tile) -> !tile
             scf.if %sigmoid_group {
               // 在 tile 上计算 sigmoid：t = z × (−log2 e)，e = 2^t，d = 1 + e，s = 1 / d
@@ -246,13 +246,13 @@ module {
           } else {
             // 尾块：有效行不足 4，保持标量路径。有效行读取输入，无效行填零并跳过对输入的访问。
             // 无效行的 z 等于 bias 而不是零，但收尾只读取有效行。
-            scf.for %r = %c0 to %c4 step %c1 {
-              %active = arith.cmpi ult, %r, %valid : index
-              scf.for %lane = %c0 to %c4 step %c1 {
-                %col = arith.addi %base, %lane : index
-                %xv = scf.if %active -> (f32) {
-                  %token = arith.addi %start, %r : index
-                  %v = memref.load %x[%token, %col] : memref<?x24xf32>
+            scf.for %r = %c0 to %c4 step %c1 {  //行索引 %r（0 到 3）
+              %active = arith.cmpi ult, %r, %valid : index   //判断当前行号 %r 是否小于有效 token 数量
+              scf.for %lane = %c0 to %c4 step %c1 {  //遍历组内 4 个元素
+                %col = arith.addi %base, %lane : index  //计算当前组对应的全局列索引
+                %xv = scf.if %active -> (f32) {  //根据 %active 决定写入 %a 的值 %xv
+                  %token = arith.addi %start, %r : index  //计算全局 token 行号
+                  %v = memref.load %x[%token, %col] : memref<?x24xf32>  //读取真实输入 %v
                   scf.yield %v : f32
                 } else {
                   scf.yield %f0 : f32

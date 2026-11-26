@@ -7,7 +7,7 @@ Per-iteration template (copy when adding a new iter entry under "## Iterations")
 
 - **Hypothesis:** Why this change is expected to help
 - **Changes:** What was modified (candidate file)
-- **Bench** (`scripts/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
+- **Bench** (`scripts/pre_split_mixes/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
   - Candidate: solution/<file>.mlir
   - Exit code / `CORRECT` / ten-case MutaKernel: ___
   - kernel_ticks per case (id: ticks): ___
@@ -20,7 +20,7 @@ Append one row per iter to the Summary table below.
 Status values: improved / no-change / regression / failed.
 
 Evaluation contract (fixed by the user; do not add or remove flags):
-  /mnt/d/01work/agent/wsl-env/.venv/bin/python scripts/validate-pre-split.py --candidate solution/<file>.mlir
+  /mnt/d/01work/agent/wsl-env/.venv/bin/python scripts/pre_split_mixes/validate-pre-split.py --candidate solution/<file>.mlir
 A candidate ranks only if exit code is 0, all ten MutaKernel checks pass and the
 run prints `CORRECT=True`. Timing region: gem5 Atomic SE, from the
 `_mlir_ciface_pre_split_mixes` wrapper entry to the first instruction back in
@@ -41,16 +41,16 @@ seven-tokens-mixed-scales(7). Numbers in parentheses are token counts.
 | 3 | Variant 4: 4-token blocking + tile reuse | 174,566,000 | -21.55% | improved (2 single-block cases regress); fastest of the four |
 | 4 | Local change 1: variant 4 + AME sigmoid | 84,030,000 | -62.24% | improved (no per-case regression) |
 | 5 | Local change 2: full blocks access the matrices directly with AME | 44,620,000 | -79.95% | improved vs base (single-block +9.99% vs iter 4) |
-| final | `solution/pre_split_mixes.mlir`, byte-identical copy of iter 5 | 44,620,000 | -79.95% | final; identical to iter 5 in every case |
+| final | `solution/pre_split_mixes/pre_split_mixes.mlir`, byte-identical copy of iter 5 | 44,620,000 | -79.95% | final; identical to iter 5 in every case |
 
 ## Iterations
 
 ### Baseline — Unmodified copy of the original kernel
 
 - **Hypothesis:** None (reproduction run). The unmodified copy has to reproduce the last recorded total of 222,512,000 ticks before any comparison starts.
-- **Changes:** `kernels/pre_split_mixes/pre_split_mixes.mlir` copied byte-for-byte to `solution/pre_split_mixes.base.mlir` (sha256 `308e3185…` for both). The original file is untouched.
-- **Bench** (`scripts/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
-  - Candidate: solution/pre_split_mixes.base.mlir
+- **Changes:** `kernels/pre_split_mixes/pre_split_mixes.mlir` copied byte-for-byte to `solution/pre_split_mixes/pre_split_mixes.base.mlir` (sha256 `308e3185…` for both). The original file is untouched.
+- **Bench** (`scripts/pre_split_mixes/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
+  - Candidate: solution/pre_split_mixes/pre_split_mixes.base.mlir
   - Exit code 0 / `CORRECT=True` / ten-case MutaKernel: 10 of 10 pass (both the baseline lane and the candidate lane report `pass` in every case)
   - kernel_ticks per case: legacy-tail: 13071000; single-token: 5674000; single-block: 7054000; multi-block: 29858000; large-values-tail: 32273000; large-values-full: 54756000; four-tokens-zero-pre-scale: 15052000; five-tokens-zero-post-scale: 18649000; six-tokens-zero-comb-scale: 20662000; seven-tokens-mixed-scales: 25463000
   - Total ticks: 222,512,000 (reference 222,512,000: identical; every case also equals the harness's own baseline lane)
@@ -61,9 +61,9 @@ seven-tokens-mixed-scales(7). Numbers in parentheses are token counts.
 ### Iter 1 — Variant 2: 2-token blocking + tile reuse
 
 - **Hypothesis:** The scale-broadcast tile and the bias tile depend only on the column group, not on the token block, yet the original re-packs and reloads them for every block. Preparing them once per group (group loop outside, block loop inside) and reusing them across blocks removes that work. It also shortens the per-block AME section, because `%cfg` then seeds three ops instead of five and the backend inserts two tile copies instead of four. Block size stays at 2 tokens.
-- **Changes:** `solution/pre_split_mixes.2tok_reuse.mlir`, built independently from the original. Group loop moved outside the block loop; scale and bias tiles packed and loaded once per group, each with a single-use type seed; the block loop packs only the input tile; the block's AME ops keep the original `%cfg` seeding; epilogue unchanged. Inactive rows now produce `z = bias` instead of `0`; the epilogue reads only valid rows, so outputs are unaffected.
-- **Bench** (`scripts/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
-  - Candidate: solution/pre_split_mixes.2tok_reuse.mlir
+- **Changes:** `solution/pre_split_mixes/pre_split_mixes.2tok_reuse.mlir`, built independently from the original. Group loop moved outside the block loop; scale and bias tiles packed and loaded once per group, each with a single-use type seed; the block loop packs only the input tile; the block's AME ops keep the original `%cfg` seeding; epilogue unchanged. Inactive rows now produce `z = bias` instead of `0`; the epilogue reads only valid rows, so outputs are unaffected.
+- **Bench** (`scripts/pre_split_mixes/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
+  - Candidate: solution/pre_split_mixes/pre_split_mixes.2tok_reuse.mlir
   - Exit code 0 / `CORRECT=True` / ten-case MutaKernel: 10 of 10 pass
   - kernel_ticks per case: legacy-tail: 11429000; single-token: 5847000; single-block: 8029000; multi-block: 24429000; large-values-tail: 29311000; large-values-full: 48661000; four-tokens-zero-pre-scale: 13253000; five-tokens-zero-post-scale: 17707000; six-tokens-zero-comb-scale: 19617000; seven-tokens-mixed-scales: 23511000
   - Total ticks: 201,794,000 (vs base 222,512,000: -9.31%)
@@ -74,9 +74,9 @@ seven-tokens-mixed-scales(7). Numbers in parentheses are token counts.
 ### Iter 2 — Variant 3: 4-token blocking, original tile access strategy
 
 - **Hypothesis:** A 4x4 tile holds 4 tokens, but the original fills at most 2 rows with real data and still packs all 16 elements of three tiles and pays the full AME section for every block. Processing 4 tokens per block halves the number of blocks for every full block, so the per-block work (packing, tile copies, tile loads) serves twice as many tokens. The per-token work (`expf`, output stores) is unchanged.
-- **Changes:** `solution/pre_split_mixes.4tok.mlir`, built independently from the original. Only two things differ: the block loop step (2 to 4) and the cap on valid rows (2 to 4). The disassembly differs from the original in exactly 7 constant operands. Tail blocks (1, 2 or 3 tokens left) keep the original zero-fill for inactive rows and the epilogue still iterates over valid rows only.
-- **Bench** (`scripts/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
-  - Candidate: solution/pre_split_mixes.4tok.mlir
+- **Changes:** `solution/pre_split_mixes/pre_split_mixes.4tok.mlir`, built independently from the original. Only two things differ: the block loop step (2 to 4) and the cap on valid rows (2 to 4). The disassembly differs from the original in exactly 7 constant operands. Tail blocks (1, 2 or 3 tokens left) keep the original zero-fill for inactive rows and the epilogue still iterates over valid rows only.
+- **Bench** (`scripts/pre_split_mixes/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
+  - Candidate: solution/pre_split_mixes/pre_split_mixes.4tok.mlir
   - Exit code 0 / `CORRECT=True` / ten-case MutaKernel: 10 of 10 pass
   - kernel_ticks per case: legacy-tail: 9606000; single-token: 5674000; single-block: 7053000; multi-block: 22928000; large-values-tail: 26821000; large-values-full: 43852000; four-tokens-zero-pre-scale: 11587000; five-tokens-zero-post-scale: 15923000; six-tokens-zero-comb-scale: 17935000; seven-tokens-mixed-scales: 20011000
   - Total ticks: 181,390,000 (vs base 222,512,000: -18.48%)
@@ -87,9 +87,9 @@ seven-tokens-mixed-scales(7). Numbers in parentheses are token counts.
 ### Iter 3 — Variant 4: 4-token blocking + tile reuse
 
 - **Hypothesis:** Both factors at once. With 4 tokens per block the reused scale and bias tiles serve twice as many tokens before the next reload, so the reuse should still help on top of the blocking, but by less than it did at 2 tokens.
-- **Changes:** `solution/pre_split_mixes.4tok_reuse.mlir`. Identical to the iter-1 candidate except for the same two constants as iter-2 (block step 2 to 4, valid-row cap 2 to 4); the disassembly differs from iter-1's in exactly those 7 constant operands.
-- **Bench** (`scripts/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
-  - Candidate: solution/pre_split_mixes.4tok_reuse.mlir
+- **Changes:** `solution/pre_split_mixes/pre_split_mixes.4tok_reuse.mlir`. Identical to the iter-1 candidate except for the same two constants as iter-2 (block step 2 to 4, valid-row cap 2 to 4); the disassembly differs from iter-1's in exactly those 7 constant operands.
+- **Bench** (`scripts/pre_split_mixes/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
+  - Candidate: solution/pre_split_mixes/pre_split_mixes.4tok_reuse.mlir
   - Exit code 0 / `CORRECT=True` / ten-case MutaKernel: 10 of 10 pass
   - kernel_ticks per case: legacy-tail: 9455000; single-token: 5847000; single-block: 8023000; multi-block: 20481000; large-values-tail: 25447000; large-values-full: 40933000; four-tokens-zero-pre-scale: 11279000; five-tokens-zero-post-scale: 15775000; six-tokens-zero-comb-scale: 17679000; seven-tokens-mixed-scales: 19647000
   - Total ticks: 174,566,000 (vs base 222,512,000: -21.55%)
@@ -100,10 +100,10 @@ seven-tokens-mixed-scales(7). Numbers in parentheses are token counts.
 ### Iter 4 — Local change 1: sigmoid computed on the tile with AME elementwise ops
 
 - **Hypothesis:** After iter 3, `expf` is the largest region: 43.4% of ticks on the seven-token case (56 calls, about 152 cycles each including the two-cycle fetch penalty), and the scalar sigmoid epilogue is another part of the 22.9% epilogue region. The scale of the improvement is the same for every token count, so the two single-block cases that regressed in iter 1 and iter 3 should recover here.
-- **Changes:** `solution/pre_split_mixes.4tok_reuse_amesig.mlir`, iter 3's candidate plus one local change in the sigmoid path. Groups 0 and 1 no longer call `expf` per element. The sigmoid is computed on the whole tile: `t = mmul.ew(z, -log2 e)`, `e = mexp2.ew(t)`, `d = madd.ew(e, 1)`, `s = mrec.ew(d)`, then `mss.rm` and a scalar copy of the valid rows; pre's `+ epsilon` and post's `x 2` are applied in that scalar copy. Two constant tiles (`-log2 e`, `1.0`) are packed and loaded once per call. Every sigmoid step uses the previous result as its type seed and that result has no later use, so the backend updates one matrix register in place. Blocking, tile reuse and the comb path are unchanged from iter 3.
+- **Changes:** `solution/pre_split_mixes/pre_split_mixes.4tok_reuse_amesig.mlir`, iter 3's candidate plus one local change in the sigmoid path. Groups 0 and 1 no longer call `expf` per element. The sigmoid is computed on the whole tile: `t = mmul.ew(z, -log2 e)`, `e = mexp2.ew(t)`, `d = madd.ew(e, 1)`, `s = mrec.ew(d)`, then `mss.rm` and a scalar copy of the valid rows; pre's `+ epsilon` and post's `x 2` are applied in that scalar copy. Two constant tiles (`-log2 e`, `1.0`) are packed and loaded once per call. Every sigmoid step uses the previous result as its type seed and that result has no later use, so the backend updates one matrix register in place. Blocking, tile reuse and the comb path are unchanged from iter 3.
 - **Numerics (checked before spending the attempt):** this is the only candidate whose outputs are not bit-identical to the original. The simulator evaluates `mexp2.ew` as `std::exp2` and `mrec.ew` as `1.0L / av` in `long double`, then rounds to FP32 (ztt_arith.isa:1758-1764). An offline emulation of the whole path over the ten cases' inputs, compared with the validator's torch reference, gave a maximum `|error| / tolerance` of 0.0132 (largest absolute error 2.38e-7), against the unchanged tolerance `rtol=1e-5, atol=1e-6`.
-- **Bench** (`scripts/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
-  - Candidate: solution/pre_split_mixes.4tok_reuse_amesig.mlir
+- **Bench** (`scripts/pre_split_mixes/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
+  - Candidate: solution/pre_split_mixes/pre_split_mixes.4tok_reuse_amesig.mlir
   - Exit code 0 / `CORRECT=True` / ten-case MutaKernel: 10 of 10 pass
   - kernel_ticks per case: legacy-tail: 5683000; single-token: 4579000; single-block: 4583000; multi-block: 10241000; large-values-tail: 11441000; large-values-full: 16521000; four-tokens-zero-pre-scale: 6241000; five-tokens-zero-post-scale: 7777000; six-tokens-zero-comb-scale: 8247000; seven-tokens-mixed-scales: 8717000
   - Total ticks: 84,030,000 (vs base 222,512,000: -62.24%; vs iter 3: -51.85%)
@@ -114,24 +114,24 @@ seven-tokens-mixed-scales(7). Numbers in parentheses are token counts.
 ### Iter 5 — Local change 2: full blocks read and write the original matrices directly with AME memory ops
 
 - **Hypothesis:** After iter 4 the AME section is only 5% of ticks. 89% is scalar staging: input-tile packing 42.4%, the scalar copy of results 29.2%, scale/bias packing 17.4% (seven-token case). For a full block the tiles line up with the matrices: 4 input rows of 4 floats at a 96-byte stride, comb rows at 64 bytes, and pre/post rows as 16 contiguous floats. AME memory ops can move all of them directly, with no scalar staging.
-- **Changes:** `solution/pre_split_mixes.4tok_reuse_amesig_direct.mlir`, iter 4's candidate plus one local change in the block body, which now branches on `valid == 4`. Full blocks: `mls.st` loads the input tile from x (stride 96), `mmul.ew` and `madd.ew` update it in place; comb groups store with `mss.st` (stride 64); sigmoid groups compute the sigmoid on the tile, add epsilon (`madd.ew` with an epsilon tile) or double it (`madd.ew` s + s), and store with `mss.rm` straight into pre/post. Addresses come from `memref.extract_aligned_pointer_as_index` on the input and output memrefs (the driver passes offset 0). Tail blocks (1, 2 or 3 tokens left) keep the iter-4 scalar path, so nothing outside the valid rows is read or written. Everything else is unchanged from iter 4.
+- **Changes:** `solution/pre_split_mixes/pre_split_mixes.4tok_reuse_amesig_direct.mlir`, iter 4's candidate plus one local change in the block body, which now branches on `valid == 4`. Full blocks: `mls.st` loads the input tile from x (stride 96), `mmul.ew` and `madd.ew` update it in place; comb groups store with `mss.st` (stride 64); sigmoid groups compute the sigmoid on the tile, add epsilon (`madd.ew` with an epsilon tile) or double it (`madd.ew` s + s), and store with `mss.rm` straight into pre/post. Addresses come from `memref.extract_aligned_pointer_as_index` on the input and output memrefs (the driver passes offset 0). Tail blocks (1, 2 or 3 tokens left) keep the iter-4 scalar path, so nothing outside the valid rows is read or written. Everything else is unchanged from iter 4.
 - **Constraints checked before the attempt (compile-only):** Type: every tile carries the FP32 RNE descriptor and each op takes the previous result as its seed. Layout: `mls.st`/`mss.st` move `len` = 4 segments of 64 bytes at `base + segment x stride` (ztt_mem.isa:296-470), so tile row r, column c is x[start+r][base+c]; base addresses only need 4-byte alignment. Lifetime: no tile crosses an `scf.if`, and with no call in the kernel the reused and constant tiles stay in matrix registers. The disassembly shows the full-block path as `msettyp`, `mls.st (a5),t5` with t5 = 96, `mmul.ew`, `madd.ew`, then either `mss.st (a3),a5` with a5 = 64 or the four sigmoid ops and `mss.rm`.
-- **Bench** (`scripts/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
-  - Candidate: solution/pre_split_mixes.4tok_reuse_amesig_direct.mlir
+- **Bench** (`scripts/pre_split_mixes/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
+  - Candidate: solution/pre_split_mixes/pre_split_mixes.4tok_reuse_amesig_direct.mlir
   - Exit code 0 / `CORRECT=True` / ten-case MutaKernel: 10 of 10 pass
   - kernel_ticks per case: legacy-tail: 5351000; single-token: 4499000; single-block: 5041000; multi-block: 3079000; large-values-tail: 4963000; large-values-full: 3107000; four-tokens-zero-pre-scale: 2662000; five-tokens-zero-post-scale: 4698000; six-tokens-zero-comb-scale: 5306000; seven-tokens-mixed-scales: 5914000
   - Total ticks: 44,620,000 (vs base 222,512,000: -79.95%; vs iter 4: -46.90%)
   - Per-case regressions vs base: none (from -20.71% on single-token to -94.33% on large-values-full)
   - Per-case regressions vs iter 4 (previous candidate): single-block (2 tokens) +458,000 (+9.99%). The other nine cases improve against iter 4 as well.
 - **Analysis:** This is the lowest total of all tested candidates. The eight cases that contain at least one full block improve by 32% to 81% against iter 4, led by large-values-full (8 blocks to 4, all full). The three cases without a full block (legacy-tail, single-token, single-block) never execute the new path. The single-block case is slower than iter 4 although the tail path does the same work; the cause is examined in the notes below the iteration list.
-- **Next:** Save this candidate verbatim as `solution/pre_split_mixes.mlir` and run the full evaluation on that file.
+- **Next:** Save this candidate verbatim as `solution/pre_split_mixes/pre_split_mixes.mlir` and run the full evaluation on that file.
 
-### Final — `solution/pre_split_mixes.mlir`
+### Final — `solution/pre_split_mixes/pre_split_mixes.mlir`
 
 - **Hypothesis:** None (confirmation run). The lowest-total candidate that passes all ten cases is iter 5; the final file has to reproduce its numbers.
-- **Changes:** `solution/pre_split_mixes.4tok_reuse_amesig_direct.mlir` copied byte-for-byte to `solution/pre_split_mixes.mlir` (sha256 `80007173…` for both). No manual reconstruction.
-- **Bench** (`scripts/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
-  - Candidate: solution/pre_split_mixes.mlir
+- **Changes:** `solution/pre_split_mixes/pre_split_mixes.4tok_reuse_amesig_direct.mlir` copied byte-for-byte to `solution/pre_split_mixes/pre_split_mixes.mlir` (sha256 `80007173…` for both). No manual reconstruction.
+- **Bench** (`scripts/pre_split_mixes/validate-pre-split.py`, ten fixed cases from `scripts/pre_split_mixes/cases.json`):
+  - Candidate: solution/pre_split_mixes/pre_split_mixes.mlir
   - Exit code 0 / `CORRECT=True` / ten-case MutaKernel: 10 of 10 pass
   - kernel_ticks per case: legacy-tail: 5351000; single-token: 4499000; single-block: 5041000; multi-block: 3079000; large-values-tail: 4963000; large-values-full: 3107000; four-tokens-zero-pre-scale: 2662000; five-tokens-zero-post-scale: 4698000; six-tokens-zero-comb-scale: 5306000; seven-tokens-mixed-scales: 5914000
   - Total ticks: 44,620,000 (vs base 222,512,000: -79.95%; the original takes 4.99x as many ticks)
