@@ -1,0 +1,12 @@
+{
+  "label": "baseline",
+  "candidate": "solution/pre_big_fuse/pre_big_fuse.base.mlir",
+  "sha256": "7a73388dc960232b8d573390c42fec5b3e30a144fcccf9f6640dc3bede64bafd",
+  "exit_code": 0,
+  "passed": true,
+  "completed_cases": 8,
+  "total_ticks": 698211000,
+  "parent_label": null,
+  "parent_suite": null,
+  "vs": {}
+}

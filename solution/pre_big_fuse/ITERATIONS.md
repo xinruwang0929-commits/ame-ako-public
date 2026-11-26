@@ -1,3 +1,48 @@
+# Iteration Log — pre_big_fuse
+
+<!--
+Per-iteration template (copy when adding a new iter entry under "## Iterations"):
+
+### Iter N — Short title
+
+- **Parent:** candidate file and run label it was derived from ("original baseline" for iter-1 and iter-2)
+- **Hypothesis:** Why this change is expected to help
+- **Changes:** What was modified (candidate file)
+- **Diagnostics (not used for ranking):** compile inspection / offline numeric emulation / single-case pipeline run, and what they showed
+- **Bench** (`scripts/pre_big_fuse/validate-pre-big-fuse.py`, eight fixed cases from `scripts/pre_big_fuse/cases.json`):
+  - Candidate: solution/<file>.mlir
+  - Exit code / `CORRECT` / eight-case MutaKernel: ___
+  - kernel_ticks per case (id: ticks): ___
+  - Total ticks: ___ (vs parent ___: ___%; vs base ___: ___%)
+  - Per-case regressions vs parent: none / list
+  - Per-case regressions vs base: none / list
+- **Outputs:** post_mix / comb_mix / layer_input under the unchanged criteria; whether they are bit-identical to the parent
+- **Analysis:** Why it worked or failed
+- **Next:** What to try next
+
+A failed run replaces the Bench block with: failing stage, failing case(s), and how
+many cases reached the MutaKernel check (completed cases out of 8).
+
+Append one row per iter to the Summary table below.
+Status values: improved / no-change / regression / failed.
+
+Evaluation contract (fixed by the user; do not add or remove flags):
+  /mnt/d/01work/agent/wsl-env/.venv/bin/python scripts/pre_big_fuse/validate-pre-big-fuse.py --candidate solution/<file>.mlir
+A candidate ranks only if exit code is 0, all eight MutaKernel checks pass and the
+run prints `CORRECT=True`. Timing region: gem5 Atomic SE, from the
+`_mlir_ciface_pre_big_fuse` wrapper entry to the first instruction back in
+`main` (scripts/compare-ame-tiles.py `measure()`).
+Case order: original(3) minimum(1) two-tokens-hidden-tail(2)
+four-tokens-hidden-aligned(4) five-tokens-zero-pre-scale(5)
+six-tokens-zero-post-scale(6) seven-tokens-hidden-tail(7)
+eight-tokens-multiple-blocks(8). Numbers in parentheses are token counts.
+Offline checks (compile inspection, numeric emulation, single-case pipeline
+runs) are diagnostics only. Every formal candidate is evaluated on all eight
+cases through the command above, whatever the diagnostics showed.
+-->
+
+## Historical baseline record (kept verbatim)
+
 # pre_big_fuse baseline
 
 Use the unchanged `pre_big_fuse.base.mlir` as the starting point. The compile, link and
@@ -39,3 +84,57 @@ A temporary candidate that changed the post multiplier from 2 to 3 was
 rejected by MutaKernel on `post_mix` in all eight cases. The passing baseline
 report was restored by repeating the run. The latest detailed report lives at
 `outputs/pre_big_fuse/comparison/suite.json`.
+
+
+## Summary
+
+| Iter | Parent | Title | Total ticks | vs base | Status |
+|------|--------|-------|-------------|---------|--------|
+| baseline (rerun) | — | Unmodified original | 698,211,000 | 0.00% | baseline |
+
+## Iterations
+
+### Baseline rerun — Unmodified original reproduces the historical record
+
+- **Parent:** none (reference run).
+- **Hypothesis:** None (reproduction run). The unmodified copy has to reproduce the
+  recorded per-case ticks and the total of 698,211,000 before any comparison starts.
+- **Changes:** None. `kernels/pre_big_fuse/pre_big_fuse.mlir` and
+  `solution/pre_big_fuse/pre_big_fuse.base.mlir` are byte-identical
+  (sha256 `7a73388d…`); both are untouched.
+- **Bench** (`scripts/pre_big_fuse/validate-pre-big-fuse.py`, eight fixed cases from
+  `scripts/pre_big_fuse/cases.json`):
+  - Candidate: solution/pre_big_fuse/pre_big_fuse.base.mlir
+  - Exit code 0 / `CORRECT=True` / eight-case MutaKernel: 8 of 8 pass
+  - kernel_ticks per case: original: 57158000; minimum: 17514000;
+    two-tokens-hidden-tail: 35955000; four-tokens-hidden-aligned: 78592000;
+    five-tokens-zero-pre-scale: 92564000; six-tokens-zero-post-scale: 117250000;
+    seven-tokens-hidden-tail: 132291000; eight-tokens-multiple-blocks: 166887000
+  - Total ticks: 698,211,000 (historical record 698,211,000: identical, and every
+    case equals the historical table above)
+  - Per-case regressions vs parent / vs base: none
+- **Outputs:** post_mix, comb_mix and layer_input pass the unchanged criteria in all
+  eight cases.
+- **Analysis:** The evaluation is deterministic, so there is no per-case difference to
+  explain. The timing model, confirmed instruction by instruction on the trace of the
+  eight-tokens case: one cycle per instruction plus one cycle for every four-byte
+  instruction at an address ≡ 2 (mod 4); memory, floating-point division and the AME
+  instructions add no latency. Reducing ticks therefore means reducing the number of
+  executed instructions.
+
+  Profile of the eight-tokens case (166,887 cycles, 20,861 per token):
+
+  | Region | cycles per token | share |
+  |---|---:|---:|
+  | `normalize_axis` (19 calls per token, about 538 cycles each) | 10,221 | 49.0% |
+  | `expf` (24 calls per token, about 153 cycles each) | 3,665 | 17.6% |
+  | scalar tile packing (split sums over `mul`, zero fill) | 3,119 | 15.0% |
+  | `pre_apply_mix` (`pre[k]` reloaded for every hidden element) | 1,836 | 8.8% |
+  | first-round softmax, scalar part | 680 | 3.3% |
+  | AME section (3 per token, about 64 instructions each, including the backend's tile copies) | 381 | 1.8% |
+  | Sinkhorn call sites 332, sigmoid call sites 222, comb copy 207, remainder 198 | 959 | 4.6% |
+
+  The AME section is cheap in this model; the scalar Sinkhorn normalization and the
+  `expf` calls hold two thirds of the ticks.
+- **Next:** iter-1 (2-token blocking) and iter-2 (4-token blocking), both derived from
+  this original.
