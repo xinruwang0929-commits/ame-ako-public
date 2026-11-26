@@ -92,6 +92,7 @@ report was restored by repeating the run. The latest detailed report lives at
 |------|--------|-------|-------------|---------|--------|
 | baseline (rerun) | — | Unmodified original | 698,211,000 | 0.00% | baseline |
 | 1 | baseline | 2-token blocking, original tile access | 686,899,000 | -1.62% | improved (minimum +1.59%) |
+| 2 | baseline | 4-token blocking, original tile access | 677,479,000 | -2.97% | improved (minimum +1.59%); fastest blocking version |
 
 ## Iterations
 
@@ -188,3 +189,50 @@ report was restored by repeating the run. The latest detailed report lives at
   path does the original's work plus the block bookkeeping (`valid`, the RMS stored and
   reloaded per tile, the pre values stored per row), with nothing to amortize it.
 - **Next:** iter-2 = 4-token blocking, derived from the same original.
+
+### Iter 2 — 4-token blocking, original tile access strategy
+
+- **Parent:** original baseline (`pre_big_fuse.base.mlir`, run `baseline`), like
+  iter-1; the two blocking candidates were derived independently from the same original.
+- **Hypothesis:** With four tokens per block the pre/post tile has no unused rows in a
+  full block and pre/post run two AME sections per four tokens instead of eight. The
+  per-token work (RMS, split sums, `expf`, Sinkhorn) is unchanged.
+- **Changes:** `solution/pre_big_fuse/pre_big_fuse.step1_4tok.mlir`. The same
+  derivation as iter-1 with the block size set to 4: the source differs from iter-1's
+  only in `%block = arith.constant 4 : index` and in the comments that name the block
+  size. Tail blocks of 1, 2 or 3 tokens keep the zero fill and the epilogues read only
+  valid rows. Tile packing, the `mls.rm` loads and the original `%cfg` seeding are
+  unchanged.
+- **Diagnostics (not used for ranking):** compile check through the harness pass list:
+  all anchors present, 736 static instructions in `pre_big_fuse`. Single-case pipeline
+  runs covering every tail size for a 4-token block, (3 splits, 3 tokens, hidden 9),
+  (1, 1, 1), (3, 5, hidden 5, profile 1), (1, 7, hidden 11, profile 1) and
+  (5, 6, hidden 7, profile 2): host reference passed, and the `post_mix`, `comb_mix`
+  and `layer_input` hex outputs were bit-identical to the original's in each.
+- **Bench** (`scripts/pre_big_fuse/validate-pre-big-fuse.py`, eight fixed cases from
+  `scripts/pre_big_fuse/cases.json`):
+  - Candidate: solution/pre_big_fuse/pre_big_fuse.step1_4tok.mlir
+  - Exit code 0 / `CORRECT=True` / eight-case MutaKernel: 8 of 8 pass
+  - kernel_ticks per case: original: 55465000; minimum: 17793000;
+    two-tokens-hidden-tail: 35391000; four-tokens-hidden-aligned: 75600000;
+    five-tokens-zero-pre-scale: 90415000; six-tokens-zero-post-scale: 114054000;
+    seven-tokens-hidden-tail: 127532000; eight-tokens-multiple-blocks: 161229000
+  - Total ticks: 677,479,000 (vs parent = original 698,211,000: -2.97%)
+  - Per-case regressions vs parent = vs base: minimum (1 token) +279,000 (+1.59%).
+    The other seven improve: original -2.96%, two-tokens-hidden-tail -1.57%,
+    four-tokens-hidden-aligned -3.81%, five-tokens-zero-pre-scale -2.32%,
+    six-tokens-zero-post-scale -2.73%, seven-tokens-hidden-tail -3.60%,
+    eight-tokens-multiple-blocks -3.39%.
+  - Against iter-1, the other blocking candidate (686,899,000): -9,420,000 (-1.37%),
+    lower in every multi-token case and equal in the single-token case.
+- **Outputs:** post_mix, comb_mix and layer_input pass in all eight cases and are
+  bit-identical to the original's (diagnostic runs).
+- **Analysis:** Lower total than iter-1 in every case with more than one token, so the
+  4-token block is the blocking version carried forward. The single-token case pays the
+  same block bookkeeping as iter-1 (+279,000). A 3-token block (original) gains more
+  than a 2-token block (-2.96% against -1.19%) because its pre/post tile has only one
+  unused row instead of two. The blocking factor is worth about 3% in total here,
+  against roughly 18% for the other operator: in this kernel the AME section is under
+  2% of the ticks, so removing sections and zero fill cannot give more.
+- **Next:** iter-3 = tile reuse on top of this candidate (scale and bias tiles moved out
+  of the token loop).
