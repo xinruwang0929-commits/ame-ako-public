@@ -98,6 +98,7 @@ report was restored by repeating the run. The latest detailed report lives at
 | 5 | iter 4 | guarded direct `mss.st` of the comb tile | 608,932,000 | -12.79% | improved total by 1.11%; 5 cases regress vs iter 4 |
 | 6 | iter 5 | Sinkhorn rounds 2–10 on the tile | 258,214,000 | -63.02% | improved, no per-case regression |
 | 7 | iter 6 | first-round softmax and post sigmoid with exp2 on the tile | 123,039,000 | -82.38% | improved, no per-case regression |
+| final | iter 7 | `pre_big_fuse.mlir`, byte-identical copy of iter-7 | 123,039,000 | -82.38% | final; identical to iter-7 in every case |
 
 ## Iterations
 
@@ -178,11 +179,10 @@ report was restored by repeating the run. The latest detailed report lives at
     five-tokens-zero-pre-scale: 91429000; six-tokens-zero-post-scale: 115072000;
     seven-tokens-hidden-tail: 130080000; eight-tokens-multiple-blocks: 163777000
   - Total ticks: 686,899,000 (vs parent = original 698,211,000: -1.62%)
-  - Per-case regressions vs parent = vs base: minimum (1 token) +279,000 (+1.59%).
-    The other seven improve: original -1.19%, two-tokens-hidden-tail -1.56%,
-    four-tokens-hidden-aligned -2.19%, five-tokens-zero-pre-scale -1.23%,
-    six-tokens-zero-post-scale -1.86%, seven-tokens-hidden-tail -1.67%,
-    eight-tokens-multiple-blocks -1.86%.
+  - Per-case regressions vs parent = vs base: minimum (1 token) +279,000 (+1.59%). The other
+    7 improve: original -1.19%, two-tokens-hidden-tail -1.56%, four-tokens-hidden-aligned
+    -2.19%, five-tokens-zero-pre-scale -1.23%, six-tokens-zero-post-scale -1.86%,
+    seven-tokens-hidden-tail -1.67%, eight-tokens-multiple-blocks -1.86%.
 - **Outputs:** post_mix, comb_mix and layer_input pass in all eight cases and are
   bit-identical to the original's (diagnostic runs); the floating-point operations per
   element are unchanged.
@@ -223,13 +223,10 @@ report was restored by repeating the run. The latest detailed report lives at
     five-tokens-zero-pre-scale: 90415000; six-tokens-zero-post-scale: 114054000;
     seven-tokens-hidden-tail: 127532000; eight-tokens-multiple-blocks: 161229000
   - Total ticks: 677,479,000 (vs parent = original 698,211,000: -2.97%)
-  - Per-case regressions vs parent = vs base: minimum (1 token) +279,000 (+1.59%).
-    The other seven improve: original -2.96%, two-tokens-hidden-tail -1.57%,
-    four-tokens-hidden-aligned -3.81%, five-tokens-zero-pre-scale -2.32%,
-    six-tokens-zero-post-scale -2.73%, seven-tokens-hidden-tail -3.60%,
-    eight-tokens-multiple-blocks -3.39%.
-  - Against iter-1, the other blocking candidate (686,899,000): -9,420,000 (-1.37%),
-    lower in every multi-token case and equal in the single-token case.
+  - Per-case regressions vs parent = vs base: minimum (1 token) +279,000 (+1.59%). The other
+    7 improve: original -2.96%, two-tokens-hidden-tail -1.57%, four-tokens-hidden-aligned
+    -3.81%, five-tokens-zero-pre-scale -2.32%, six-tokens-zero-post-scale -2.73%,
+    seven-tokens-hidden-tail -3.60%, eight-tokens-multiple-blocks -3.39%.
 - **Outputs:** post_mix, comb_mix and layer_input pass in all eight cases and are
   bit-identical to the original's (diagnostic runs).
 - **Analysis:** Lower total than iter-1 in every case with more than one token, so the
@@ -283,16 +280,16 @@ report was restored by repeating the run. The latest detailed report lives at
     seven-tokens-hidden-tail: 126850000; eight-tokens-multiple-blocks: 162667000
   - Total ticks: 674,567,000 (vs parent iter-2 677,479,000: -0.43%;
     vs base 698,211,000: -3.39%)
-  - Per-case regressions vs parent (iter-2): minimum (1 token) +750,000 (+4.21%),
-    two-tokens-hidden-tail (2) +175,000 (+0.49%), four-tokens-hidden-aligned (4)
-    +1,151,000 (+1.52%), eight-tokens-multiple-blocks (8) +1,438,000 (+0.89%).
-    Improvements: original -1.44%, five-tokens-zero-pre-scale -2.12%,
-    six-tokens-zero-post-scale -2.66%, seven-tokens-hidden-tail -0.53%.
-  - Per-case regressions vs base: minimum (1 token) +1,029,000 (+5.88%). The other
-    seven improve: original -4.36%, two-tokens-hidden-tail -1.08%,
-    four-tokens-hidden-aligned -2.34%, five-tokens-zero-pre-scale -4.39%,
-    six-tokens-zero-post-scale -5.31%, seven-tokens-hidden-tail -4.11%,
-    eight-tokens-multiple-blocks -2.53%.
+  - Per-case regressions vs parent (iter-2): minimum (1 token) +750,000 (+4.22%);
+    two-tokens-hidden-tail (2 tokens) +175,000 (+0.49%);
+    four-tokens-hidden-aligned (4 tokens) +1,151,000 (+1.52%);
+    eight-tokens-multiple-blocks (8 tokens) +1,438,000 (+0.89%). The other 4 improve:
+    original -1.44%, five-tokens-zero-pre-scale -2.12%, six-tokens-zero-post-scale -2.66%,
+    seven-tokens-hidden-tail -0.53%.
+  - Per-case regressions vs base: minimum (1 token) +1,029,000 (+5.88%). The other 7
+    improve: original -4.36%, two-tokens-hidden-tail -1.08%, four-tokens-hidden-aligned
+    -2.34%, five-tokens-zero-pre-scale -4.39%, six-tokens-zero-post-scale -5.31%,
+    seven-tokens-hidden-tail -4.11%, eight-tokens-multiple-blocks -2.53%.
 - **Outputs:** post_mix, comb_mix and layer_input pass in all eight cases and are
   bit-identical to the original's (diagnostic runs).
 - **Analysis:** Tile reuse is possible in this kernel and correct, but it is worth only
@@ -364,13 +361,14 @@ report was restored by repeating the run. The latest detailed report lives at
     seven-tokens-hidden-tail: 118701000; eight-tokens-multiple-blocks: 143473000
   - Total ticks: 615,740,000 (vs parent iter-3 674,567,000: -8.72%;
     vs base 698,211,000: -11.81%)
-  - Per-case regressions vs parent: none. Improvements from -6.42% (seven-tokens) to
-    -11.80% (eight-tokens); original -7.49%, minimum -7.36%,
-    two-tokens-hidden-tail -6.83%, four-tokens-hidden-aligned -9.04%,
-    five-tokens-zero-pre-scale -7.40%, six-tokens-zero-post-scale -9.11%.
-  - Per-case regressions vs base: none. The minimum case is now below the original
-    (-1.91%); the others run from -7.84% (two-tokens-hidden-tail) to -14.03%
-    (eight-tokens-multiple-blocks).
+  - Per-case regressions vs parent (iter-3): none. All 8 improve: original -7.49%, minimum
+    -7.36%, two-tokens-hidden-tail -6.83%, four-tokens-hidden-aligned -9.04%,
+    five-tokens-zero-pre-scale -7.40%, six-tokens-zero-post-scale -9.11%,
+    seven-tokens-hidden-tail -6.42%, eight-tokens-multiple-blocks -11.80%.
+  - Per-case regressions vs base: none. All 8 improve: original -11.52%, minimum -1.91%,
+    two-tokens-hidden-tail -7.84%, four-tokens-hidden-aligned -11.17%,
+    five-tokens-zero-pre-scale -11.47%, six-tokens-zero-post-scale -13.93%,
+    seven-tokens-hidden-tail -10.27%, eight-tokens-multiple-blocks -14.03%.
 - **Outputs:** post_mix, comb_mix and layer_input pass in all eight cases and are
   bit-identical to the original's (diagnostic runs).
 - **Analysis:** Every case improves against both the parent and the original, and the
@@ -418,13 +416,14 @@ report was restored by repeating the run. The latest detailed report lives at
     seven-tokens-hidden-tail: 115162000; eight-tokens-multiple-blocks: 140147000
   - Total ticks: 608,932,000 (vs parent iter-4 615,740,000: -1.11%;
     vs base 698,211,000: -12.79%)
-  - Per-case regressions vs parent (iter-4): minimum (1 token) +239,000 (+1.39%),
-    two-tokens-hidden-tail (2) +331,000 (+1.00%), original (3) +383,000 (+0.76%),
-    five-tokens-zero-pre-scale (5) +544,000 (+0.66%), six-tokens-zero-post-scale (6)
-    +396,000 (+0.39%). Improvements: four-tokens-hidden-aligned -2.63%,
-    seven-tokens-hidden-tail -2.98%, eight-tokens-multiple-blocks -2.32%.
-  - Per-case regressions vs base: none. minimum -0.55%, original -10.85%,
-    two-tokens-hidden-tail -6.92%, four-tokens-hidden-aligned -13.50%,
+  - Per-case regressions vs parent (iter-4): original (3 tokens) +383,000 (+0.76%);
+    minimum (1 token) +239,000 (+1.39%); two-tokens-hidden-tail (2 tokens) +331,000
+    (+1.00%); five-tokens-zero-pre-scale (5 tokens) +544,000 (+0.66%);
+    six-tokens-zero-post-scale (6 tokens) +396,000 (+0.39%). The other 3 improve:
+    four-tokens-hidden-aligned -2.63%, seven-tokens-hidden-tail -2.98%,
+    eight-tokens-multiple-blocks -2.32%.
+  - Per-case regressions vs base: none. All 8 improve: original -10.85%, minimum -0.55%,
+    two-tokens-hidden-tail -6.92%, four-tokens-hidden-aligned -13.51%,
     five-tokens-zero-pre-scale -10.88%, six-tokens-zero-post-scale -13.60%,
     seven-tokens-hidden-tail -12.95%, eight-tokens-multiple-blocks -16.02%.
 - **Outputs:** post_mix, comb_mix and layer_input pass in all eight cases and are
@@ -478,15 +477,14 @@ report was restored by repeating the run. The latest detailed report lives at
     seven-tokens-hidden-tail: 47786000; eight-tokens-multiple-blocks: 62611000
   - Total ticks: 258,214,000 (vs parent iter-5 608,932,000: -57.60%;
     vs base 698,211,000: -63.02%)
-  - Per-case regressions vs parent: none. Improvements from -55.34%
-    (eight-tokens-multiple-blocks) to -59.36% (five-tokens-zero-pre-scale); original
-    -58.11%, minimum -57.78%, two-tokens-hidden-tail -59.18%,
-    four-tokens-hidden-aligned -57.10%, six-tokens-zero-post-scale -57.78%,
-    seven-tokens-hidden-tail -58.50%.
-  - Per-case regressions vs base: none. From -58.02% (minimum) to -63.88%
-    (seven-tokens-hidden-tail); original -62.65%, two-tokens-hidden-tail -62.00%,
-    four-tokens-hidden-aligned -62.90%, five-tokens-zero-pre-scale -63.80%,
-    six-tokens-zero-post-scale -63.53%, eight-tokens-multiple-blocks -62.48%.
+  - Per-case regressions vs parent (iter-5): none. All 8 improve: original -58.10%, minimum
+    -57.79%, two-tokens-hidden-tail -59.18%, four-tokens-hidden-aligned -57.11%,
+    five-tokens-zero-pre-scale -59.36%, six-tokens-zero-post-scale -57.79%,
+    seven-tokens-hidden-tail -58.51%, eight-tokens-multiple-blocks -55.32%.
+  - Per-case regressions vs base: none. All 8 improve: original -62.64%, minimum -58.02%,
+    two-tokens-hidden-tail -62.01%, four-tokens-hidden-aligned -62.90%,
+    five-tokens-zero-pre-scale -63.78%, six-tokens-zero-post-scale -63.52%,
+    seven-tokens-hidden-tail -63.88%, eight-tokens-multiple-blocks -62.48%.
 - **Outputs:** post_mix and layer_input pass in all eight cases and are bit-identical
   to the original's (their code paths are unchanged; diagnostic runs). `comb_mix`
   passes in all eight cases and is the first output whose values differ from the
@@ -546,15 +544,14 @@ report was restored by repeating the run. The latest detailed report lives at
     seven-tokens-hidden-tail: 20609000; eight-tokens-multiple-blocks: 31426000
   - Total ticks: 123,039,000 (vs parent iter-6 258,214,000: -52.35%;
     vs base 698,211,000: -82.38%)
-  - Per-case regressions vs parent: none. Improvements from -45.58% (minimum) to
-    -56.86% (seven-tokens-hidden-tail); original -50.11%,
-    two-tokens-hidden-tail -51.90%, four-tokens-hidden-aligned -52.25%,
+  - Per-case regressions vs parent (iter-6): none. All 8 improve: original -50.11%, minimum
+    -45.57%, two-tokens-hidden-tail -51.90%, four-tokens-hidden-aligned -52.25%,
     five-tokens-zero-pre-scale -54.76%, six-tokens-zero-post-scale -51.62%,
-    eight-tokens-multiple-blocks -49.81%.
-  - Per-case regressions vs base: none. From -77.15% (minimum) to -84.42%
-    (seven-tokens-hidden-tail); original -81.36%, two-tokens-hidden-tail -81.72%,
-    four-tokens-hidden-aligned -82.29%, five-tokens-zero-pre-scale -83.61%,
-    six-tokens-zero-post-scale -82.35%, eight-tokens-multiple-blocks -81.16%.
+    seven-tokens-hidden-tail -56.87%, eight-tokens-multiple-blocks -49.81%.
+  - Per-case regressions vs base: none. All 8 improve: original -81.36%, minimum -77.15%,
+    two-tokens-hidden-tail -81.72%, four-tokens-hidden-aligned -82.28%,
+    five-tokens-zero-pre-scale -83.61%, six-tokens-zero-post-scale -82.35%,
+    seven-tokens-hidden-tail -84.42%, eight-tokens-multiple-blocks -81.17%.
 - **Outputs:** `layer_input` passes in all eight cases and is bit-identical to the
   original's (diagnostic runs; its path is unchanged). `post_mix` and `comb_mix` pass
   in all eight cases and differ from the original's: `comb_mix` through the exp2 and
@@ -566,6 +563,28 @@ report was restored by repeating the run. The latest detailed report lives at
   so it is the final version.
 - **Next:** copy this candidate byte for byte to `pre_big_fuse.mlir` and run the full
   evaluation on that file.
+
+### Final — `solution/pre_big_fuse/pre_big_fuse.mlir`
+
+- **Parent:** iter-7, the candidate with the lowest total of all that pass.
+- **Hypothesis:** None (confirmation run). The final file has to reproduce iter-7's numbers.
+- **Changes:** `solution/pre_big_fuse/pre_big_fuse.step4_exp2.mlir` copied byte for byte
+  to `solution/pre_big_fuse/pre_big_fuse.mlir` (sha256 `eb725e7e…` for both, checked
+  with `cmp`). No manual reconstruction.
+- **Bench** (`scripts/pre_big_fuse/validate-pre-big-fuse.py`, eight fixed cases from
+  `scripts/pre_big_fuse/cases.json`):
+  - Candidate: solution/pre_big_fuse/pre_big_fuse.mlir
+  - Exit code 0 / `CORRECT=True` / eight-case MutaKernel: 8 of 8 pass
+  - kernel_ticks per case: original: 10652000; minimum: 4002000; two-tokens-hidden-tail: 6571000; four-tokens-hidden-aligned: 13923000; five-tokens-zero-pre-scale: 15167000; six-tokens-zero-post-scale: 20689000; seven-tokens-hidden-tail: 20609000; eight-tokens-multiple-blocks: 31426000
+  - Total ticks: 123,039,000 (vs parent iter-7 123,039,000: identical in
+    every case; vs base 698,211,000: -82.38%; the original
+    takes 5.67x the ticks)
+  - Per-case regressions vs parent / vs base: none
+- **Outputs:** as in iter 7. `layer_input` passes and is bit-identical to the
+  original's (diagnostic runs); `post_mix` and `comb_mix` pass under the unchanged
+  FP32 tolerance.
+- **Analysis:** Identical to iter-7 in every case, so the evaluation is repeatable and
+  the final file is the tested code.
 
 ## Notes
 
@@ -607,3 +626,112 @@ The two callees hold 79.2% of the ticks, so the two follow-up experiments keep t
 targets: iter-6 replaces 18 of the 19 `normalize_axis` calls per token, iter-7 the 16
 softmax `expf` calls and the 4 `expf` calls of the post sigmoid. No other region is
 larger, so the plan's choice stands.
+
+## Result
+
+### Ranking
+
+All listed runs: exit code 0, `CORRECT=True`, 8 of 8 cases pass. "vs parent" compares the
+eight-case totals of a candidate and of the candidate it was derived from.
+
+| Rank | Candidate | Parent | Total ticks | vs parent | vs original |
+|------|-----------|--------|------------:|----------:|------------:|
+| 1 | iter-7 = final | iter-6 | 123,039,000 | -52.35% | -82.38% |
+| 2 | iter-6 | iter-5 | 258,214,000 | -57.60% | -63.02% |
+| 3 | iter-5 | iter-4 | 608,932,000 | -1.11% | -12.79% |
+| 4 | iter-4 | iter-3 | 615,740,000 | -8.72% | -11.81% |
+| 5 | iter-3 | iter-2 | 674,567,000 | -0.43% | -3.39% |
+| 6 | iter-2 | baseline | 677,479,000 | -2.97% | -2.97% |
+| 7 | iter-1 | baseline | 686,899,000 | -1.62% | -1.62% |
+| — | Original (`pre_big_fuse.base.mlir`) | — | 698,211,000 | — | 0.00% |
+
+No candidate failed to compile, simulate or validate. The rerun of the unmodified
+original reproduced the recorded 698,211,000 in every case.
+
+### Per-case kernel_ticks (thousands; percent against the original)
+
+| Case (tokens) | Original | iter-1 | iter-2 | iter-3 | iter-4 | iter-5 | iter-6 | iter-7 | final |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| original (3) | 57,158 | 56,479 (-1.19%) | 55,465 (-2.96%) | 54,668 (-4.36%) | 50,575 (-11.52%) | 50,958 (-10.85%) | 21,353 (-62.64%) | 10,652 (-81.36%) | 10,652 (-81.36%) |
+| minimum (1) | 17,514 | **17,793 (+1.59%)** | **17,793 (+1.59%)** | **18,543 (+5.88%)** | 17,179 (-1.91%) | 17,418 (-0.55%) | 7,353 (-58.02%) | 4,002 (-77.15%) | 4,002 (-77.15%) |
+| two-tokens-hidden-tail (2) | 35,955 | 35,395 (-1.56%) | 35,391 (-1.57%) | 35,566 (-1.08%) | 33,137 (-7.84%) | 33,468 (-6.92%) | 13,661 (-62.01%) | 6,571 (-81.72%) | 6,571 (-81.72%) |
+| four-tokens-hidden-aligned (4) | 78,592 | 76,874 (-2.19%) | 75,600 (-3.81%) | 76,751 (-2.34%) | 69,814 (-11.17%) | 67,978 (-13.51%) | 29,157 (-62.90%) | 13,923 (-82.28%) | 13,923 (-82.28%) |
+| five-tokens-zero-pre-scale (5) | 92,564 | 91,429 (-1.23%) | 90,415 (-2.32%) | 88,499 (-4.39%) | 81,949 (-11.47%) | 82,493 (-10.88%) | 33,526 (-63.78%) | 15,167 (-83.61%) | 15,167 (-83.61%) |
+| six-tokens-zero-post-scale (6) | 117,250 | 115,072 (-1.86%) | 114,054 (-2.73%) | 111,023 (-5.31%) | 100,912 (-13.93%) | 101,308 (-13.60%) | 42,767 (-63.52%) | 20,689 (-82.35%) | 20,689 (-82.35%) |
+| seven-tokens-hidden-tail (7) | 132,291 | 130,080 (-1.67%) | 127,532 (-3.60%) | 126,850 (-4.11%) | 118,701 (-10.27%) | 115,162 (-12.95%) | 47,786 (-63.88%) | 20,609 (-84.42%) | 20,609 (-84.42%) |
+| eight-tokens-multiple-blocks (8) | 166,887 | 163,777 (-1.86%) | 161,229 (-3.39%) | 162,667 (-2.53%) | 143,473 (-14.03%) | 140,147 (-16.02%) | 62,611 (-62.48%) | 31,426 (-81.17%) | 31,426 (-81.17%) |
+| **Total** | **698,211** | **686,899 (-1.62%)** | **677,479 (-2.97%)** | **674,567 (-3.39%)** | **615,740 (-11.81%)** | **608,932 (-12.79%)** | **258,214 (-63.02%)** | **123,039 (-82.38%)** | **123,039 (-82.38%)** |
+
+Regressions against the original are in bold: the single-token case in the two
+blocking candidates (+1.59%) and in the tile-reuse candidate (+5.88%). None in
+iter-4 to iter-7 or in the final run.
+
+### Per-case regressions against the parent candidate
+
+| Candidate | Parent | Cases slower than the parent |
+|-----------|--------|------------------------------|
+| iter-1 | baseline | minimum (1 token) +1.59% |
+| iter-2 | baseline | minimum (1 token) +1.59% |
+| iter-3 | iter-2 | minimum (1 token) +4.22%; two-tokens-hidden-tail (2 tokens) +0.49%; four-tokens-hidden-aligned (4 tokens) +1.52%; eight-tokens-multiple-blocks (8 tokens) +0.89% |
+| iter-4 | iter-3 | none |
+| iter-5 | iter-4 | original (3 tokens) +0.76%; minimum (1 token) +1.39%; two-tokens-hidden-tail (2 tokens) +1.00%; five-tokens-zero-pre-scale (5 tokens) +0.66%; six-tokens-zero-post-scale (6 tokens) +0.39% |
+| iter-6 | iter-5 | none |
+| iter-7 | iter-6 | none |
+
+### What each factor is worth here
+
+- 2-token blocking alone: -1.62%. 4-token blocking alone: -2.97%.
+- Tile reuse on top of 4-token blocking: -0.43%. It pays only when there are several blocks and costs on single-block inputs.
+- Reload and packing optimizations: -8.72%; the only step before the follow-ups that removes the regressions.
+- Guarded direct `mss.st` of comb: -1.11%.
+- Sinkhorn rounds 2–10 on the tile: -57.60%.
+- First-round softmax and post sigmoid with exp2 on the tile: -52.35%.
+
+The first four factors together reduce the original by 12.79%; the two follow-ups remove a
+further 79.79% of what remains. This matches the baseline profile: the AME
+section was under 2% of the ticks, and the scalar Sinkhorn normalization and the
+`expf` calls held two thirds.
+
+### Changes retained in the final file
+
+1. 4-token blocking (iter-2): the pre and post tiles carry up to four tokens on four rows; comb keeps one 4x4 tile and its own Sinkhorn per token; tail blocks of 1 to 3 tokens zero-fill the unused rows and write only valid rows.
+2. Tile reuse (iter-3): the scale and bias tiles are packed once per column group; the column-group loop is the outermost loop.
+3. Reload and packing optimizations (iter-4): split sums with one accumulator per channel and the split loop outside; the four pre values loaded once per token; single-use seeds and in-block tile loads, so the backend emits no tile copies.
+4. Guarded direct access (iter-5): the comb row is written with `mss.st` when the descriptor has offset 0 and strides 16 and 1; any other layout keeps the scalar copy loop.
+5. Sinkhorn rounds 2–10 on the tile (iter-6): `mreduceadd.row`/`.col`, add epsilon, `mrec.ew`, `mmul.ew`; the first softmax round and the first column normalization stay scalar.
+6. exp2 on the tile (iter-7): the first-round softmax (`mreducemax.row`, `msub.ew`, `mmul.ew`, `mexp2.ew`, `mreduceadd.row`, `mrec.ew`, then add epsilon) and the post sigmoid; the pre sigmoid stays on the scalar `expf`.
+
+Fixed throughout: operator signature and input/output semantics, `mhc_mult=4`, 4x4 FP32
+AME tiles, the three epsilons of 1e-6, post multiplier 2, 10 Sinkhorn rounds with the
+original order and epsilon positions, the compiler, the gem5 configuration, the timing
+region, the cases and the MutaKernel criteria.
+
+### Caveats
+
+- `comb_mix` (from iter-6 on) and `post_mix` (from iter-7 on) are not bit-identical to
+  the original's. The divisions became multiplications by a correctly rounded
+  reciprocal, and the comb exponentials and the post sigmoid are evaluated as
+  `2^(x · log2 e)` instead of the driver's `expf`. On diagnostic runs against the host
+  reference, judged with the validator's oracle, the largest `|error| / tolerance` is
+  0.175 for `comb_mix` and 0.046 for `post_mix`; all eight cases pass the unchanged
+  tolerance `rtol=2e-6, atol=2e-7`. `layer_input` is bit-identical to the original's in
+  every diagnostic run because the pre sigmoid was left unchanged.
+- The timing model is gem5 Atomic SE: one cycle per instruction plus one cycle for a
+  four-byte instruction that straddles a 4-byte boundary. Memory latency, AME
+  instruction latency and matrix-unit behaviour are not modeled, so one tile
+  instruction costs the same as one scalar instruction. This ranking therefore does
+  not predict timing-mode performance.
+- Because of the misalignment penalty, results depend on code layout: the direct
+  store (iter-5) removes instructions in every case yet makes five cases slower than
+  its parent (see Notes). Differences of a few hundred thousand ticks between
+  candidates should not be over-read.
+- The direct-store fallback (any descriptor other than offset 0 and strides 16 and
+  1) is never executed by the harness. It was checked in a diagnostic run with the
+  guard forced to false.
+- Not changed: since iter-3 the column-group loop is outside the token loop, so each
+  token's RMS is computed once per group (three times per token) instead of once.
+  Removing that is outside the approved scope of the iterations.
+- The evaluation entry requires `normalize_axis`, a call to it and an `expf` call to
+  exist in the compiled kernel. The final file keeps them on paths that run for
+  every token (the first column normalization and the pre sigmoid); no call was
+  added just to satisfy that check.
