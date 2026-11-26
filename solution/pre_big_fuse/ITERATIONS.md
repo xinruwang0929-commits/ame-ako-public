@@ -95,6 +95,7 @@ report was restored by repeating the run. The latest detailed report lives at
 | 2 | baseline | 4-token blocking, original tile access | 677,479,000 | -2.97% | improved (minimum +1.59%); fastest blocking version |
 | 3 | iter 2 | 4-token blocking + tile reuse (scale/bias hoisted) | 674,567,000 | -3.39% | improved total by 0.43%; 4 cases regress vs iter 2 |
 | 4 | iter 3 | reload and packing optimizations | 615,740,000 | -11.81% | improved, no per-case regression |
+| 5 | iter 4 | guarded direct `mss.st` of the comb tile | 608,932,000 | -12.79% | improved total by 1.11%; 5 cases regress vs iter 4 |
 
 ## Iterations
 
@@ -378,3 +379,61 @@ report was restored by repeating the run. The latest detailed report lives at
   makes each AME section cost 10 instructions; this is small in ticks here but it is
   what lets the later candidates add tile operations cheaply.
 - **Next:** iter-5 = guarded direct `mss.st` of the comb tile, on this candidate.
+
+### Iter 5 — Direct memory access: guarded `mss.st` of the comb tile
+
+- **Parent:** iter-4 (`pre_big_fuse.step3_staging.mlir`, run `iter-4`).
+- **Hypothesis:** After the Sinkhorn the 16 comb values are copied one by one from the
+  stack tile to the output matrix: 16 loads and 16 stores with address computations.
+  When the output has the plain row-major layout, one AME strided store writes the
+  whole 64-byte row.
+- **Changes:** `solution/pre_big_fuse/pre_big_fuse.step3_direct.mlir`, iter-4 plus one
+  change. Once per call, `memref.extract_strided_metadata` reads the comb descriptor
+  and the direct path is enabled only if `offset == 0`, row stride `== 16` and column
+  stride `== 1`. On that path the tile is loaded from the stack and stored with
+  `ame.mss.st` at `base + tok*64` with a 16-byte segment stride, which is exactly row
+  `tok` of the output (4 segments of 16 bytes, `tok < tokens` from the loop bound,
+  4-byte element alignment from the type). Any other descriptor keeps the original
+  scalar `memref.store` loop. Nothing else is changed.
+- **Diagnostics (not used for ranking):**
+  - Compile check through the harness pass list: all anchors present, 565 static
+    instructions in `pre_big_fuse` (iter-4: 570); no tile copies.
+  - The direct sequence in `kernel.dis` is 9 instructions (`msettyp`, `mls.rm` of the
+    stack tile, address, `mss.st`) in place of the 16-iteration copy loop.
+  - The harness always passes a plain descriptor, so the formal run only exercises
+    the direct path. A diagnostic copy of this candidate with the guard forced to
+    false (no `mss.st` in its disassembly) and the candidate itself were each run on
+    (3 splits, 3 tokens, hidden 9) and (5, 6, hidden 7, profile 2): host reference
+    passed, and `post_mix`, `comb_mix`, `layer_input` were bit-identical to the
+    original's in all four runs. Both paths are therefore correct.
+- **Bench** (`scripts/pre_big_fuse/validate-pre-big-fuse.py`, eight fixed cases from
+  `scripts/pre_big_fuse/cases.json`):
+  - Candidate: solution/pre_big_fuse/pre_big_fuse.step3_direct.mlir
+  - Exit code 0 / `CORRECT=True` / eight-case MutaKernel: 8 of 8 pass
+  - kernel_ticks per case: original: 50958000; minimum: 17418000;
+    two-tokens-hidden-tail: 33468000; four-tokens-hidden-aligned: 67978000;
+    five-tokens-zero-pre-scale: 82493000; six-tokens-zero-post-scale: 101308000;
+    seven-tokens-hidden-tail: 115162000; eight-tokens-multiple-blocks: 140147000
+  - Total ticks: 608,932,000 (vs parent iter-4 615,740,000: -1.11%;
+    vs base 698,211,000: -12.79%)
+  - Per-case regressions vs parent (iter-4): minimum (1 token) +239,000 (+1.39%),
+    two-tokens-hidden-tail (2) +331,000 (+1.00%), original (3) +383,000 (+0.76%),
+    five-tokens-zero-pre-scale (5) +544,000 (+0.66%), six-tokens-zero-post-scale (6)
+    +396,000 (+0.39%). Improvements: four-tokens-hidden-aligned -2.63%,
+    seven-tokens-hidden-tail -2.98%, eight-tokens-multiple-blocks -2.32%.
+  - Per-case regressions vs base: none. minimum -0.55%, original -10.85%,
+    two-tokens-hidden-tail -6.92%, four-tokens-hidden-aligned -13.50%,
+    five-tokens-zero-pre-scale -10.88%, six-tokens-zero-post-scale -13.60%,
+    seven-tokens-hidden-tail -12.95%, eight-tokens-multiple-blocks -16.02%.
+- **Outputs:** post_mix, comb_mix and layer_input pass in all eight cases and are
+  bit-identical to the original's (diagnostic runs, both paths).
+- **Analysis:** The total is the lowest so far, so this is the parent of iter-6. The
+  direct store saves about 140 instructions per token, but five cases are slower than
+  iter-4 and the three that improve gain far more per token (eight-tokens: 416,000
+  ticks per token, seven-tokens: 506,000) than the removed copy loop can explain. A
+  one-cycle-per-instruction model with a penalty for misaligned four-byte instructions
+  makes every candidate sensitive to where its loops land relative to 4-byte
+  boundaries; the size of these shifts points at code layout rather than at the store
+  itself. That explanation is checked against the instruction traces in the note below
+  the iteration list.
+- **Next:** iter-6 = Sinkhorn rounds 2 to 10 on the tile, on this candidate.
