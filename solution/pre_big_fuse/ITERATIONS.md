@@ -91,6 +91,7 @@ report was restored by repeating the run. The latest detailed report lives at
 | Iter | Parent | Title | Total ticks | vs base | Status |
 |------|--------|-------|-------------|---------|--------|
 | baseline (rerun) | — | Unmodified original | 698,211,000 | 0.00% | baseline |
+| 1 | baseline | 2-token blocking, original tile access | 686,899,000 | -1.62% | improved (minimum +1.59%) |
 
 ## Iterations
 
@@ -138,3 +139,52 @@ report was restored by repeating the run. The latest detailed report lives at
   `expf` calls hold two thirds of the ticks.
 - **Next:** iter-1 (2-token blocking) and iter-2 (4-token blocking), both derived from
   this original.
+
+### Iter 1 — 2-token blocking, original tile access strategy
+
+- **Parent:** original baseline (`pre_big_fuse.base.mlir`, run `baseline`).
+- **Hypothesis:** A 4x4 tile can hold the pre (or post) values of four tokens, but the
+  original uses only its first row, zero-fills the other three rows of three tiles and
+  runs a full AME section for every token. Two tokens per block removes that zero fill
+  and runs two AME sections per two tokens for pre/post instead of four. The comb tile
+  is one token's 4x4 channel-mixing matrix, so comb keeps one section per token and its
+  own Sinkhorn.
+- **Changes:** `solution/pre_big_fuse/pre_big_fuse.step1_2tok.mlir`, built independently
+  from the original. The outer loop steps by two tokens with
+  `valid = min(2, tokens - t0)`. Every token keeps its own RMS, now stored per row of
+  the block. pre/post: tile row r is token t0+r, rows at or above `valid` are zero-filled
+  as before, the sigmoid epilogue reads only valid rows, the pre values are kept per row
+  and `pre_apply` runs once per token of the block. comb: per token of the block with
+  the original pack, AME section and Sinkhorn. Tile packing, the `mls.rm` loads and the
+  original `%cfg` seeding are unchanged, so the tile reuse and memory access strategy
+  are the original's.
+- **Diagnostics (not used for ranking):** compile check through the harness pass list:
+  all anchors present, 736 static instructions in `pre_big_fuse` (original: 441).
+  Single-case pipeline runs on (3 splits, 3 tokens, hidden 9), (1, 1, 1) and
+  (3, 5, hidden 5, profile 1): host reference passed, and the `post_mix`, `comb_mix`
+  and `layer_input` hex outputs were bit-identical to the original's in each.
+- **Bench** (`scripts/pre_big_fuse/validate-pre-big-fuse.py`, eight fixed cases from
+  `scripts/pre_big_fuse/cases.json`):
+  - Candidate: solution/pre_big_fuse/pre_big_fuse.step1_2tok.mlir
+  - Exit code 0 / `CORRECT=True` / eight-case MutaKernel: 8 of 8 pass
+  - kernel_ticks per case: original: 56479000; minimum: 17793000;
+    two-tokens-hidden-tail: 35395000; four-tokens-hidden-aligned: 76874000;
+    five-tokens-zero-pre-scale: 91429000; six-tokens-zero-post-scale: 115072000;
+    seven-tokens-hidden-tail: 130080000; eight-tokens-multiple-blocks: 163777000
+  - Total ticks: 686,899,000 (vs parent = original 698,211,000: -1.62%)
+  - Per-case regressions vs parent = vs base: minimum (1 token) +279,000 (+1.59%).
+    The other seven improve: original -1.19%, two-tokens-hidden-tail -1.56%,
+    four-tokens-hidden-aligned -2.19%, five-tokens-zero-pre-scale -1.23%,
+    six-tokens-zero-post-scale -1.86%, seven-tokens-hidden-tail -1.67%,
+    eight-tokens-multiple-blocks -1.86%.
+- **Outputs:** post_mix, comb_mix and layer_input pass in all eight cases and are
+  bit-identical to the original's (diagnostic runs); the floating-point operations per
+  element are unchanged.
+- **Analysis:** The saving per token is about 389,000 ticks on the eight-tokens case
+  (3,110,000 / 8): the zero fill of the pre/post tiles is gone and pre/post share one
+  AME section per two tokens. The gain is a little larger than the estimate made from
+  the baseline profile, because the zero-filled rows cost more than the AME sections
+  they replaced. The single-token case regresses: one token is one block whose tail
+  path does the original's work plus the block bookkeeping (`valid`, the RMS stored and
+  reloaded per tile, the pre values stored per row), with nothing to amortize it.
+- **Next:** iter-2 = 4-token blocking, derived from the same original.

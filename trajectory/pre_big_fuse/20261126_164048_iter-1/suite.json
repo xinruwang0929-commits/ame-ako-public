@@ -1,0 +1,133 @@
+{
+  "passed": true,
+  "candidate": "/home/wangxinru/ame-ako-public.xpeRNH/solution/pre_big_fuse/pre_big_fuse.step1_2tok.mlir",
+  "kernel_ticks_total": 686899000,
+  "gem5_commit": "6677b2c8f6e76363050427009d47c5481f9e53bf",
+  "mutakernel_commit": "693e407893c0ffb66dc1fb4661dea6e02506be77",
+  "timing": "gem5 Atomic SE: C wrapper entry to first instruction back in main",
+  "fp32_rtol": 2e-06,
+  "fp32_atol": 2e-07,
+  "bf16_check": "raw bits",
+  "cases": [
+    {
+      "id": "original",
+      "splits": 3,
+      "tokens": 3,
+      "hidden": 9,
+      "profile": 0,
+      "status": "pass",
+      "kernel_ticks": 56479000,
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": [],
+        "reason": "all 3 compared output leaf/leaves agree"
+      }
+    },
+    {
+      "id": "minimum",
+      "splits": 1,
+      "tokens": 1,
+      "hidden": 1,
+      "profile": 0,
+      "status": "pass",
+      "kernel_ticks": 17793000,
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": [],
+        "reason": "all 3 compared output leaf/leaves agree"
+      }
+    },
+    {
+      "id": "two-tokens-hidden-tail",
+      "splits": 2,
+      "tokens": 2,
+      "hidden": 3,
+      "profile": 0,
+      "status": "pass",
+      "kernel_ticks": 35395000,
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": [],
+        "reason": "all 3 compared output leaf/leaves agree"
+      }
+    },
+    {
+      "id": "four-tokens-hidden-aligned",
+      "splits": 4,
+      "tokens": 4,
+      "hidden": 8,
+      "profile": 0,
+      "status": "pass",
+      "kernel_ticks": 76874000,
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": [],
+        "reason": "all 3 compared output leaf/leaves agree"
+      }
+    },
+    {
+      "id": "five-tokens-zero-pre-scale",
+      "splits": 3,
+      "tokens": 5,
+      "hidden": 5,
+      "profile": 1,
+      "status": "pass",
+      "kernel_ticks": 91429000,
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": [],
+        "reason": "all 3 compared output leaf/leaves agree"
+      }
+    },
+    {
+      "id": "six-tokens-zero-post-scale",
+      "splits": 5,
+      "tokens": 6,
+      "hidden": 7,
+      "profile": 2,
+      "status": "pass",
+      "kernel_ticks": 115072000,
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": [],
+        "reason": "all 3 compared output leaf/leaves agree"
+      }
+    },
+    {
+      "id": "seven-tokens-hidden-tail",
+      "splits": 1,
+      "tokens": 7,
+      "hidden": 11,
+      "profile": 1,
+      "status": "pass",
+      "kernel_ticks": 130080000,
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": [],
+        "reason": "all 3 compared output leaf/leaves agree"
+      }
+    },
+    {
+      "id": "eight-tokens-multiple-blocks",
+      "splits": 5,
+      "tokens": 8,
+      "hidden": 16,
+      "profile": 2,
+      "status": "pass",
+      "kernel_ticks": 163777000,
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": [],
+        "reason": "all 3 compared output leaf/leaves agree"
+      }
+    }
+  ]
+}
