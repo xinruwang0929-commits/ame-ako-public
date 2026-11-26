@@ -97,6 +97,7 @@ report was restored by repeating the run. The latest detailed report lives at
 | 4 | iter 3 | reload and packing optimizations | 615,740,000 | -11.81% | improved, no per-case regression |
 | 5 | iter 4 | guarded direct `mss.st` of the comb tile | 608,932,000 | -12.79% | improved total by 1.11%; 5 cases regress vs iter 4 |
 | 6 | iter 5 | Sinkhorn rounds 2–10 on the tile | 258,214,000 | -63.02% | improved, no per-case regression |
+| 7 | iter 6 | first-round softmax and post sigmoid with exp2 on the tile | 123,039,000 | -82.38% | improved, no per-case regression |
 
 ## Iterations
 
@@ -498,6 +499,73 @@ report was restored by repeating the run. The latest detailed report lives at
   the anchor the evaluation entry requires), as does the scalar first round.
 - **Next:** iter-7 = first-round softmax and the post sigmoid with `mexp2.ew` and
   `mrec.ew` on the tile; the pre sigmoid stays scalar.
+
+### Iter 7 — First-round softmax and the post sigmoid with exp2 on the tile
+
+- **Parent:** iter-6 (`pre_big_fuse.step4_sinkhorn.mlir`, run `iter-6`).
+- **Hypothesis:** After iter 6 the 24 `expf` calls per token are the largest region,
+  46.8% of the ticks on the eight-tokens case, and 20 of them (16 in the first-round
+  softmax, 4 in the post sigmoid) do not feed the BF16-exact output. On the tile an
+  exponential is `mmul.ew` by log2(e) and `mexp2.ew`, and a reciprocal is `mrec.ew`.
+- **Changes:** `solution/pre_big_fuse/pre_big_fuse.step4_exp2.mlir`, iter-6 plus two
+  edits of the same kind.
+  1. Comb path, first round: the stable softmax runs on the affine tile that is
+     already in a register: `mreducemax.row`, `msub.ew` (affine minus the row
+     maximum), `mmul.ew` by a log2(e) tile, `mexp2.ew`, `mreduceadd.row`, `mrec.ew`,
+     `mmul.ew`, then `madd.ew` with the epsilon tile. The tile is stored to the stack
+     for the first column normalization, which is still the scalar `normalize_axis`.
+     The epsilon position is the original's (`q = e / sum`, then `q + eps`) and the
+     order and number of rounds are untouched.
+  2. pre/post path: the post sigmoid is computed on the tile as
+     `1 / (1 + 2^(-z log2 e))` with `mmul.ew`, `mexp2.ew`, `madd.ew` and `mrec.ew`,
+     stored, then the valid rows are multiplied by 2 and written to `post`. The pre
+     sigmoid keeps the scalar `expf` loop because pre feeds the BF16-exact
+     `layer_input`.
+  The three constant tiles (log2(e), −log2(e), 1) are packed once per call next to
+  the epsilon tile. No call without a purpose was added: the one `expf` call site and
+  the one `normalize_axis` call left in `pre_big_fuse` are both executed for every
+  token.
+- **Diagnostics (not used for ranking):**
+  - Compile check through the harness pass list: all anchors present, 638 static
+    instructions in `pre_big_fuse` (iter-6: 641); no tile copies. The softmax is 23
+    instructions.
+  - Single-case pipeline runs on (3 splits, 3 tokens, hidden 9), (1, 1, 1),
+    (3, 5, hidden 5, profile 1), (1, 7, hidden 11, profile 1), (5, 6, hidden 7,
+    profile 2), (5, 8, hidden 16, profile 2), (5, 7, hidden 11, profile 1) and
+    (3, 4, hidden 8): host reference passed in all eight; `layer_input` bit-identical
+    to the original's in all eight.
+  - Against the host reference, judged with the validator's own oracle on those runs:
+    largest `|error| / tolerance` for `post_mix` 0.046 and for `comb_mix` 0.175.
+- **Bench** (`scripts/pre_big_fuse/validate-pre-big-fuse.py`, eight fixed cases from
+  `scripts/pre_big_fuse/cases.json`):
+  - Candidate: solution/pre_big_fuse/pre_big_fuse.step4_exp2.mlir
+  - Exit code 0 / `CORRECT=True` / eight-case MutaKernel: 8 of 8 pass
+  - kernel_ticks per case: original: 10652000; minimum: 4002000;
+    two-tokens-hidden-tail: 6571000; four-tokens-hidden-aligned: 13923000;
+    five-tokens-zero-pre-scale: 15167000; six-tokens-zero-post-scale: 20689000;
+    seven-tokens-hidden-tail: 20609000; eight-tokens-multiple-blocks: 31426000
+  - Total ticks: 123,039,000 (vs parent iter-6 258,214,000: -52.35%;
+    vs base 698,211,000: -82.38%)
+  - Per-case regressions vs parent: none. Improvements from -45.58% (minimum) to
+    -56.86% (seven-tokens-hidden-tail); original -50.11%,
+    two-tokens-hidden-tail -51.90%, four-tokens-hidden-aligned -52.25%,
+    five-tokens-zero-pre-scale -54.76%, six-tokens-zero-post-scale -51.62%,
+    eight-tokens-multiple-blocks -49.81%.
+  - Per-case regressions vs base: none. From -77.15% (minimum) to -84.42%
+    (seven-tokens-hidden-tail); original -81.36%, two-tokens-hidden-tail -81.72%,
+    four-tokens-hidden-aligned -82.29%, five-tokens-zero-pre-scale -83.61%,
+    six-tokens-zero-post-scale -82.35%, eight-tokens-multiple-blocks -81.16%.
+- **Outputs:** `layer_input` passes in all eight cases and is bit-identical to the
+  original's (diagnostic runs; its path is unchanged). `post_mix` and `comb_mix` pass
+  in all eight cases and differ from the original's: `comb_mix` through the exp2 and
+  reciprocal of the first round on top of iter-6's change, `post_mix` through the
+  tile sigmoid.
+- **Analysis:** The saving per token is 3.35 to 3.90 million ticks: 20 `expf` calls
+  (about 3.06 million), the scalar softmax loops and the scalar post sigmoid, against
+  about 45 tile instructions per token. This is the lowest total of all candidates,
+  so it is the final version.
+- **Next:** copy this candidate byte for byte to `pre_big_fuse.mlir` and run the full
+  evaluation on that file.
 
 ## Notes
 
