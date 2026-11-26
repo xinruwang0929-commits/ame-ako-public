@@ -94,6 +94,7 @@ report was restored by repeating the run. The latest detailed report lives at
 | 1 | baseline | 2-token blocking, original tile access | 686,899,000 | -1.62% | improved (minimum +1.59%) |
 | 2 | baseline | 4-token blocking, original tile access | 677,479,000 | -2.97% | improved (minimum +1.59%); fastest blocking version |
 | 3 | iter 2 | 4-token blocking + tile reuse (scale/bias hoisted) | 674,567,000 | -3.39% | improved total by 0.43%; 4 cases regress vs iter 2 |
+| 4 | iter 3 | reload and packing optimizations | 615,740,000 | -11.81% | improved, no per-case regression |
 
 ## Iterations
 
@@ -306,3 +307,74 @@ report was restored by repeating the run. The latest detailed report lives at
 - **Next:** iter-4 = reload and packing optimizations on this candidate: unroll the
   channel loop of `pre_apply` so the pre values are loaded once, restructure the split
   sums, and use single-use seeds in the AME sections.
+
+### Iter 4 — Reload and packing optimizations
+
+- **Parent:** iter-3 (`pre_big_fuse.step2_reuse.mlir`, run `iter-3`).
+- **Hypothesis:** After iter-3 most of the non-Sinkhorn ticks are scalar staging: the
+  split sums recompute the address of every `mul` element and load one element per
+  loop iteration, `pre_apply` reloads the four pre values for every hidden element,
+  and every AME section pays six copy sequences because the reused tiles are spilled
+  at group level and restored at each use and the `%cfg` seed is used several times.
+- **Changes:** `solution/pre_big_fuse/pre_big_fuse.step3_staging.mlir`, iter-3 plus
+  three edits.
+  1. Split sums: for each tile row the split loop is now the outer loop with one
+     accumulator per channel and the four channels unrolled, so the four contiguous
+     `mul` values share one address computation. Each channel still adds the splits in
+     order starting from 0.0, so every sum is bit-identical to the original's.
+  2. `pre_apply`: the four channels are written out explicitly and the four pre values
+     are loaded once per token, outside the hidden loop.
+  3. AME sections: every seed is used once (a fresh type seed for each load and for the
+     multiply, the product as the seed of the add), and the scale and bias tiles are
+     loaded inside the block from the buffers that are still packed once per group.
+     No tile value crosses the token-block loop any more.
+- **Diagnostics (not used for ranking):**
+  - Compile check through the harness pass list: all anchors present, 570 static
+    instructions in `pre_big_fuse` (iter-3: 638).
+  - Tile copies in `kernel.dis`: none. `mgettyp`, `mls.1r`, `mss.1r` and the
+    `amestatus` accesses are all gone (iter-3: 6 `mss.1r`, 8 `mls.1r`, 14 `csrr`,
+    14 `csrw`). Each AME section is 10 instructions: three `msettyp` + `mls.rm` pairs,
+    `msettyp`, `mmul.ew`, `madd.ew`, `mss.rm` (iter-3: about 47).
+  - Split loop: 17 instructions per tile row and split, with four loads at offsets
+    0, 4, 8 and 12 and four `fadd.s`; before, each element had its own address
+    computation of about 12 instructions.
+  - `pre_apply`: four `flw` per token for the pre values instead of four per hidden
+    element. With the loads left inside the loop the compiler did not hoist them
+    (the loop is emitted as a guard followed by the body), so the hoist is written
+    in the MLIR source.
+  - Scalar spills: stack frame 704 bytes with 19 saved registers in the prologue
+    (iter-3: 496 bytes, 19). The frame is 208 bytes larger although the tile spill
+    slots are gone; the function body has 89 static 64-bit load/store instructions
+    of the spill-and-descriptor-reload kind against 98 in iter-3, and neither the
+    split loop nor the `pre_apply` loop contains a stack reload.
+  - Single-case pipeline runs on (3 splits, 3 tokens, hidden 9), (1, 1, 1),
+    (3, 5, hidden 5, profile 1), (1, 7, hidden 11, profile 1) and (5, 6, hidden 7,
+    profile 2): host reference passed; `post_mix`, `comb_mix` and `layer_input`
+    bit-identical to the original's.
+- **Bench** (`scripts/pre_big_fuse/validate-pre-big-fuse.py`, eight fixed cases from
+  `scripts/pre_big_fuse/cases.json`):
+  - Candidate: solution/pre_big_fuse/pre_big_fuse.step3_staging.mlir
+  - Exit code 0 / `CORRECT=True` / eight-case MutaKernel: 8 of 8 pass
+  - kernel_ticks per case: original: 50575000; minimum: 17179000;
+    two-tokens-hidden-tail: 33137000; four-tokens-hidden-aligned: 69814000;
+    five-tokens-zero-pre-scale: 81949000; six-tokens-zero-post-scale: 100912000;
+    seven-tokens-hidden-tail: 118701000; eight-tokens-multiple-blocks: 143473000
+  - Total ticks: 615,740,000 (vs parent iter-3 674,567,000: -8.72%;
+    vs base 698,211,000: -11.81%)
+  - Per-case regressions vs parent: none. Improvements from -6.42% (seven-tokens) to
+    -11.80% (eight-tokens); original -7.49%, minimum -7.36%,
+    two-tokens-hidden-tail -6.83%, four-tokens-hidden-aligned -9.04%,
+    five-tokens-zero-pre-scale -7.40%, six-tokens-zero-post-scale -9.11%.
+  - Per-case regressions vs base: none. The minimum case is now below the original
+    (-1.91%); the others run from -7.84% (two-tokens-hidden-tail) to -14.03%
+    (eight-tokens-multiple-blocks).
+- **Outputs:** post_mix, comb_mix and layer_input pass in all eight cases and are
+  bit-identical to the original's (diagnostic runs).
+- **Analysis:** Every case improves against both the parent and the original, and the
+  single-token case recovers the regression that blocking and reuse had introduced.
+  The gain grows with the split count and the hidden size, which is where the split
+  sums and `pre_apply` dominate: eight-tokens (5 splits, hidden 16) gains 11.80%,
+  seven-tokens (1 split, hidden 11) 6.42%. The tile copies are gone entirely, which
+  makes each AME section cost 10 instructions; this is small in ticks here but it is
+  what lets the later candidates add tile operations cheaply.
+- **Next:** iter-5 = guarded direct `mss.st` of the comb tile, on this candidate.

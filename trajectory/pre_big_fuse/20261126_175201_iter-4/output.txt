@@ -1,0 +1,10 @@
+original: pass, 50575000 ticks
+minimum: pass, 17179000 ticks
+two-tokens-hidden-tail: pass, 33137000 ticks
+four-tokens-hidden-aligned: pass, 69814000 ticks
+five-tokens-zero-pre-scale: pass, 81949000 ticks
+six-tokens-zero-post-scale: pass, 100912000 ticks
+seven-tokens-hidden-tail: pass, 118701000 ticks
+eight-tokens-multiple-blocks: pass, 143473000 ticks
+CORRECT=True
+METRIC kernel_ticks=615740000
