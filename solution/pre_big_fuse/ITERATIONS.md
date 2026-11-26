@@ -437,3 +437,44 @@ report was restored by repeating the run. The latest detailed report lives at
   itself. That explanation is checked against the instruction traces in the note below
   the iteration list.
 - **Next:** iter-6 = Sinkhorn rounds 2 to 10 on the tile, on this candidate.
+
+## Notes
+
+### Why five cases are slower than in iter 4
+
+A traced diagnostic run of the two already-tested candidates on five cases (the same
+pipeline script and environment as the validator, no new candidate, `suite.json`
+untouched) reproduces the suite numbers exactly:
+
+| Case (tokens) | iter-4 instrs | penalized fetches | cycles | iter-5 instrs | penalized fetches | cycles |
+|---------------|--------------:|------------------:|-------:|--------------:|------------------:|-------:|
+| minimum (1) | 14,402 | 2,777 | 17,179 | 14,239 | 3,179 | 17,418 |
+| two-tokens-hidden-tail (2) | 27,662 | 5,475 | 33,137 | 27,383 | 6,085 | 33,468 |
+| four-tokens-hidden-aligned (4) | 55,831 | 13,983 | 69,814 | 55,316 | 12,662 | 67,978 |
+| five-tokens-zero-pre-scale (5) | 68,143 | 13,806 | 81,949 | 67,522 | 14,971 | 82,493 |
+| eight-tokens-multiple-blocks (8) | 114,714 | 28,760 | 143,473 | 113,689 | 26,459 | 140,147 |
+
+"Penalized fetches" are executed four-byte instructions at an address ≡ 2 (mod 4);
+cycles = instructions + penalized fetches.
+
+The direct store removes instructions in every case, 163 in the single-token case and
+1,025 in the eight-token case. What decides the sign of the per-case change is the
+number of penalized fetches: +402, +610 and +1,165 in the three traced cases that
+regress against iter 4. When the function changed, the loops after the store moved
+relative to the 4-byte boundaries and more of their four-byte instructions now straddle
+one. The regressions against iter 4 are therefore a code-layout effect of this timing
+model, not extra work, and differences of a few hundred thousand ticks between
+candidates should not be over-read.
+
+### Profile after iter 5 (eight-tokens case, 140,147 cycles)
+
+| Region | cycles | share |
+|---|---:|---:|
+| `normalize_axis` (19 calls per token) | 81,696 | 58.3% |
+| `expf` (24 calls per token: 16 softmax, 8 sigmoid) | 29,316 | 20.9% |
+| `pre_big_fuse` body: `pre_apply`, split sums, scalar softmax loops, sigmoid loops | 29,135 | 20.8% |
+
+The two callees hold 79.2% of the ticks, so the two follow-up experiments keep their
+targets: iter-6 replaces 18 of the 19 `normalize_axis` calls per token, iter-7 the 16
+softmax `expf` calls and the 4 `expf` calls of the post sigmoid. No other region is
+larger, so the plan's choice stands.
