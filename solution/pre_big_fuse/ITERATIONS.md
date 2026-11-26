@@ -96,6 +96,7 @@ report was restored by repeating the run. The latest detailed report lives at
 | 3 | iter 2 | 4-token blocking + tile reuse (scale/bias hoisted) | 674,567,000 | -3.39% | improved total by 0.43%; 4 cases regress vs iter 2 |
 | 4 | iter 3 | reload and packing optimizations | 615,740,000 | -11.81% | improved, no per-case regression |
 | 5 | iter 4 | guarded direct `mss.st` of the comb tile | 608,932,000 | -12.79% | improved total by 1.11%; 5 cases regress vs iter 4 |
+| 6 | iter 5 | Sinkhorn rounds 2–10 on the tile | 258,214,000 | -63.02% | improved, no per-case regression |
 
 ## Iterations
 
@@ -437,6 +438,66 @@ report was restored by repeating the run. The latest detailed report lives at
   itself. That explanation is checked against the instruction traces in the note below
   the iteration list.
 - **Next:** iter-6 = Sinkhorn rounds 2 to 10 on the tile, on this candidate.
+
+### Iter 6 — Sinkhorn rounds 2 to 10 on the tile
+
+- **Parent:** iter-5 (`pre_big_fuse.step3_direct.mlir`, run `iter-5`).
+- **Hypothesis:** After iter 5 the 19 `normalize_axis` calls per token are 58.3% of
+  the ticks. Each call reads every element twice through a runtime row/column select.
+  On the tile one normalization is `mreduceadd.row` or `.col` (sequential sum,
+  broadcast), add epsilon, `mrec.ew`, `mmul.ew`: five instructions.
+- **Changes:** `solution/pre_big_fuse/pre_big_fuse.step4_sinkhorn.mlir`, iter-5 plus
+  one change in the comb path. The first round is untouched: scalar stable softmax,
+  then `q = e / sum + eps`, then the first column normalization through
+  `normalize_axis`. The remaining nine rounds (row then column each) run on the tile:
+  the stack tile and an epsilon tile (16 copies of eps, filled once per call) are
+  loaded, then nine times `mreduceadd.row` → `madd.ew` with the epsilon tile →
+  `mrec.ew` → `mmul.ew`, and the same with `mreduceadd.col`. The final tile goes to
+  the guarded `mss.st`; the fallback layout stores the tile to the stack first and
+  keeps the scalar copy loop. Order, round count and epsilon position are the
+  original's; the division `v / (sum + eps)` is now `v × (1 / (sum + eps))`.
+- **Diagnostics (not used for ranking):**
+  - Compile check through the harness pass list: all anchors present, 641 static
+    instructions in `pre_big_fuse` (iter-5: 565); no tile copies.
+  - The Sinkhorn section in `kernel.dis` is 95 instructions: two `msettyp` + `mls.rm`,
+    18 × (`msettyp`, `mreduceadd`, `madd.ew`, `mrec.ew`, `mmul.ew`), `mss.st`.
+  - Single-case pipeline runs on (3 splits, 3 tokens, hidden 9), (1, 1, 1),
+    (3, 5, hidden 5, profile 1), (1, 7, hidden 11, profile 1), (5, 6, hidden 7,
+    profile 2) and (5, 8, hidden 16, profile 2): host reference passed in all six;
+    `post_mix` and `layer_input` bit-identical to the original's.
+  - `comb_mix` of those runs against the host reference, judged with the validator's
+    own oracle: largest `|error| / tolerance` 0.149, largest absolute error 1.19e-7.
+- **Bench** (`scripts/pre_big_fuse/validate-pre-big-fuse.py`, eight fixed cases from
+  `scripts/pre_big_fuse/cases.json`):
+  - Candidate: solution/pre_big_fuse/pre_big_fuse.step4_sinkhorn.mlir
+  - Exit code 0 / `CORRECT=True` / eight-case MutaKernel: 8 of 8 pass
+  - kernel_ticks per case: original: 21353000; minimum: 7353000;
+    two-tokens-hidden-tail: 13661000; four-tokens-hidden-aligned: 29157000;
+    five-tokens-zero-pre-scale: 33526000; six-tokens-zero-post-scale: 42767000;
+    seven-tokens-hidden-tail: 47786000; eight-tokens-multiple-blocks: 62611000
+  - Total ticks: 258,214,000 (vs parent iter-5 608,932,000: -57.60%;
+    vs base 698,211,000: -63.02%)
+  - Per-case regressions vs parent: none. Improvements from -55.34%
+    (eight-tokens-multiple-blocks) to -59.36% (five-tokens-zero-pre-scale); original
+    -58.11%, minimum -57.78%, two-tokens-hidden-tail -59.18%,
+    four-tokens-hidden-aligned -57.10%, six-tokens-zero-post-scale -57.78%,
+    seven-tokens-hidden-tail -58.50%.
+  - Per-case regressions vs base: none. From -58.02% (minimum) to -63.88%
+    (seven-tokens-hidden-tail); original -62.65%, two-tokens-hidden-tail -62.00%,
+    four-tokens-hidden-aligned -62.90%, five-tokens-zero-pre-scale -63.80%,
+    six-tokens-zero-post-scale -63.53%, eight-tokens-multiple-blocks -62.48%.
+- **Outputs:** post_mix and layer_input pass in all eight cases and are bit-identical
+  to the original's (their code paths are unchanged; diagnostic runs). `comb_mix`
+  passes in all eight cases and is the first output whose values differ from the
+  original's: the reciprocal-multiply of rounds 2 to 10 changes individual results by
+  up to about 1.2e-7, 15% of the tolerance (diagnostic runs).
+- **Analysis:** The saving per token is 9.6 to 10.1 million ticks and is almost the
+  same in every case, as expected for a change that does not depend on shape: 18
+  calls of about 538 cycles each are replaced by 95 instructions. The scalar
+  `normalize_axis` remains for the first column normalization (one call per token, and
+  the anchor the evaluation entry requires), as does the scalar first round.
+- **Next:** iter-7 = first-round softmax and the post sigmoid with `mexp2.ew` and
+  `mrec.ew` on the tile; the pre sigmoid stays scalar.
 
 ## Notes
 

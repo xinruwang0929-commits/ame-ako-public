@@ -1,0 +1,21 @@
+{
+  "label": "iter-6",
+  "candidate": "solution/pre_big_fuse/pre_big_fuse.step4_sinkhorn.mlir",
+  "sha256": "0a5d151386bf65c03cf98795cb2fe8cfc0e0120319f01c3603bf02da42926e78",
+  "exit_code": 0,
+  "passed": true,
+  "completed_cases": 8,
+  "total_ticks": 258214000,
+  "parent_label": "iter-5",
+  "parent_suite": "trajectory/pre_big_fuse/20261126_175508_iter-5/suite.json",
+  "vs": {
+    "parent": {
+      "ticks": 608932000,
+      "change": "-57.60%"
+    },
+    "baseline": {
+      "ticks": 698211000,
+      "change": "-63.02%"
+    }
+  }
+}

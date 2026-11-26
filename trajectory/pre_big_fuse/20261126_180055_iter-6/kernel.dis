@@ -1,0 +1,657 @@
+# 中文阅读说明
+# 比较自动生成版时先固定分片数、形状、Sinkhorn 轮数、浮点规则和 LLVM 版本。
+# 先在 AME Dialect 对照分片/列组循环、打包填零和 tile 搬运，再看 LLVM IR 的地址、分支与重复载入。
+# 如果额外保存/恢复只在反汇编出现，应查后端。比较所在循环及动态次数，避免只数文本行数。
+# 最终 ELF 的算子反汇编。各行依次给出地址、机器编码、助记符和操作数。
+0000000000011fe6 <pre_big_fuse>:
+   11fe6: d0010113     	addi	sp, sp, -0x300
+   11fea: 2e113c23     	sd	ra, 0x2f8(sp)
+   11fee: 2e813823     	sd	s0, 0x2f0(sp)
+   11ff2: 2e913423     	sd	s1, 0x2e8(sp)
+   11ff6: 2f213023     	sd	s2, 0x2e0(sp)
+   11ffa: 2d313c23     	sd	s3, 0x2d8(sp)
+   11ffe: 2d413823     	sd	s4, 0x2d0(sp)
+   12002: 2d513423     	sd	s5, 0x2c8(sp)
+   12006: 2d613023     	sd	s6, 0x2c0(sp)
+   1200a: 2b713c23     	sd	s7, 0x2b8(sp)
+   1200e: 2b813823     	sd	s8, 0x2b0(sp)
+   12012: 2b913423     	sd	s9, 0x2a8(sp)
+   12016: 2ba13023     	sd	s10, 0x2a0(sp)
+   1201a: 29b13c23     	sd	s11, 0x298(sp)
+   1201e: 28813827     	fsd	fs0, 0x290(sp)
+   12022: 28913427     	fsd	fs1, 0x288(sp)
+   12026: 29213027     	fsd	fs2, 0x280(sp)
+   1202a: 27313c27     	fsd	fs3, 0x278(sp)
+   1202e: 27413827     	fsd	fs4, 0x270(sp)
+   12032: 27513427     	fsd	fs5, 0x268(sp)
+   12036: 0600         	addi	s0, sp, 0x300
+   12038: fc017113     	andi	sp, sp, -0x40
+   1203c: 8a2e         	mv	s4, a1
+   1203e: 7c50         	ld	a2, 0xb8(s0)
+   12040: 7448         	ld	a0, 0xa8(s0)
+   12042: 784c         	ld	a1, 0xb0(s0)
+   12044: 24d13823     	sd	a3, 0x250(sp)
+   12048: 24e13c23     	sd	a4, 0x258(sp)
+   1204c: 26f13023     	sd	a5, 0x260(sp)
+   12050: 22d13c23     	sd	a3, 0x238(sp)
+   12054: 24e13023     	sd	a4, 0x240(sp)
+   12058: 24f13423     	sd	a5, 0x248(sp)
+   1205c: 22a13023     	sd	a0, 0x220(sp)
+   12060: 22b13423     	sd	a1, 0x228(sp)
+   12064: 22c13823     	sd	a2, 0x230(sp)
+# 源文件的 ame.acquire 映射到所有权请求。后续按返回值最低位分流。
+   12068: a490052b     	ame.acquire	a0, zero
+   1206c: 00157593     	andi	a1, a0, 0x1
+   12070: 4505         	li	a0, 0x1
+   12072: 74058a63     	beqz	a1, 0x127c6 <pre_big_fuse+0x7e0>
+   12076: 84c2         	mv	s1, a6
+   12078: 89b6         	mv	s3, a3
+   1207a: 4501         	li	a0, 0x0
+   1207c: 4581         	li	a1, 0x0
+   1207e: 07043f03     	ld	t5, 0x70(s0)
+   12082: 03043b03     	ld	s6, 0x30(s0)
+   12086: 060a         	slli	a2, a2, 0x2
+   12088: 01043b83     	ld	s7, 0x10(s0)
+   1208c: d03674d3     	fcvt.s.lu	fs1, a2
+   12090: 1c010f93     	addi	t6, sp, 0x1c0
+   12094: 18010913     	addi	s2, sp, 0x180
+   12098: 14010a93     	addi	s5, sp, 0x140
+   1209c: 10010c13     	addi	s8, sp, 0x100
+   120a0: 358636b7     	lui	a3, 0x35863
+   120a4: 460d         	li	a2, 0x3
+   120a6: 7bd68693     	addi	a3, a3, 0x7bd
+   120aa: a019         	j	0x120b0 <pre_big_fuse+0xca>
+   120ac: 0585         	addi	a1, a1, 0x1
+   120ae: 0541         	addi	a0, a0, 0x10
+   120b0: 02b64063     	blt	a2, a1, 0x120d0 <pre_big_fuse+0xea>
+   120b4: 4881         	li	a7, 0x0
+   120b6: 87aa         	mv	a5, a0
+   120b8: fe064ae3     	bltz	a2, 0x120ac <pre_big_fuse+0xc6>
+   120bc: 0c010813     	addi	a6, sp, 0xc0
+   120c0: 983e         	add	a6, a6, a5
+   120c2: 00d82023     	sw	a3, 0x0(a6)
+   120c6: 0885         	addi	a7, a7, 0x1
+   120c8: 0791         	addi	a5, a5, 0x4
+   120ca: ff1659e3     	bge	a2, a7, 0x120bc <pre_big_fuse+0xd6>
+   120ce: bff9         	j	0x120ac <pre_big_fuse+0xc6>
+   120d0: 4781         	li	a5, 0x0
+   120d2: 35863537     	lui	a0, 0x35863
+   120d6: f0000953     	fmv.w.x	fs2, zero
+   120da: 7bd50513     	addi	a0, a0, 0x7bd
+   120de: f0050453     	fmv.w.x	fs0, a0
+   120e2: 3f800537     	lui	a0, 0x3f800
+   120e6: f00509d3     	fmv.w.x	fs3, a0
+   120ea: 20300537     	lui	a0, 0x20300
+   120ee: 4c8d         	li	s9, 0x3
+   120f0: 12050513     	addi	a0, a0, 0x120
+   120f4: ecaa         	sd	a0, 0x58(sp)
+   120f6: 6521         	lui	a0, 0x8
+   120f8: 157d         	addi	a0, a0, -0x1
+   120fa: e82a         	sd	a0, 0x10(sp)
+   120fc: ec3a         	sd	a4, 0x18(sp)
+   120fe: a019         	j	0x12104 <pre_big_fuse+0x11e>
+   12100: 7782         	ld	a5, 0x20(sp)
+   12102: 0785         	addi	a5, a5, 0x1
+   12104: 4509         	li	a0, 0x2
+   12106: 6af54d63     	blt	a0, a5, 0x127c0 <pre_big_fuse+0x7da>
+   1210a: 4501         	li	a0, 0x0
+   1210c: 4581         	li	a1, 0x0
+   1210e: 4601         	li	a2, 0x0
+   12110: 00279d13     	slli	s10, a5, 0x2
+   12114: 6434         	ld	a3, 0x48(s0)
+   12116: 96ea         	add	a3, a3, s10
+   12118: 0006a787     	flw	fa5, 0x0(a3)
+   1211c: f03e         	sd	a5, 0x20(sp)
+   1211e: ffe78693     	addi	a3, a5, -0x2
+   12122: 00d036b3     	snez	a3, a3
+   12126: 16fd         	addi	a3, a3, -0x1
+   12128: a021         	j	0x12130 <pre_big_fuse+0x14a>
+   1212a: 0605         	addi	a2, a2, 0x1
+   1212c: 05c1         	addi	a1, a1, 0x10
+   1212e: 0511         	addi	a0, a0, 0x4
+   12130: 02cccc63     	blt	s9, a2, 0x12168 <pre_big_fuse+0x182>
+   12134: 4e81         	li	t4, 0x0
+   12136: 00a6f7b3     	and	a5, a3, a0
+   1213a: 882e         	mv	a6, a1
+   1213c: fe0cc7e3     	bltz	s9, 0x1212a <pre_big_fuse+0x144>
+   12140: 00fe88b3     	add	a7, t4, a5
+   12144: 98ea         	add	a7, a7, s10
+   12146: 088a         	slli	a7, a7, 0x2
+   12148: 98fa         	add	a7, a7, t5
+   1214a: 0008a707     	flw	fa4, 0x0(a7)
+   1214e: 010908b3     	add	a7, s2, a6
+   12152: 010a8e33     	add	t3, s5, a6
+   12156: 00f8a027     	fsw	fa5, 0x0(a7)
+   1215a: 00ee2027     	fsw	fa4, 0x0(t3)
+   1215e: 0e85         	addi	t4, t4, 0x1
+   12160: 0811         	addi	a6, a6, 0x4
+   12162: fddcdfe3     	bge	s9, t4, 0x12140 <pre_big_fuse+0x15a>
+   12166: b7d1         	j	0x1212a <pre_big_fuse+0x144>
+   12168: 4881         	li	a7, 0x0
+   1216a: 4e01         	li	t3, 0x0
+   1216c: 4e81         	li	t4, 0x0
+   1216e: fc6a         	sd	s10, 0x38(sp)
+   12170: a099         	j	0x121b6 <pre_big_fuse+0x1d0>
+   12172: 08010d13     	addi	s10, sp, 0x80
+   12176: 0b843f03     	ld	t5, 0xb8(s0)
+   1217a: 0c843903     	ld	s2, 0xc8(s0)
+   1217e: 09843a83     	ld	s5, 0x98(s0)
+   12182: 03043b03     	ld	s6, 0x30(s0)
+   12186: 855e         	mv	a0, s7
+   12188: 01043b83     	ld	s7, 0x10(s0)
+   1218c: 6dc2         	ld	s11, 0x10(sp)
+   1218e: 54050563     	beqz	a0, 0x126d8 <pre_big_fuse+0x6f2>
+   12192: 6e86         	ld	t4, 0x40(sp)
+   12194: 0e91         	addi	t4, t4, 0x4
+   12196: 7e22         	ld	t3, 0x28(sp)
+   12198: 040e0e13     	addi	t3, t3, 0x40
+   1219c: 78c2         	ld	a7, 0x30(sp)
+   1219e: 10088893     	addi	a7, a7, 0x100
+   121a2: 6762         	ld	a4, 0x18(sp)
+   121a4: 07043f03     	ld	t5, 0x70(s0)
+   121a8: 1c010f93     	addi	t6, sp, 0x1c0
+   121ac: 18010913     	addi	s2, sp, 0x180
+   121b0: 14010a93     	addi	s5, sp, 0x140
+   121b4: 7d62         	ld	s10, 0x38(sp)
+   121b6: f4eed5e3     	bge	t4, a4, 0x12100 <pre_big_fuse+0x11a>
+   121ba: 41d705b3     	sub	a1, a4, t4
+   121be: 4511         	li	a0, 0x4
+   121c0: f0ae         	sd	a1, 0x60(sp)
+   121c2: 00a5c463     	blt	a1, a0, 0x121ca <pre_big_fuse+0x1e4>
+   121c6: 4511         	li	a0, 0x4
+   121c8: f0aa         	sd	a0, 0x60(sp)
+   121ca: 7502         	ld	a0, 0x20(sp)
+   121cc: 4589         	li	a1, 0x2
+   121ce: e0f6         	sd	t4, 0x40(sp)
+   121d0: f846         	sd	a7, 0x30(sp)
+   121d2: f472         	sd	t3, 0x28(sp)
+   121d4: 36b51463     	bne	a0, a1, 0x1253c <pre_big_fuse+0x556>
+   121d8: 4581         	li	a1, 0x0
+   121da: aa6d         	j	0x12394 <pre_big_fuse+0x3ae>
+   121dc: 0208         	addi	a0, sp, 0x100
+   121de: 020c         	addi	a1, sp, 0x100
+   121e0: 4691         	li	a3, 0x4
+   121e2: 4711         	li	a4, 0x4
+   121e4: 4791         	li	a5, 0x4
+   121e6: 4805         	li	a6, 0x1
+   121e8: 4885         	li	a7, 0x1
+   121ea: 4601         	li	a2, 0x0
+   121ec: 20840553     	fmv.s	fa0, fs0
+   121f0: 00000097     	auipc	ra, 0x0
+   121f4: d88080e7     	jalr	-0x278(ra) <normalize_axis>
+   121f8: 65e6         	ld	a1, 0x58(sp)
+# 源文件的 ame.msettyp 使用 FP32 RNE 描述符配置矩阵。
+   121fa: a23580ab     	msettyp	m1, a1
+# 三次 ame.mls.rm 依次读取归一化输入、scale 与 bias。
+   121fe: a38c00ab     	mls.rm	m1, s8
+   12202: a235802b     	msettyp	m0, a1
+   12206: 0188         	addi	a0, sp, 0xc0
+   12208: a385002b     	mls.rm	m0, a0
+   1220c: a235812b     	msettyp	m2, a1
+   12210: a440812b     	mreduceadd.row	m2, m1
+# ame.madd.ew 对乘积逐元素加 bias，得到三种分支的仿射值。
+   12214: 0401012b     	madd.ew	m2, m2, m0
+   12218: a311012b     	mrec.ew	m2, m2
+# ame.mmul.ew 对 tile 逐元素计算 normalized × scale。
+   1221c: 1820812b     	mmul.ew	m2, m1, m2
+   12220: a23580ab     	msettyp	m1, a1
+   12224: a43100ab     	mreduceadd.col	m1, m2
+   12228: 040080ab     	madd.ew	m1, m1, m0
+   1222c: a31080ab     	mrec.ew	m1, m1
+   12230: 181100ab     	mmul.ew	m1, m2, m1
+   12234: a235812b     	msettyp	m2, a1
+   12238: a440812b     	mreduceadd.row	m2, m1
+   1223c: 0401012b     	madd.ew	m2, m2, m0
+   12240: a311012b     	mrec.ew	m2, m2
+   12244: 1820812b     	mmul.ew	m2, m1, m2
+   12248: a23580ab     	msettyp	m1, a1
+   1224c: a43100ab     	mreduceadd.col	m1, m2
+   12250: 040080ab     	madd.ew	m1, m1, m0
+   12254: a31080ab     	mrec.ew	m1, m1
+   12258: 181100ab     	mmul.ew	m1, m2, m1
+   1225c: a235812b     	msettyp	m2, a1
+   12260: a440812b     	mreduceadd.row	m2, m1
+   12264: 0401012b     	madd.ew	m2, m2, m0
+   12268: a311012b     	mrec.ew	m2, m2
+   1226c: 1820812b     	mmul.ew	m2, m1, m2
+   12270: a23580ab     	msettyp	m1, a1
+   12274: a43100ab     	mreduceadd.col	m1, m2
+   12278: 040080ab     	madd.ew	m1, m1, m0
+   1227c: a31080ab     	mrec.ew	m1, m1
+   12280: 181100ab     	mmul.ew	m1, m2, m1
+   12284: a235812b     	msettyp	m2, a1
+   12288: a440812b     	mreduceadd.row	m2, m1
+   1228c: 0401012b     	madd.ew	m2, m2, m0
+   12290: a311012b     	mrec.ew	m2, m2
+   12294: 1820812b     	mmul.ew	m2, m1, m2
+   12298: a23580ab     	msettyp	m1, a1
+   1229c: a43100ab     	mreduceadd.col	m1, m2
+   122a0: 040080ab     	madd.ew	m1, m1, m0
+   122a4: a31080ab     	mrec.ew	m1, m1
+   122a8: 181100ab     	mmul.ew	m1, m2, m1
+   122ac: a235812b     	msettyp	m2, a1
+   122b0: a440812b     	mreduceadd.row	m2, m1
+   122b4: 0401012b     	madd.ew	m2, m2, m0
+   122b8: a311012b     	mrec.ew	m2, m2
+   122bc: 1820812b     	mmul.ew	m2, m1, m2
+   122c0: a23580ab     	msettyp	m1, a1
+   122c4: a43100ab     	mreduceadd.col	m1, m2
+   122c8: 040080ab     	madd.ew	m1, m1, m0
+   122cc: a31080ab     	mrec.ew	m1, m1
+   122d0: 181100ab     	mmul.ew	m1, m2, m1
+   122d4: a235812b     	msettyp	m2, a1
+   122d8: a440812b     	mreduceadd.row	m2, m1
+   122dc: 0401012b     	madd.ew	m2, m2, m0
+   122e0: a311012b     	mrec.ew	m2, m2
+   122e4: 1820812b     	mmul.ew	m2, m1, m2
+   122e8: a23580ab     	msettyp	m1, a1
+   122ec: a43100ab     	mreduceadd.col	m1, m2
+   122f0: 040080ab     	madd.ew	m1, m1, m0
+   122f4: a31080ab     	mrec.ew	m1, m1
+   122f8: 181100ab     	mmul.ew	m1, m2, m1
+   122fc: a235812b     	msettyp	m2, a1
+   12300: a440812b     	mreduceadd.row	m2, m1
+   12304: 0401012b     	madd.ew	m2, m2, m0
+   12308: a311012b     	mrec.ew	m2, m2
+   1230c: 1820812b     	mmul.ew	m2, m1, m2
+   12310: a23580ab     	msettyp	m1, a1
+   12314: a43100ab     	mreduceadd.col	m1, m2
+   12318: 040080ab     	madd.ew	m1, m1, m0
+   1231c: a31080ab     	mrec.ew	m1, m1
+   12320: 181100ab     	mmul.ew	m1, m2, m1
+   12324: a235812b     	msettyp	m2, a1
+   12328: a440812b     	mreduceadd.row	m2, m1
+   1232c: 0401012b     	madd.ew	m2, m2, m0
+   12330: a311012b     	mrec.ew	m2, m2
+   12334: 1820812b     	mmul.ew	m2, m1, m2
+   12338: a23580ab     	msettyp	m1, a1
+   1233c: a43100ab     	mreduceadd.col	m1, m2
+   12340: 040080ab     	madd.ew	m1, m1, m0
+   12344: a31080ab     	mrec.ew	m1, m1
+   12348: 181100ab     	mmul.ew	m1, m2, m1
+   1234c: a235812b     	msettyp	m2, a1
+   12350: a440812b     	mreduceadd.row	m2, m1
+   12354: 0401012b     	madd.ew	m2, m2, m0
+   12358: a311012b     	mrec.ew	m2, m2
+   1235c: 1820812b     	mmul.ew	m2, m1, m2
+   12360: a23580ab     	msettyp	m1, a1
+   12364: a43100ab     	mreduceadd.col	m1, m2
+   12368: 040080ab     	madd.ew	m1, m1, m0
+   1236c: a31080ab     	mrec.ew	m1, m1
+   12370: 091a         	slli	s2, s2, 0x6
+   12372: 181100ab     	mmul.ew	m1, m2, m1
+   12376: 11843503     	ld	a0, 0x118(s0)
+   1237a: 992a         	add	s2, s2, a0
+   1237c: 4541         	li	a0, 0x10
+   1237e: aca900ab     	mss.st	m1, (s2), a0
+   12382: 68a6         	ld	a7, 0x48(sp)
+   12384: 65c6         	ld	a1, 0x50(sp)
+   12386: 0585         	addi	a1, a1, 0x1
+   12388: 04088893     	addi	a7, a7, 0x40
+   1238c: 03043b03     	ld	s6, 0x30(s0)
+   12390: 01043b83     	ld	s7, 0x10(s0)
+   12394: 7506         	ld	a0, 0x60(sp)
+   12396: dea5dee3     	bge	a1, a0, 0x12192 <pre_big_fuse+0x1ac>
+   1239a: e4c6         	sd	a7, 0x48(sp)
+   1239c: 4501         	li	a0, 0x0
+   1239e: 6906         	ld	s2, 0x40(sp)
+   123a0: e8ae         	sd	a1, 0x50(sp)
+   123a2: 992e         	add	s2, s2, a1
+   123a4: 212907d3     	fmv.s	fa5, fs2
+   123a8: 1c010813     	addi	a6, sp, 0x1c0
+   123ac: 78e2         	ld	a7, 0x38(sp)
+   123ae: 01305e63     	blez	s3, 0x123ca <pre_big_fuse+0x3e4>
+   123b2: 036505b3     	mul	a1, a0, s6
+   123b6: 95ca         	add	a1, a1, s2
+   123b8: 058a         	slli	a1, a1, 0x2
+   123ba: 95de         	add	a1, a1, s7
+   123bc: 0005a707     	flw	fa4, 0x0(a1)
+   123c0: 00e7f7d3     	fadd.s	fa5, fa5, fa4
+   123c4: 0505         	addi	a0, a0, 0x1
+   123c6: ff3546e3     	blt	a0, s3, 0x123b2 <pre_big_fuse+0x3cc>
+   123ca: 1897f7d3     	fdiv.s	fa5, fa5, fs1
+   123ce: 0087f7d3     	fadd.s	fa5, fa5, fs0
+# 标量 RMS：LLVM 的 sqrt.f32 生成 fsqrt.s，后续除法取倒数。
+   123d2: 5807f7d3     	fsqrt.s	fa5, fa5
+   123d6: 18f9f7d3     	fdiv.s	fa5, fs3, fa5
+   123da: 4501         	li	a0, 0x0
+   123dc: a02d         	j	0x12406 <pre_big_fuse+0x420>
+   123de: 10f6f6d3     	fmul.s	fa3, fa3, fa5
+   123e2: 10f67653     	fmul.s	fa2, fa2, fa5
+   123e6: 10f5f5d3     	fmul.s	fa1, fa1, fa5
+   123ea: 00451593     	slli	a1, a0, 0x4
+   123ee: 10f77753     	fmul.s	fa4, fa4, fa5
+   123f2: 95c2         	add	a1, a1, a6
+   123f4: 00d5a027     	fsw	fa3, 0x0(a1)
+   123f8: 00c5a227     	fsw	fa2, 0x4(a1)
+   123fc: 00b5a427     	fsw	fa1, 0x8(a1)
+   12400: 00e5a627     	fsw	fa4, 0xc(a1)
+   12404: 0505         	addi	a0, a0, 0x1
+   12406: 04accf63     	blt	s9, a0, 0x12464 <pre_big_fuse+0x47e>
+   1240a: 4581         	li	a1, 0x0
+   1240c: 00251613     	slli	a2, a0, 0x2
+   12410: 212906d3     	fmv.s	fa3, fs2
+   12414: 9646         	add	a2, a2, a7
+   12416: 21290653     	fmv.s	fa2, fs2
+   1241a: 212905d3     	fmv.s	fa1, fs2
+   1241e: 21290753     	fmv.s	fa4, fs2
+   12422: fb305ee3     	blez	s3, 0x123de <pre_big_fuse+0x3f8>
+   12426: 029586b3     	mul	a3, a1, s1
+   1242a: 00391713     	slli	a4, s2, 0x3
+   1242e: 00491793     	slli	a5, s2, 0x4
+   12432: 973e         	add	a4, a4, a5
+   12434: 96ba         	add	a3, a3, a4
+   12436: 96b2         	add	a3, a3, a2
+   12438: 068a         	slli	a3, a3, 0x2
+   1243a: 96d2         	add	a3, a3, s4
+   1243c: 0006a507     	flw	fa0, 0x0(a3)
+   12440: 0046a007     	flw	ft0, 0x4(a3)
+   12444: 0086a087     	flw	ft1, 0x8(a3)
+   12448: 00c6a107     	flw	ft2, 0xc(a3)
+   1244c: 00a6f6d3     	fadd.s	fa3, fa3, fa0
+   12450: 00067653     	fadd.s	fa2, fa2, ft0
+   12454: 0015f5d3     	fadd.s	fa1, fa1, ft1
+   12458: 00277753     	fadd.s	fa4, fa4, ft2
+   1245c: 0585         	addi	a1, a1, 0x1
+   1245e: fd35c4e3     	blt	a1, s3, 0x12426 <pre_big_fuse+0x440>
+   12462: bfb5         	j	0x123de <pre_big_fuse+0x3f8>
+   12464: 0388         	addi	a0, sp, 0x1c0
+   12466: 4a81         	li	s5, 0x0
+   12468: 4d81         	li	s11, 0x0
+   1246a: 65e6         	ld	a1, 0x58(sp)
+   1246c: a235802b     	msettyp	m0, a1
+   12470: a385002b     	mls.rm	m0, a0
+   12474: a23580ab     	msettyp	m1, a1
+   12478: 0308         	addi	a0, sp, 0x180
+   1247a: a38500ab     	mls.rm	m1, a0
+   1247e: a235812b     	msettyp	m2, a1
+   12482: 1810012b     	mmul.ew	m2, m0, m1
+   12486: a235802b     	msettyp	m0, a1
+   1248a: 0288         	addi	a0, sp, 0x140
+   1248c: a385002b     	mls.rm	m0, a0
+   12490: 0401012b     	madd.ew	m2, m2, m0
+# ame.mss.rm 将仿射值写到共享的栈 tile，随后由标量路径读取。
+   12494: a3bc012b     	mss.rm	m2, s8
+   12498: 4591         	li	a1, 0x4
+   1249a: a029         	j	0x124a4 <pre_big_fuse+0x4be>
+   1249c: 0d85         	addi	s11, s11, 0x1
+   1249e: 75a6         	ld	a1, 0x68(sp)
+   124a0: 05c1         	addi	a1, a1, 0x10
+   124a2: 0ac1         	addi	s5, s5, 0x10
+   124a4: d3bccce3     	blt	s9, s11, 0x121dc <pre_big_fuse+0x1f6>
+   124a8: 004d9513     	slli	a0, s11, 0x4
+   124ac: 9562         	add	a0, a0, s8
+   124ae: 00052a07     	flw	fs4, 0x0(a0)
+   124b2: 4505         	li	a0, 0x1
+   124b4: f4ae         	sd	a1, 0x68(sp)
+   124b6: a029         	j	0x124c0 <pre_big_fuse+0x4da>
+   124b8: 28f71a53     	fmax.s	fs4, fa4, fa5
+   124bc: 0505         	addi	a0, a0, 0x1
+   124be: 0591         	addi	a1, a1, 0x4
+   124c0: 02acc363     	blt	s9, a0, 0x124e6 <pre_big_fuse+0x500>
+   124c4: 00bc0633     	add	a2, s8, a1
+   124c8: 00062787     	flw	fa5, 0x0(a2)
+   124cc: a0f7a653     	feq.s	a2, fa5, fa5
+   124d0: 214a0753     	fmv.s	fa4, fs4
+   124d4: e219         	bnez	a2, 0x124da <pre_big_fuse+0x4f4>
+   124d6: 20f78753     	fmv.s	fa4, fa5
+   124da: a14a2653     	feq.s	a2, fs4, fs4
+   124de: fe69         	bnez	a2, 0x124b8 <pre_big_fuse+0x4d2>
+   124e0: 214a07d3     	fmv.s	fa5, fs4
+   124e4: bfd1         	j	0x124b8 <pre_big_fuse+0x4d2>
+   124e6: 4b01         	li	s6, 0x0
+   124e8: 8d56         	mv	s10, s5
+   124ea: 21290ad3     	fmv.s	fs5, fs2
+   124ee: 020cc463     	bltz	s9, 0x12516 <pre_big_fuse+0x530>
+   124f2: 01ac0bb3     	add	s7, s8, s10
+   124f6: 000ba787     	flw	fa5, 0x0(s7)
+   124fa: 0947f553     	fsub.s	fa0, fa5, fs4
+   124fe: fffff097     	auipc	ra, 0xfffff
+# 标量 expf 调用。结合控制流区分 Sinkhorn 的 softmax 和 pre/post 的 sigmoid。
+   12502: dfc080e7     	jalr	-0x204(ra) <expf>
+   12506: 0b05         	addi	s6, s6, 0x1
+   12508: 00aafad3     	fadd.s	fs5, fs5, fa0
+   1250c: 00aba027     	fsw	fa0, 0x0(s7)
+   12510: 0d11         	addi	s10, s10, 0x4
+   12512: ff6cd0e3     	bge	s9, s6, 0x124f2 <pre_big_fuse+0x50c>
+   12516: 4501         	li	a0, 0x0
+   12518: 85d6         	mv	a1, s5
+   1251a: f80cc1e3     	bltz	s9, 0x1249c <pre_big_fuse+0x4b6>
+   1251e: 00bc0633     	add	a2, s8, a1
+   12522: 00062787     	flw	fa5, 0x0(a2)
+   12526: 1957f7d3     	fdiv.s	fa5, fa5, fs5
+   1252a: 0087f7d3     	fadd.s	fa5, fa5, fs0
+   1252e: 00f62027     	fsw	fa5, 0x0(a2)
+   12532: 0505         	addi	a0, a0, 0x1
+   12534: 0591         	addi	a1, a1, 0x4
+   12536: feacd4e3     	bge	s9, a0, 0x1251e <pre_big_fuse+0x538>
+   1253a: b78d         	j	0x1249c <pre_big_fuse+0x4b6>
+   1253c: 4501         	li	a0, 0x0
+   1253e: a005         	j	0x1255e <pre_big_fuse+0x578>
+   12540: 1897f7d3     	fdiv.s	fa5, fa5, fs1
+   12544: 0087f7d3     	fadd.s	fa5, fa5, fs0
+   12548: 5807f7d3     	fsqrt.s	fa5, fa5
+   1254c: 18f9f7d3     	fdiv.s	fa5, fs3, fa5
+   12550: 00251593     	slli	a1, a0, 0x2
+   12554: 1890         	addi	a2, sp, 0x70
+   12556: 95b2         	add	a1, a1, a2
+   12558: 00f5a027     	fsw	fa5, 0x0(a1)
+   1255c: 0505         	addi	a0, a0, 0x1
+   1255e: 7586         	ld	a1, 0x60(sp)
+   12560: 02b55663     	bge	a0, a1, 0x1258c <pre_big_fuse+0x5a6>
+   12564: 4581         	li	a1, 0x0
+   12566: 00ae8633     	add	a2, t4, a0
+   1256a: 212907d3     	fmv.s	fa5, fs2
+   1256e: fd3059e3     	blez	s3, 0x12540 <pre_big_fuse+0x55a>
+   12572: 036586b3     	mul	a3, a1, s6
+   12576: 96b2         	add	a3, a3, a2
+   12578: 068a         	slli	a3, a3, 0x2
+   1257a: 96de         	add	a3, a3, s7
+   1257c: 0006a707     	flw	fa4, 0x0(a3)
+   12580: 00e7f7d3     	fadd.s	fa5, fa5, fa4
+   12584: 0585         	addi	a1, a1, 0x1
+   12586: ff35c6e3     	blt	a1, s3, 0x12572 <pre_big_fuse+0x58c>
+   1258a: bf5d         	j	0x12540 <pre_big_fuse+0x55a>
+   1258c: 4681         	li	a3, 0x0
+   1258e: 08010b13     	addi	s6, sp, 0x80
+   12592: 7b82         	ld	s7, 0x20(sp)
+   12594: 020cd763     	bgez	s9, 0x125c2 <pre_big_fuse+0x5dc>
+   12598: a84d         	j	0x1264a <pre_big_fuse+0x664>
+   1259a: 10f77753     	fmul.s	fa4, fa4, fa5
+   1259e: 10f6f6d3     	fmul.s	fa3, fa3, fa5
+   125a2: 10f67653     	fmul.s	fa2, fa2, fa5
+   125a6: 10f5f7d3     	fmul.s	fa5, fa1, fa5
+   125aa: 95fe         	add	a1, a1, t6
+   125ac: 00e5a027     	fsw	fa4, 0x0(a1)
+   125b0: 00d5a227     	fsw	fa3, 0x4(a1)
+   125b4: 00c5a427     	fsw	fa2, 0x8(a1)
+   125b8: 00f5a627     	fsw	fa5, 0xc(a1)
+   125bc: 86aa         	mv	a3, a0
+   125be: 08acc663     	blt	s9, a0, 0x1264a <pre_big_fuse+0x664>
+   125c2: 00469593     	slli	a1, a3, 0x4
+   125c6: 00168513     	addi	a0, a3, 0x1
+   125ca: 7606         	ld	a2, 0x60(sp)
+   125cc: 06c6d363     	bge	a3, a2, 0x12632 <pre_big_fuse+0x64c>
+   125d0: 4601         	li	a2, 0x0
+   125d2: 00269713     	slli	a4, a3, 0x2
+   125d6: 189c         	addi	a5, sp, 0x70
+   125d8: 973e         	add	a4, a4, a5
+   125da: 00072787     	flw	fa5, 0x0(a4)
+   125de: 96f6         	add	a3, a3, t4
+   125e0: 21290753     	fmv.s	fa4, fs2
+   125e4: 212906d3     	fmv.s	fa3, fs2
+   125e8: 21290653     	fmv.s	fa2, fs2
+   125ec: 212905d3     	fmv.s	fa1, fs2
+   125f0: fb3055e3     	blez	s3, 0x1259a <pre_big_fuse+0x5b4>
+   125f4: 02960733     	mul	a4, a2, s1
+   125f8: 00369793     	slli	a5, a3, 0x3
+   125fc: 00469813     	slli	a6, a3, 0x4
+   12600: 97c2         	add	a5, a5, a6
+   12602: 973e         	add	a4, a4, a5
+   12604: 976a         	add	a4, a4, s10
+   12606: 070a         	slli	a4, a4, 0x2
+   12608: 9752         	add	a4, a4, s4
+   1260a: 00072507     	flw	fa0, 0x0(a4)
+   1260e: 00472007     	flw	ft0, 0x4(a4)
+   12612: 00872087     	flw	ft1, 0x8(a4)
+   12616: 00c72107     	flw	ft2, 0xc(a4)
+   1261a: 00a77753     	fadd.s	fa4, fa4, fa0
+   1261e: 0006f6d3     	fadd.s	fa3, fa3, ft0
+   12622: 00167653     	fadd.s	fa2, fa2, ft1
+   12626: 0025f5d3     	fadd.s	fa1, fa1, ft2
+   1262a: 0605         	addi	a2, a2, 0x1
+   1262c: fd3644e3     	blt	a2, s3, 0x125f4 <pre_big_fuse+0x60e>
+   12630: b7ad         	j	0x1259a <pre_big_fuse+0x5b4>
+   12632: 95fe         	add	a1, a1, t6
+   12634: 0005a023     	sw	zero, 0x0(a1)
+   12638: 0005a223     	sw	zero, 0x4(a1)
+   1263c: 0005a423     	sw	zero, 0x8(a1)
+   12640: 0005a623     	sw	zero, 0xc(a1)
+   12644: 86aa         	mv	a3, a0
+   12646: f6acdee3     	bge	s9, a0, 0x125c2 <pre_big_fuse+0x5dc>
+   1264a: 4581         	li	a1, 0x0
+   1264c: 4601         	li	a2, 0x0
+   1264e: 6566         	ld	a0, 0x58(sp)
+   12650: a235002b     	msettyp	m0, a0
+   12654: a38f802b     	mls.rm	m0, t6
+   12658: a23500ab     	msettyp	m1, a0
+   1265c: a38900ab     	mls.rm	m1, s2
+   12660: a235012b     	msettyp	m2, a0
+   12664: 1810012b     	mmul.ew	m2, m0, m1
+   12668: a235002b     	msettyp	m0, a0
+   1266c: a38a802b     	mls.rm	m0, s5
+   12670: 0401012b     	madd.ew	m2, m2, m0
+   12674: a3bc012b     	mss.rm	m2, s8
+   12678: 8af2         	mv	s5, t3
+   1267a: a031         	j	0x12686 <pre_big_fuse+0x6a0>
+   1267c: 6646         	ld	a2, 0x50(sp)
+   1267e: 0605         	addi	a2, a2, 0x1
+   12680: 0ac1         	addi	s5, s5, 0x10
+   12682: 75a6         	ld	a1, 0x68(sp)
+   12684: 05c1         	addi	a1, a1, 0x10
+   12686: 7506         	ld	a0, 0x60(sp)
+   12688: aea655e3     	bge	a2, a0, 0x12172 <pre_big_fuse+0x18c>
+   1268c: e8b2         	sd	a2, 0x50(sp)
+   1268e: 4d81         	li	s11, 0x0
+   12690: f4ae         	sd	a1, 0x68(sp)
+   12692: 892e         	mv	s2, a1
+   12694: 8d56         	mv	s10, s5
+   12696: a811         	j	0x126aa <pre_big_fuse+0x6c4>
+   12698: 00f7f7d3     	fadd.s	fa5, fa5, fa5
+   1269c: 7068         	ld	a0, 0xe0(s0)
+   1269e: 956a         	add	a0, a0, s10
+   126a0: 00f52027     	fsw	fa5, 0x0(a0)
+   126a4: 0d85         	addi	s11, s11, 0x1
+   126a6: 0d11         	addi	s10, s10, 0x4
+   126a8: 0911         	addi	s2, s2, 0x4
+   126aa: fdbcc9e3     	blt	s9, s11, 0x1267c <pre_big_fuse+0x696>
+   126ae: 012c0533     	add	a0, s8, s2
+   126b2: 00052787     	flw	fa5, 0x0(a0)
+   126b6: 08f97553     	fsub.s	fa0, fs2, fa5
+   126ba: fffff097     	auipc	ra, 0xfffff
+   126be: c40080e7     	jalr	-0x3c0(ra) <expf>
+   126c2: 013577d3     	fadd.s	fa5, fa0, fs3
+   126c6: 18f9f7d3     	fdiv.s	fa5, fs3, fa5
+   126ca: fc0b97e3     	bnez	s7, 0x12698 <pre_big_fuse+0x6b2>
+   126ce: 0087f7d3     	fadd.s	fa5, fa5, fs0
+   126d2: 012b0533     	add	a0, s6, s2
+   126d6: b7e9         	j	0x126a0 <pre_big_fuse+0x6ba>
+   126d8: 6586         	ld	a1, 0x40(sp)
+   126da: a019         	j	0x126e0 <pre_big_fuse+0x6fa>
+   126dc: 0505         	addi	a0, a0, 0x1
+   126de: 0585         	addi	a1, a1, 0x1
+   126e0: 7606         	ld	a2, 0x60(sp)
+   126e2: aac558e3     	bge	a0, a2, 0x12192 <pre_big_fuse+0x1ac>
+   126e6: 00451713     	slli	a4, a0, 0x4
+   126ea: 6070         	ld	a2, 0xc0(s0)
+   126ec: 02c58633     	mul	a2, a1, a2
+   126f0: 17043683     	ld	a3, 0x170(s0)
+   126f4: 02d586b3     	mul	a3, a1, a3
+   126f8: 976a         	add	a4, a4, s10
+   126fa: 00072787     	flw	fa5, 0x0(a4)
+   126fe: 00472707     	flw	fa4, 0x4(a4)
+   12702: 00872687     	flw	fa3, 0x8(a4)
+   12706: 00c72607     	flw	fa2, 0xc(a4)
+   1270a: 4701         	li	a4, 0x0
+   1270c: 15043f83     	ld	t6, 0x150(s0)
+   12710: a829         	j	0x1272a <pre_big_fuse+0x744>
+   12712: 00187813     	andi	a6, a6, 0x1
+   12716: 97ee         	add	a5, a5, s11
+   12718: 97c2         	add	a5, a5, a6
+   1271a: 83c1         	srli	a5, a5, 0x10
+   1271c: 00d70833     	add	a6, a4, a3
+   12720: 0705         	addi	a4, a4, 0x1
+   12722: 0806         	slli	a6, a6, 0x1
+   12724: 987e         	add	a6, a6, t6
+   12726: 00f81023     	sh	a5, 0x0(a6)
+   1272a: fbe759e3     	bge	a4, t5, 0x126dc <pre_big_fuse+0x6f6>
+   1272e: 00c707b3     	add	a5, a4, a2
+   12732: 00179813     	slli	a6, a5, 0x1
+   12736: 9856         	add	a6, a6, s5
+   12738: 00c908b3     	add	a7, s2, a2
+   1273c: 01170e33     	add	t3, a4, a7
+   12740: 00081803     	lh	a6, 0x0(a6)
+   12744: 0e06         	slli	t3, t3, 0x1
+   12746: 9e56         	add	t3, t3, s5
+   12748: 00191e93     	slli	t4, s2, 0x1
+   1274c: 97f6         	add	a5, a5, t4
+   1274e: 000e1e03     	lh	t3, 0x0(t3)
+   12752: 0786         	slli	a5, a5, 0x1
+   12754: 0842         	slli	a6, a6, 0x10
+   12756: 98f6         	add	a7, a7, t4
+   12758: f00805d3     	fmv.w.x	fa1, a6
+   1275c: 97d6         	add	a5, a5, s5
+   1275e: 98ba         	add	a7, a7, a4
+   12760: 00079783     	lh	a5, 0x0(a5)
+   12764: 0e42         	slli	t3, t3, 0x10
+   12766: 0886         	slli	a7, a7, 0x1
+   12768: f00e0553     	fmv.w.x	fa0, t3
+   1276c: 10b7f5d3     	fmul.s	fa1, fa5, fa1
+   12770: f0000053     	fmv.w.x	ft0, zero
+   12774: 98d6         	add	a7, a7, s5
+   12776: 00089803     	lh	a6, 0x0(a7)
+   1277a: 07c2         	slli	a5, a5, 0x10
+   1277c: f00780d3     	fmv.w.x	ft1, a5
+   12780: 10a77553     	fmul.s	fa0, fa4, fa0
+   12784: 0005f5d3     	fadd.s	fa1, fa1, ft0
+   12788: 0842         	slli	a6, a6, 0x10
+   1278a: f0080053     	fmv.w.x	ft0, a6
+   1278e: 1016f0d3     	fmul.s	ft1, fa3, ft1
+   12792: 00a5f5d3     	fadd.s	fa1, fa1, fa0
+   12796: 10067553     	fmul.s	fa0, fa2, ft0
+   1279a: 0015f5d3     	fadd.s	fa1, fa1, ft1
+   1279e: 00a5f5d3     	fadd.s	fa1, fa1, fa0
+   127a2: e00587d3     	fmv.x.w	a5, fa1
+   127a6: 02179813     	slli	a6, a5, 0x21
+   127aa: 02185893     	srli	a7, a6, 0x21
+   127ae: 0107d81b     	srliw	a6, a5, 0x10
+   127b2: 7f800e37     	lui	t3, 0x7f800
+   127b6: f51e7ee3     	bgeu	t3, a7, 0x12712 <pre_big_fuse+0x72c>
+   127ba: 04086793     	ori	a5, a6, 0x40
+   127be: bfb9         	j	0x1271c <pre_big_fuse+0x736>
+# 所有 token 计算完才执行 ame.release。获取失败直接返回状态 1。
+   127c0: a4a0002b     	ame.release
+   127c4: 4501         	li	a0, 0x0
+   127c6: d0040113     	addi	sp, s0, -0x300
+   127ca: 2f813083     	ld	ra, 0x2f8(sp)
+   127ce: 2f013403     	ld	s0, 0x2f0(sp)
+   127d2: 2e813483     	ld	s1, 0x2e8(sp)
+   127d6: 2e013903     	ld	s2, 0x2e0(sp)
+   127da: 2d813983     	ld	s3, 0x2d8(sp)
+   127de: 2d013a03     	ld	s4, 0x2d0(sp)
+   127e2: 2c813a83     	ld	s5, 0x2c8(sp)
+   127e6: 2c013b03     	ld	s6, 0x2c0(sp)
+   127ea: 2b813b83     	ld	s7, 0x2b8(sp)
+   127ee: 2b013c03     	ld	s8, 0x2b0(sp)
+   127f2: 2a813c83     	ld	s9, 0x2a8(sp)
+   127f6: 2a013d03     	ld	s10, 0x2a0(sp)
+   127fa: 29813d83     	ld	s11, 0x298(sp)
+   127fe: 29013407     	fld	fs0, 0x290(sp)
+   12802: 28813487     	fld	fs1, 0x288(sp)
+   12806: 28013907     	fld	fs2, 0x280(sp)
+   1280a: 27813987     	fld	fs3, 0x278(sp)
+   1280e: 27013a07     	fld	fs4, 0x270(sp)
+   12812: 26813a87     	fld	fs5, 0x268(sp)
+   12816: 30010113     	addi	sp, sp, 0x300
+   1281a: 8082         	ret
+
