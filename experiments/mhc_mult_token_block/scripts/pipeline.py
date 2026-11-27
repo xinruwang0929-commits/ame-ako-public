@@ -225,6 +225,8 @@ def measure(run_dir, kernel):
     sp = sp_min = None          # 整个区间里最深的 sp
     frame_top = frame_bottom = None   # 算子函数自己的栈帧：入口处的 sp 和最深的 sp
     instructions = misaligned = 0
+    unmodeled = []              # 取指时间模型解释不了的额外周期：(多出的 ticks, 指令文本)
+    previous_tick = None
     with (run / "m5out/exec.log").open() as stream:
         for line in stream:
             match = TRACE_LINE.match(line)
@@ -239,13 +241,23 @@ def measure(run_dir, kernel):
                 if last_symbol.split("+")[0] != entry:
                     raise ValueError(f"{run}: expected a return from {entry}, got {last_symbol}")
                 end = tick
+                four_byte = not match[4].startswith("c_")
+                skewed = address % 4 == 2 and four_byte
                 # 回到 main 的第一条指令自身的取指时间落在区间内。
-                misaligned += address % 4 == 2 and not match[4].startswith("c_")
+                misaligned += skewed
+                extra = tick - previous_tick - 1000 * (1 + skewed)
+                if extra:
+                    unmodeled.append((extra, match[4].strip()))
                 continue
             last_symbol = symbol
             instructions += 1
             four_byte = not match[4].startswith("c_")
             skewed = address % 4 == 2 and four_byte
+            if previous_tick is not None:
+                extra = tick - previous_tick - 1000 * (1 + skewed)
+                if extra:
+                    unmodeled.append((extra, match[4].strip()))
+            previous_tick = tick
             # 入口指令自身的取指时间在区间开始之前，不计入。
             misaligned += skewed and symbol != entry
             mnemonic, _, operands = match[4].partition(" ")
@@ -300,7 +312,11 @@ def measure(run_dir, kernel):
         "entry_tick": starts[0], "return_tick": end,
         "kernel_ticks": ticks, "kernel_us": ticks * 1e6 / sim_freq,
         "roi_instructions": instructions, "misaligned_fetches": misaligned,
-        "tick_model_ok": ticks == 1000 * (instructions + misaligned),
+        # 模型解释不了的额外周期。看到的一种来源：内核第一条写入尚未映射的栈页的 store 会多花一次取指时间
+        # （同一个指令第二次执行就正常了），每个二进制只发生一次，量级是 1000–2000 ticks。
+        "tick_model_ok": not unmodeled,
+        "unmodeled_ticks": sum(extra for extra, _ in unmodeled),
+        "unmodeled_events": [{"extra_ticks": extra, "instruction": text} for extra, text in unmodeled[:8]],
         # 布局敏感性（诊断）：算子代码整体平移 2 字节后，原本对齐的 4 字节指令变成跨界取指，反之亦然。
         "kernel_ticks_shift2": ticks + 1000 * (alignment["at0"] - alignment["at2"]),
         "static_instructions": {op: sum(1 for m in addresses.values() if m == op) for op in ("mls.1r", "mss.1r", "msettyp")},

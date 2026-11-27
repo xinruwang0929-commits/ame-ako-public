@@ -48,7 +48,7 @@
         "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/67bc9711f6b7b557/01_ame_lowered.mlir"
       ],
       "exit_code": 0,
-      "seconds": 0.018,
+      "seconds": 0.017,
       "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/67bc9711f6b7b557/logs/00_lower-ame.log"
     },
     {
@@ -70,7 +70,7 @@
         "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/67bc9711f6b7b557/02_llvm.mlir"
       ],
       "exit_code": 0,
-      "seconds": 0.02,
+      "seconds": 0.019,
       "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/67bc9711f6b7b557/logs/01_lower-llvm.log"
     },
     {
@@ -83,7 +83,7 @@
         "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/67bc9711f6b7b557/kernel.ll"
       ],
       "exit_code": 0,
-      "seconds": 0.01,
+      "seconds": 0.011,
       "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/67bc9711f6b7b557/logs/02_translate.log"
     },
     {
@@ -101,12 +101,12 @@
         "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/67bc9711f6b7b557/kernel.o"
       ],
       "exit_code": 0,
-      "seconds": 0.053,
+      "seconds": 0.056,
       "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/67bc9711f6b7b557/logs/03_llc.log"
     }
   ],
   "failures": [],
-  "generated_at": "2026-11-27T15:23:28",
+  "generated_at": "2026-11-27T15:56:56",
   "cases": [
     {
       "case": {
@@ -156,6 +156,13 @@
       "roi_instructions": 14675,
       "misaligned_fetches": 3674,
       "tick_model_ok": false,
+      "unmodeled_ticks": 1000,
+      "unmodeled_events": [
+        {
+          "extra_ticks": 1000,
+          "instruction": "sw t1, 0(t0)"
+        }
+      ],
       "kernel_ticks_shift2": 18267000,
       "static_instructions": {
         "mls.1r": 8,
@@ -364,7 +371,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/single-token/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.033,
+          "seconds": 0.032,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/single-token/logs/00_driver.log"
         },
         {
@@ -385,7 +392,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/single-token/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.012,
+          "seconds": 0.011,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/single-token/logs/01_link.log"
         },
         {
@@ -413,7 +420,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/single-token/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.297,
+          "seconds": 0.289,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/single-token/run.log"
         }
       ],
@@ -467,6 +474,13 @@
       "roi_instructions": 29053,
       "misaligned_fetches": 6365,
       "tick_model_ok": false,
+      "unmodeled_ticks": 2000,
+      "unmodeled_events": [
+        {
+          "extra_ticks": 2000,
+          "instruction": "sw t1, 0(t0)"
+        }
+      ],
       "kernel_ticks_shift2": 35467000,
       "static_instructions": {
         "mls.1r": 8,
@@ -679,7 +693,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/two-tokens/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.035,
+          "seconds": 0.033,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/two-tokens/logs/00_driver.log"
         },
         {
@@ -728,7 +742,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/two-tokens/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.356,
+          "seconds": 0.34,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/two-tokens/run.log"
         }
       ],
@@ -782,6 +796,13 @@
       "roi_instructions": 45296,
       "misaligned_fetches": 10889,
       "tick_model_ok": false,
+      "unmodeled_ticks": 1000,
+      "unmodeled_events": [
+        {
+          "extra_ticks": 1000,
+          "instruction": "sw t1, 0(t0)"
+        }
+      ],
       "kernel_ticks_shift2": 56627000,
       "static_instructions": {
         "mls.1r": 8,
@@ -990,7 +1011,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/three-tokens-tail-b4/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.053,
+          "seconds": 0.049,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/three-tokens-tail-b4/logs/00_driver.log"
         },
         {
@@ -1011,7 +1032,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/three-tokens-tail-b4/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.012,
+          "seconds": 0.01,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/three-tokens-tail-b4/logs/01_link.log"
         },
         {
@@ -1039,7 +1060,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/three-tokens-tail-b4/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.402,
+          "seconds": 0.398,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/three-tokens-tail-b4/run.log"
         }
       ],
@@ -1093,6 +1114,13 @@
       "roi_instructions": 60878,
       "misaligned_fetches": 13590,
       "tick_model_ok": false,
+      "unmodeled_ticks": 2000,
+      "unmodeled_events": [
+        {
+          "extra_ticks": 2000,
+          "instruction": "sw t1, 0(t0)"
+        }
+      ],
       "kernel_ticks_shift2": 74178000,
       "static_instructions": {
         "mls.1r": 8,
@@ -1328,7 +1356,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/four-tokens-full-b4/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.011,
+          "seconds": 0.01,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/four-tokens-full-b4/logs/01_link.log"
         },
         {
@@ -1356,7 +1384,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/four-tokens-full-b4/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.479,
+          "seconds": 0.46,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/four-tokens-full-b4/run.log"
         }
       ],
@@ -1410,6 +1438,13 @@
       "roi_instructions": 73943,
       "misaligned_fetches": 18080,
       "tick_model_ok": false,
+      "unmodeled_ticks": 1000,
+      "unmodeled_events": [
+        {
+          "extra_ticks": 1000,
+          "instruction": "sw t1, 0(t0)"
+        }
+      ],
       "kernel_ticks_shift2": 92050000,
       "static_instructions": {
         "mls.1r": 8,
@@ -1618,7 +1653,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/five-tokens/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.053,
+          "seconds": 0.048,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/five-tokens/logs/00_driver.log"
         },
         {
@@ -1667,7 +1702,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/five-tokens/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.518,
+          "seconds": 0.48,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/five-tokens/run.log"
         }
       ],
@@ -1721,6 +1756,13 @@
       "roi_instructions": 101892,
       "misaligned_fetches": 23899,
       "tick_model_ok": false,
+      "unmodeled_ticks": 1000,
+      "unmodeled_events": [
+        {
+          "extra_ticks": 1000,
+          "instruction": "sw t1, 0(t0)"
+        }
+      ],
       "kernel_ticks_shift2": 127962000,
       "static_instructions": {
         "mls.1r": 8,
@@ -1929,7 +1971,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/seven-tokens/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.042,
+          "seconds": 0.041,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/seven-tokens/logs/00_driver.log"
         },
         {
@@ -1978,7 +2020,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/seven-tokens/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.607,
+          "seconds": 0.596,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/seven-tokens/run.log"
         }
       ],
@@ -2032,6 +2074,13 @@
       "roi_instructions": 128883,
       "misaligned_fetches": 30054,
       "tick_model_ok": false,
+      "unmodeled_ticks": 2000,
+      "unmodeled_events": [
+        {
+          "extra_ticks": 2000,
+          "instruction": "sw t1, 0(t0)"
+        }
+      ],
       "kernel_ticks_shift2": 156550000,
       "static_instructions": {
         "mls.1r": 8,
@@ -2246,7 +2295,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/eight-tokens-full-b8/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.047,
+          "seconds": 0.049,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/eight-tokens-full-b8/logs/00_driver.log"
         },
         {
@@ -2267,7 +2316,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/eight-tokens-full-b8/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.012,
+          "seconds": 0.011,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/eight-tokens-full-b8/logs/01_link.log"
         },
         {
@@ -2295,7 +2344,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/eight-tokens-full-b8/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.716,
+          "seconds": 0.711,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/eight-tokens-full-b8/run.log"
         }
       ],
@@ -2349,6 +2398,13 @@
       "roi_instructions": 131122,
       "misaligned_fetches": 31522,
       "tick_model_ok": false,
+      "unmodeled_ticks": 1000,
+      "unmodeled_events": [
+        {
+          "extra_ticks": 1000,
+          "instruction": "sw t1, 0(t0)"
+        }
+      ],
       "kernel_ticks_shift2": 163746000,
       "static_instructions": {
         "mls.1r": 8,
@@ -2558,7 +2614,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/nine-tokens-tail-b8/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.047,
+          "seconds": 0.043,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/nine-tokens-tail-b8/logs/00_driver.log"
         },
         {
@@ -2579,7 +2635,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/nine-tokens-tail-b8/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.012,
+          "seconds": 0.013,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/nine-tokens-tail-b8/logs/01_link.log"
         },
         {
@@ -2607,7 +2663,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/nine-tokens-tail-b8/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.719,
+          "seconds": 0.695,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/nine-tokens-tail-b8/run.log"
         }
       ],
@@ -2661,6 +2717,13 @@
       "roi_instructions": 171415,
       "misaligned_fetches": 39468,
       "tick_model_ok": false,
+      "unmodeled_ticks": 2000,
+      "unmodeled_events": [
+        {
+          "extra_ticks": 2000,
+          "instruction": "sw t1, 0(t0)"
+        }
+      ],
       "kernel_ticks_shift2": 208252000,
       "static_instructions": {
         "mls.1r": 8,
@@ -2874,7 +2937,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/eleven-tokens-tail-b8/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.046,
+          "seconds": 0.045,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/eleven-tokens-tail-b8/logs/00_driver.log"
         },
         {
@@ -2895,7 +2958,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/eleven-tokens-tail-b8/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.012,
+          "seconds": 0.011,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/eleven-tokens-tail-b8/logs/01_link.log"
         },
         {
@@ -2907,7 +2970,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/eleven-tokens-tail-b8/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.005,
+          "seconds": 0.006,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/eleven-tokens-tail-b8/pre_big_fuse.dis"
         },
         {
@@ -2977,6 +3040,13 @@
       "roi_instructions": 191740,
       "misaligned_fetches": 46551,
       "tick_model_ok": false,
+      "unmodeled_ticks": 1000,
+      "unmodeled_events": [
+        {
+          "extra_ticks": 1000,
+          "instruction": "sw t1, 0(t0)"
+        }
+      ],
       "kernel_ticks_shift2": 238874000,
       "static_instructions": {
         "mls.1r": 8,
@@ -3234,7 +3304,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/thirteen-tokens-quadrant/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.898,
+          "seconds": 0.888,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/thirteen-tokens-quadrant/run.log"
         }
       ],
@@ -3288,6 +3358,13 @@
       "roi_instructions": 221201,
       "misaligned_fetches": 53230,
       "tick_model_ok": false,
+      "unmodeled_ticks": 1000,
+      "unmodeled_events": [
+        {
+          "extra_ticks": 1000,
+          "instruction": "sw t1, 0(t0)"
+        }
+      ],
       "kernel_ticks_shift2": 276652000,
       "static_instructions": {
         "mls.1r": 8,
@@ -3497,7 +3574,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/fourteen-tokens-tail-b4/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.047,
+          "seconds": 0.048,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/fourteen-tokens-tail-b4/logs/00_driver.log"
         },
         {
@@ -3546,7 +3623,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/fourteen-tokens-tail-b4/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 1.046,
+          "seconds": 1.029,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/fourteen-tokens-tail-b4/run.log"
         }
       ],
@@ -3600,6 +3677,13 @@
       "roi_instructions": 243173,
       "misaligned_fetches": 56371,
       "tick_model_ok": false,
+      "unmodeled_ticks": 1000,
+      "unmodeled_events": [
+        {
+          "extra_ticks": 1000,
+          "instruction": "sw t1, 0(t0)"
+        }
+      ],
       "kernel_ticks_shift2": 306512000,
       "static_instructions": {
         "mls.1r": 8,
@@ -3809,7 +3893,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/sixteen-tokens-multi-full/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.044,
+          "seconds": 0.043,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/sixteen-tokens-multi-full/logs/00_driver.log"
         },
         {
@@ -3830,7 +3914,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/sixteen-tokens-multi-full/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.012,
+          "seconds": 0.01,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/sixteen-tokens-multi-full/logs/01_link.log"
         },
         {
@@ -3858,7 +3942,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/sixteen-tokens-multi-full/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 1.129,
+          "seconds": 1.105,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/sixteen-tokens-multi-full/run.log"
         }
       ],
@@ -3912,6 +3996,13 @@
       "roi_instructions": 233538,
       "misaligned_fetches": 50264,
       "tick_model_ok": false,
+      "unmodeled_ticks": 2000,
+      "unmodeled_events": [
+        {
+          "extra_ticks": 2000,
+          "instruction": "sw t1, 0(t0)"
+        }
+      ],
       "kernel_ticks_shift2": 284363000,
       "static_instructions": {
         "mls.1r": 8,
@@ -4124,7 +4215,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/seventeen-tokens-multi-tail/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.038,
+          "seconds": 0.037,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/seventeen-tokens-multi-tail/logs/00_driver.log"
         },
         {
@@ -4145,7 +4236,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/seventeen-tokens-multi-tail/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.013,
+          "seconds": 0.011,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/seventeen-tokens-multi-tail/logs/01_link.log"
         },
         {
@@ -4173,7 +4264,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/seventeen-tokens-multi-tail/pre_big_fuse.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.996,
+          "seconds": 0.997,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b8/seventeen-tokens-multi-tail/run.log"
         }
       ],

@@ -75,6 +75,8 @@ def run_case(task):
         digits = {entry[0]: entry[3] for entry in spec.output_spec(case, m)}
         actual = {name: decode_values(rows, digits[name]) for name, rows in words.items()}
         record.update(spec.validate(case, m, data, actual))
+        if record["status"] != "pass":
+            record["failed_stage"] = "mutakernel"
     except (StageError, ValueError, OSError, KeyError, IndexError, struct.error) as error:
         steps.note("failed", error)
         record["status"] = "error"
@@ -83,7 +85,7 @@ def run_case(task):
         if not keep_trace:
             pipeline.drop_trace(run)
         record["stages"] = steps.records
-        record["failed_stage"] = steps.failed_stage()
+        record.setdefault("failed_stage", steps.failed_stage())
     return record
 
 
