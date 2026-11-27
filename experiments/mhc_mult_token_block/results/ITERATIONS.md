@@ -344,3 +344,29 @@
 | fourteen-tokens-tail-b4 | 14 | pass | 274,432,000 | 221201 | 53230 |
 | sixteen-tokens-multi-full | 16 | pass | 299,545,000 | 243173 | 56371 |
 | seventeen-tokens-multi-tail | 17 | pass | 283,804,000 | 233538 | 50264 |
+### exp-14 — `pre_big_fuse` M=8 B=4 — `b4`
+
+- 父版本：本组 B=1 基线 m8/baseline/pre_big_fuse.m8.b1.mlir
+- 负责方：AKO4ALL
+- 实际改动：每块最多 4 个 token。pre/post 的 tile 行对应 token、列对应通道，块内每个 token 自己的 RMS 先按行算好；M=8 的 8 个通道仍是两个 4 列组；comb 每个 token 仍是自己的 8×8 矩阵（四个 4×4 tile 做仿射后合并），Sinkhorn 实现不变，对块内每个 token 各做一次；pre_apply 对块内每个 token 各做一次。分片累加顺序、归约实现、指数和倒数算法、scale/bias 复用策略（每个 tile 单独打包）、comb 的 tile 划分和合并方式都没有改
+- MLIR：`/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/m8/candidates/pre_big_fuse.m8.b4.mlir`（sha256 `de6c818b1d70af4e`）
+- 结果：passed=True，完成 13/13，合计 kernel_ticks = 7,337,681,000
+- 指令数：5,993,978 条，跨界取指 1,343,682 次；算子代码整体平移 2 字节后的合计 7,363,204,000（布局敏感性诊断，不参与排名）
+- 相对本组 B=1 基线（7,422,455,000）：7,337,681,000，-1.14%（负数表示更快）
+- 与 B=1 基线的输出逐位一致（输出十六进制文本的 sha256 相同）：13/13 组
+
+| 用例 | N | 状态 | kernel_ticks | 指令数 | 跨界取指 |
+|---|---|---|---|---|---|
+| single-token | 1 | pass | 63,705,000 | 52708 | 10996 |
+| two-tokens | 2 | pass | 128,103,000 | 106043 | 22059 |
+| three-tokens-tail-b4 | 3 | pass | 198,828,000 | 164182 | 34645 |
+| four-tokens-full-b4 | 4 | pass | 271,657,000 | 221410 | 50245 |
+| five-tokens | 5 | pass | 331,865,000 | 270382 | 61481 |
+| seven-tokens | 7 | pass | 455,773,000 | 370990 | 84781 |
+| eight-tokens-full-b8 | 8 | pass | 561,435,000 | 461690 | 99744 |
+| nine-tokens-tail-b8 | 9 | pass | 580,049,000 | 479928 | 100120 |
+| eleven-tokens-tail-b8 | 11 | pass | 759,075,000 | 618552 | 140521 |
+| thirteen-tokens-quadrant | 13 | pass | 862,542,000 | 702820 | 159720 |
+| fourteen-tokens-tail-b4 | 14 | pass | 979,479,000 | 798482 | 180995 |
+| sixteen-tokens-multi-full | 16 | pass | 1,076,501,000 | 876462 | 200037 |
+| seventeen-tokens-multi-tail | 17 | pass | 1,068,669,000 | 870329 | 198338 |
