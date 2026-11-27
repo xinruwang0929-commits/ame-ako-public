@@ -38,3 +38,27 @@
 | fourteen-tokens-tail-b4 | 14 | pass | 67,078,000 | 52180 | 14898 |
 | sixteen-tokens-multi-full | 16 | pass | 76,586,000 | 59573 | 17013 |
 | seventeen-tokens-multi-tail | 17 | pass | 81,418,000 | 63328 | 18090 |
+### exp-2 — `pre_big_fuse` M=4 B=1 — `b1`
+
+- 父版本：kernels/pre_big_fuse/pre_big_fuse.mlir（历史原始版）
+- 负责方：Claude Code（基线适配）
+- 实际改动：逐字节拷贝，没有改动
+- MLIR：`/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/m4/baseline/pre_big_fuse.m4.b1.mlir`（sha256 `7a73388dc960232b`）
+- 结果：passed=True，完成 13/13，合计 kernel_ticks = 2,110,087,000
+- 指令数：1,699,579 条，跨界取指 410,508 次；算子代码整体平移 2 字节后的合计 2,110,552,000（布局敏感性诊断，不参与排名）
+
+| 用例 | N | 状态 | kernel_ticks | 指令数 | 跨界取指 |
+|---|---|---|---|---|---|
+| single-token | 1 | pass | 18,093,000 | 14397 | 3696 |
+| two-tokens | 2 | pass | 35,955,000 | 29469 | 6486 |
+| three-tokens-tail-b4 | 3 | pass | 58,321,000 | 46600 | 11721 |
+| four-tokens-full-b4 | 4 | pass | 77,195,000 | 62876 | 14319 |
+| five-tokens | 5 | pass | 94,683,000 | 75649 | 19034 |
+| seven-tokens | 7 | pass | 132,291,000 | 105476 | 26815 |
+| eight-tokens-full-b8 | 8 | pass | 165,132,000 | 133738 | 31394 |
+| nine-tokens-tail-b8 | 9 | pass | 169,037,000 | 134917 | 34120 |
+| eleven-tokens-tail-b8 | 11 | pass | 218,471,000 | 177458 | 41013 |
+| thirteen-tokens-quadrant | 13 | pass | 247,033,000 | 197418 | 49615 |
+| fourteen-tokens-tail-b4 | 14 | pass | 285,310,000 | 228621 | 56689 |
+| sixteen-tokens-multi-full | 16 | pass | 316,615,000 | 252868 | 63747 |
+| seventeen-tokens-multi-tail | 17 | pass | 291,951,000 | 240092 | 51859 |
