@@ -1,0 +1,40 @@
+# ITERATIONS — `mhc_mult` × token 分块实验
+
+本文件由 `scripts/record.py` 在每次正式评测之后追加，数字全部取自 `results/<算子>/m<M>/<标签>.json`，不手抄。
+排名和结论见 `results/REPORT.md`；M=8 的语义依据见 `results/SEMANTICS.md`。
+
+## Template
+
+每个条目包含：编号、算子、M、B、标签、父版本、负责方、实际改动、MLIR 路径和哈希、
+评测结果（是否全部通过、合计 kernel_ticks、完成数）、逐组 ticks 和指令数、相对本组 B=1 的变化、
+与 B=1 输出是否逐位一致、失败记录（阶段、用例）。
+
+- `kernel_ticks`：gem5 Atomic SE，从 C wrapper 入口到返回 `main` 后第一条指令。
+- `instrs`：区间内的指令数；`mis`：其中地址 ≡ 2 (mod 4) 的 4 字节指令数（跨界取指，各多 1000 ticks）。
+- 负责方：`Claude Code` = 基线适配（只做 M 参数化，不做优化）；`AKO4ALL` = 从本组 B=1 基线派生分块候选。
+
+## Iterations
+### exp-1 — `pre_split_mixes` M=4 B=1 — `b1`
+
+- 父版本：kernels/pre_split_mixes/pre_split_mixes.mlir（历史原始版，每块 2 个 token）
+- 负责方：Claude Code（基线适配）
+- 实际改动：块大小 2 → 1，其余不变
+- MLIR：`/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_split_mixes/m4/baseline/pre_split_mixes.m4.b1.mlir`（sha256 `25e57fc01d2ea725`）
+- 结果：passed=True，完成 13/13，合计 kernel_ticks = 550,552,000
+- 指令数：410,932 条，跨界取指 139,620 次；算子代码整体平移 2 字节后的合计 578,164,000（布局敏感性诊断，不参与排名）
+
+| 用例 | N | 状态 | kernel_ticks | 指令数 | 跨界取指 |
+|---|---|---|---|---|---|
+| single-token | 1 | pass | 4,990,000 | 3911 | 1079 |
+| two-tokens | 2 | pass | 11,124,000 | 7621 | 3503 |
+| three-tokens-tail-b2 | 3 | pass | 14,530,000 | 11328 | 3202 |
+| four-tokens-full-b4 | 4 | pass | 19,314,000 | 15047 | 4267 |
+| five-tokens | 5 | pass | 27,426,000 | 18769 | 8657 |
+| seven-tokens | 7 | pass | 38,258,000 | 26174 | 12084 |
+| eight-tokens-full-b8 | 8 | pass | 38,426,000 | 29905 | 8521 |
+| nine-tokens-tail-b8 | 9 | pass | 49,142,000 | 33618 | 15524 |
+| eleven-tokens-tail-b8 | 11 | pass | 59,986,000 | 41032 | 18954 |
+| thirteen-tokens-quadrant | 13 | pass | 62,274,000 | 48446 | 13828 |
+| fourteen-tokens-tail-b4 | 14 | pass | 67,078,000 | 52180 | 14898 |
+| sixteen-tokens-multi-full | 16 | pass | 76,586,000 | 59573 | 17013 |
+| seventeen-tokens-multi-tail | 17 | pass | 81,418,000 | 63328 | 18090 |
