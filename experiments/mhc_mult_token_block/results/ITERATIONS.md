@@ -292,3 +292,29 @@
 | fourteen-tokens-tail-b4 | 14 | pass | 278,051,000 | 222643 | 55406 |
 | sixteen-tokens-multi-full | 16 | pass | 308,041,000 | 245302 | 62737 |
 | seventeen-tokens-multi-tail | 17 | pass | 283,368,000 | 233774 | 49593 |
+### exp-12 — `pre_big_fuse` M=4 B=2 — `b2`
+
+- 父版本：本组 B=1 基线 m4/baseline/pre_big_fuse.m4.b1.mlir。文本上由 B=4 候选（m4/candidates/pre_big_fuse.m4.b4.mlir）用 scripts/derive_blocks.py 把块大小常量 4 改成 2 得到
+- 负责方：AKO4ALL
+- 实际改动：块大小 2：除每块的 token 数常量从 4 改成 2 外，与 B=4 候选逐字节相同
+- MLIR：`/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/m4/candidates/pre_big_fuse.m4.b2.mlir`（sha256 `4e3d4736a4aa78b2`）
+- 结果：passed=True，完成 13/13，合计 kernel_ticks = 2,083,365,000
+- 指令数：1,679,583 条，跨界取指 403,761 次；算子代码整体平移 2 字节后的合计 2,074,497,000（布局敏感性诊断，不参与排名）
+- 相对本组 B=1 基线（2,110,087,000）：2,083,365,000，-1.27%（负数表示更快）
+- 与 B=1 基线的输出逐位一致（输出十六进制文本的 sha256 相同）：13/13 组
+
+| 用例 | N | 状态 | kernel_ticks | 指令数 | 跨界取指 |
+|---|---|---|---|---|---|
+| single-token | 1 | pass | 18,556,000 | 14703 | 3851 |
+| two-tokens | 2 | pass | 35,341,000 | 29117 | 6223 |
+| three-tokens-tail-b4 | 3 | pass | 58,366,000 | 46436 | 11928 |
+| four-tokens-full-b4 | 4 | pass | 75,573,000 | 62050 | 13522 |
+| five-tokens | 5 | pass | 94,148,000 | 75129 | 19017 |
+| seven-tokens | 7 | pass | 131,542,000 | 104398 | 27142 |
+| eight-tokens-full-b8 | 8 | pass | 160,702,000 | 131788 | 28913 |
+| nine-tokens-tail-b8 | 9 | pass | 167,621,000 | 133526 | 34093 |
+| eleven-tokens-tail-b8 | 11 | pass | 213,463,000 | 175363 | 38099 |
+| thirteen-tokens-quadrant | 13 | pass | 244,544,000 | 195230 | 49312 |
+| fourteen-tokens-tail-b4 | 14 | pass | 282,292,000 | 225407 | 56883 |
+| sixteen-tokens-multi-full | 16 | pass | 313,689,000 | 248982 | 64705 |
+| seventeen-tokens-multi-tail | 17 | pass | 287,528,000 | 237454 | 50073 |
