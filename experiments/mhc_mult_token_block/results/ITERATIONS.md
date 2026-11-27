@@ -62,3 +62,27 @@
 | fourteen-tokens-tail-b4 | 14 | pass | 285,310,000 | 228621 | 56689 |
 | sixteen-tokens-multi-full | 16 | pass | 316,615,000 | 252868 | 63747 |
 | seventeen-tokens-multi-tail | 17 | pass | 291,951,000 | 240092 | 51859 |
+### exp-3 — `pre_split_mixes` M=8 B=1 — `b1`
+
+- 父版本：operators/pre_split_mixes/m4/baseline/pre_split_mixes.m4.b1.mlir（M=4 的 B=1 基线）
+- 负责方：Claude Code（基线适配）
+- 实际改动：类型改 80/8/64，4 列一组的组数 6 → 20，scale 段下标 min(组号 / 2, 2)，输出列 = (组号 mod 2) × 4 + lane；块大小仍为 1
+- MLIR：`/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_split_mixes/m8/baseline/pre_split_mixes.m8.b1.mlir`（sha256 `7d8580fd9791afb9`）
+- 结果：passed=True，完成 13/13，合计 kernel_ticks = 1,818,265,000
+- 指令数：1,235,663 条，跨界取指 582,602 次；算子代码整体平移 2 字节后的合计 1,559,792,000（布局敏感性诊断，不参与排名）
+
+| 用例 | N | 状态 | kernel_ticks | 指令数 | 跨界取指 |
+|---|---|---|---|---|---|
+| single-token | 1 | pass | 17,283,000 | 11402 | 5881 |
+| two-tokens | 2 | pass | 34,305,000 | 22610 | 11695 |
+| three-tokens-tail-b2 | 3 | pass | 51,339,000 | 33827 | 17512 |
+| four-tokens-full-b4 | 4 | pass | 54,740,000 | 45047 | 9693 |
+| five-tokens | 5 | pass | 68,365,000 | 56255 | 12110 |
+| seven-tokens | 7 | pass | 119,415,000 | 78650 | 40765 |
+| eight-tokens-full-b8 | 8 | pass | 109,252,000 | 89888 | 19364 |
+| nine-tokens-tail-b8 | 9 | pass | 153,499,000 | 101096 | 52403 |
+| eleven-tokens-tail-b8 | 11 | pass | 187,579,000 | 123539 | 64040 |
+| thirteen-tokens-quadrant | 13 | pass | 221,567,000 | 145913 | 75654 |
+| fourteen-tokens-tail-b4 | 14 | pass | 238,629,000 | 157151 | 81478 |
+| sixteen-tokens-multi-full | 16 | pass | 272,605,000 | 179516 | 93089 |
+| seventeen-tokens-multi-tail | 17 | pass | 289,687,000 | 190769 | 98918 |
