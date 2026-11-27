@@ -1,0 +1,1525 @@
+{
+  "operator": "pre_split_mixes",
+  "mhc_mult": 8,
+  "cases": {
+    "single-token": {
+      "b1": {
+        "instructions": 11402,
+        "misaligned": 5881,
+        "kernel_levels": {
+          "fixed": {
+            "static": 92,
+            "dynamic": 92,
+            "misaligned": 59
+          },
+          "token": {
+            "static": 173,
+            "dynamic": 9484,
+            "misaligned": 5049
+          },
+          "block": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "outer": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "irregular": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 15,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 9576,
+            "misaligned": 5108,
+            "static": 265
+          },
+          "expf": {
+            "dynamic": 1698,
+            "misaligned": 758,
+            "static": 108
+          }
+        }
+      },
+      "b2": {
+        "instructions": 11401,
+        "misaligned": 5881,
+        "kernel_levels": {
+          "fixed": {
+            "static": 91,
+            "dynamic": 91,
+            "misaligned": 59
+          },
+          "token": {
+            "static": 173,
+            "dynamic": 9484,
+            "misaligned": 5049
+          },
+          "block": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "outer": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "irregular": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 15,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 9575,
+            "misaligned": 5108,
+            "static": 264
+          },
+          "expf": {
+            "dynamic": 1698,
+            "misaligned": 758,
+            "static": 108
+          }
+        }
+      },
+      "b4": {
+        "instructions": 11401,
+        "misaligned": 5881,
+        "kernel_levels": {
+          "fixed": {
+            "static": 91,
+            "dynamic": 91,
+            "misaligned": 59
+          },
+          "token": {
+            "static": 173,
+            "dynamic": 9484,
+            "misaligned": 5049
+          },
+          "block": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "outer": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "irregular": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 15,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 9575,
+            "misaligned": 5108,
+            "static": 264
+          },
+          "expf": {
+            "dynamic": 1698,
+            "misaligned": 758,
+            "static": 108
+          }
+        }
+      },
+      "b8": {
+        "instructions": 11440,
+        "misaligned": 5885,
+        "kernel_levels": {
+          "fixed": {
+            "static": 124,
+            "dynamic": 124,
+            "misaligned": 63
+          },
+          "token": {
+            "static": 176,
+            "dynamic": 9490,
+            "misaligned": 5049
+          },
+          "block": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "outer": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "irregular": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 15,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 9614,
+            "misaligned": 5112,
+            "static": 300
+          },
+          "expf": {
+            "dynamic": 1698,
+            "misaligned": 758,
+            "static": 108
+          }
+        }
+      }
+    },
+    "eight-tokens-full-b8": {
+      "b1": {
+        "instructions": 89888,
+        "misaligned": 19364,
+        "kernel_levels": {
+          "fixed": {
+            "static": 68,
+            "dynamic": 68,
+            "misaligned": 9
+          },
+          "token": {
+            "static": 196,
+            "dynamic": 76048,
+            "misaligned": 13256
+          },
+          "block": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "outer": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "irregular": {
+            "static": 1,
+            "dynamic": 9,
+            "misaligned": 9
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 9,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 76125,
+            "misaligned": 13274,
+            "static": 265
+          },
+          "expf": {
+            "dynamic": 13635,
+            "misaligned": 6081,
+            "static": 108
+          }
+        }
+      },
+      "b2": {
+        "instructions": 59316,
+        "misaligned": 13468,
+        "kernel_levels": {
+          "fixed": {
+            "static": 68,
+            "dynamic": 68,
+            "misaligned": 9
+          },
+          "token": {
+            "static": 170,
+            "dynamic": 45216,
+            "misaligned": 7312
+          },
+          "block": {
+            "static": 26,
+            "dynamic": 264,
+            "misaligned": 52
+          },
+          "outer": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "irregular": {
+            "static": 1,
+            "dynamic": 5,
+            "misaligned": 5
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 9,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 45553,
+            "misaligned": 7378,
+            "static": 265
+          },
+          "expf": {
+            "dynamic": 13635,
+            "misaligned": 6081,
+            "static": 108
+          }
+        }
+      },
+      "b4": {
+        "instructions": 44030,
+        "misaligned": 10520,
+        "kernel_levels": {
+          "fixed": {
+            "static": 68,
+            "dynamic": 68,
+            "misaligned": 9
+          },
+          "token": {
+            "static": 170,
+            "dynamic": 30064,
+            "misaligned": 4392
+          },
+          "block": {
+            "static": 26,
+            "dynamic": 132,
+            "misaligned": 26
+          },
+          "outer": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "irregular": {
+            "static": 1,
+            "dynamic": 3,
+            "misaligned": 3
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 9,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 30267,
+            "misaligned": 4430,
+            "static": 265
+          },
+          "expf": {
+            "dynamic": 13635,
+            "misaligned": 6081,
+            "static": 108
+          }
+        }
+      },
+      "b8": {
+        "instructions": 44073,
+        "misaligned": 10549,
+        "kernel_levels": {
+          "fixed": {
+            "static": 100,
+            "dynamic": 100,
+            "misaligned": 27
+          },
+          "token": {
+            "static": 170,
+            "dynamic": 30064,
+            "misaligned": 4392
+          },
+          "block": {
+            "static": 30,
+            "dynamic": 140,
+            "misaligned": 34
+          },
+          "outer": {
+            "static": 2,
+            "dynamic": 6,
+            "misaligned": 6
+          },
+          "irregular": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 9,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 30310,
+            "misaligned": 4459,
+            "static": 302
+          },
+          "expf": {
+            "dynamic": 13635,
+            "misaligned": 6081,
+            "static": 108
+          }
+        }
+      }
+    },
+    "nine-tokens-tail-b8": {
+      "b1": {
+        "instructions": 101096,
+        "misaligned": 52403,
+        "kernel_levels": {
+          "fixed": {
+            "static": 68,
+            "dynamic": 68,
+            "misaligned": 53
+          },
+          "token": {
+            "static": 196,
+            "dynamic": 85554,
+            "misaligned": 45495
+          },
+          "block": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "outer": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "irregular": {
+            "static": 1,
+            "dynamic": 10,
+            "misaligned": 0
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 15,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 85632,
+            "misaligned": 45548,
+            "static": 265
+          },
+          "expf": {
+            "dynamic": 15336,
+            "misaligned": 6840,
+            "static": 108
+          }
+        }
+      },
+      "b2": {
+        "instructions": 70523,
+        "misaligned": 36215,
+        "kernel_levels": {
+          "fixed": {
+            "static": 68,
+            "dynamic": 68,
+            "misaligned": 53
+          },
+          "token": {
+            "static": 48,
+            "dynamic": 16596,
+            "misaligned": 8892
+          },
+          "block": {
+            "static": 147,
+            "dynamic": 38385,
+            "misaligned": 20415
+          },
+          "outer": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "irregular": {
+            "static": 2,
+            "dynamic": 10,
+            "misaligned": 0
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 15,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 55059,
+            "misaligned": 29360,
+            "static": 265
+          },
+          "expf": {
+            "dynamic": 15336,
+            "misaligned": 6840,
+            "static": 108
+          }
+        }
+      },
+      "b4": {
+        "instructions": 55237,
+        "misaligned": 28121,
+        "kernel_levels": {
+          "fixed": {
+            "static": 68,
+            "dynamic": 68,
+            "misaligned": 53
+          },
+          "token": {
+            "static": 50,
+            "dynamic": 16722,
+            "misaligned": 8955
+          },
+          "block": {
+            "static": 145,
+            "dynamic": 22977,
+            "misaligned": 12258
+          },
+          "outer": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "irregular": {
+            "static": 2,
+            "dynamic": 6,
+            "misaligned": 0
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 15,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 39773,
+            "misaligned": 21266,
+            "static": 265
+          },
+          "expf": {
+            "dynamic": 15336,
+            "misaligned": 6840,
+            "static": 108
+          }
+        }
+      },
+      "b8": {
+        "instructions": 55315,
+        "misaligned": 28134,
+        "kernel_levels": {
+          "fixed": {
+            "static": 72,
+            "dynamic": 72,
+            "misaligned": 48
+          },
+          "token": {
+            "static": 50,
+            "dynamic": 16722,
+            "misaligned": 8955
+          },
+          "block": {
+            "static": 149,
+            "dynamic": 22989,
+            "misaligned": 12258
+          },
+          "outer": {
+            "static": 29,
+            "dynamic": 58,
+            "misaligned": 18
+          },
+          "irregular": {
+            "static": 2,
+            "dynamic": 10,
+            "misaligned": 0
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 15,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 39851,
+            "misaligned": 21279,
+            "static": 302
+          },
+          "expf": {
+            "dynamic": 15336,
+            "misaligned": 6840,
+            "static": 108
+          }
+        }
+      }
+    },
+    "sixteen-tokens-multi-full": {
+      "b1": {
+        "instructions": 179516,
+        "misaligned": 93089,
+        "kernel_levels": {
+          "fixed": {
+            "static": 68,
+            "dynamic": 68,
+            "misaligned": 53
+          },
+          "token": {
+            "static": 196,
+            "dynamic": 152096,
+            "misaligned": 80880
+          },
+          "block": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "outer": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "irregular": {
+            "static": 1,
+            "dynamic": 17,
+            "misaligned": 0
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 15,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 152181,
+            "misaligned": 80933,
+            "static": 265
+          },
+          "expf": {
+            "dynamic": 27207,
+            "misaligned": 12141,
+            "static": 108
+          }
+        },
+        "kernel_outer_instructions": [
+          {
+            "text": "bge a4, a3, 644",
+            "count": 17
+          }
+        ]
+      },
+      "b2": {
+        "instructions": 118372,
+        "misaligned": 60713,
+        "kernel_levels": {
+          "fixed": {
+            "static": 68,
+            "dynamic": 68,
+            "misaligned": 53
+          },
+          "token": {
+            "static": 170,
+            "dynamic": 90432,
+            "misaligned": 48288
+          },
+          "block": {
+            "static": 26,
+            "dynamic": 528,
+            "misaligned": 216
+          },
+          "outer": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "irregular": {
+            "static": 1,
+            "dynamic": 9,
+            "misaligned": 0
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 15,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 91037,
+            "misaligned": 48557,
+            "static": 265
+          },
+          "expf": {
+            "dynamic": 27207,
+            "misaligned": 12141,
+            "static": 108
+          }
+        },
+        "kernel_outer_instructions": [
+          {
+            "text": "bge a4, a3, 644",
+            "count": 9
+          }
+        ]
+      },
+      "b4": {
+        "instructions": 87800,
+        "misaligned": 44525,
+        "kernel_levels": {
+          "fixed": {
+            "static": 68,
+            "dynamic": 68,
+            "misaligned": 53
+          },
+          "token": {
+            "static": 170,
+            "dynamic": 60128,
+            "misaligned": 32208
+          },
+          "block": {
+            "static": 26,
+            "dynamic": 264,
+            "misaligned": 108
+          },
+          "outer": {
+            "static": 0,
+            "dynamic": 0,
+            "misaligned": 0
+          },
+          "irregular": {
+            "static": 1,
+            "dynamic": 5,
+            "misaligned": 0
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 15,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 60465,
+            "misaligned": 32369,
+            "static": 265
+          },
+          "expf": {
+            "dynamic": 27207,
+            "misaligned": 12141,
+            "static": 108
+          }
+        },
+        "kernel_outer_instructions": [
+          {
+            "text": "bge a4, a3, 644",
+            "count": 5
+          }
+        ]
+      },
+      "b8": {
+        "instructions": 87882,
+        "misaligned": 44538,
+        "kernel_levels": {
+          "fixed": {
+            "static": 71,
+            "dynamic": 71,
+            "misaligned": 48
+          },
+          "token": {
+            "static": 170,
+            "dynamic": 60128,
+            "misaligned": 32208
+          },
+          "block": {
+            "static": 28,
+            "dynamic": 272,
+            "misaligned": 108
+          },
+          "outer": {
+            "static": 31,
+            "dynamic": 70,
+            "misaligned": 18
+          },
+          "irregular": {
+            "static": 2,
+            "dynamic": 6,
+            "misaligned": 0
+          }
+        },
+        "functions": {
+          "_mlir_ciface_pre_split_mixes": {
+            "dynamic": 128,
+            "misaligned": 15,
+            "static": 128
+          },
+          "pre_split_mixes": {
+            "dynamic": 60547,
+            "misaligned": 32382,
+            "static": 302
+          },
+          "expf": {
+            "dynamic": 27207,
+            "misaligned": 12141,
+            "static": 108
+          }
+        },
+        "kernel_outer_instructions": [
+          {
+            "text": "ld a0, 1136(sp)",
+            "count": 2
+          },
+          {
+            "text": "ld a2, 1112(sp)",
+            "count": 2
+          },
+          {
+            "text": "c_add a0, a2",
+            "count": 2
+          },
+          {
+            "text": "c_addi a3, 8",
+            "count": 2
+          },
+          {
+            "text": "addi a0, a0, 512",
+            "count": 2
+          },
+          {
+            "text": "sd a0, 1136(sp)",
+            "count": 2
+          },
+          {
+            "text": "ld a0, 1128(sp)",
+            "count": 2
+          },
+          {
+            "text": "c_add a0, a2",
+            "count": 2
+          },
+          {
+            "text": "sd a0, 1128(sp)",
+            "count": 2
+          },
+          {
+            "text": "ld a0, 1144(sp)",
+            "count": 2
+          },
+          {
+            "text": "addi a0, a0, 256",
+            "count": 2
+          },
+          {
+            "text": "sd a0, 1144(sp)",
+            "count": 2
+          },
+          {
+            "text": "ld a0, 1120(sp)",
+            "count": 3
+          },
+          {
+            "text": "bge a3, a0, 764",
+            "count": 3
+          },
+          {
+            "text": "sub a2, a0, a3",
+            "count": 2
+          },
+          {
+            "text": "c_li a0, 8",
+            "count": 2
+          },
+          {
+            "text": "bltu a2, a0, 6",
+            "count": 2
+          },
+          {
+            "text": "c_li a2, 8",
+            "count": 2
+          },
+          {
+            "text": "c_li a4, 0",
+            "count": 2
+          },
+          {
+            "text": "addi a0, a2, 3",
+            "count": 2
+          },
+          {
+            "text": "ld a5, 1144(sp)",
+            "count": 2
+          },
+          {
+            "text": "sd a5, 1208(sp)",
+            "count": 2
+          },
+          {
+            "text": "c_srli a0, 2",
+            "count": 2
+          },
+          {
+            "text": "sd a0, 1168(sp)",
+            "count": 2
+          },
+          {
+            "text": "ld a0, 1128(sp)",
+            "count": 2
+          },
+          {
+            "text": "sd a0, 1192(sp)",
+            "count": 2
+          },
+          {
+            "text": "ld a0, 1136(sp)",
+            "count": 2
+          },
+          {
+            "text": "sd a0, 1184(sp)",
+            "count": 2
+          },
+          {
+            "text": "sd a3, 1160(sp)",
+            "count": 2
+          },
+          {
+            "text": "sd a2, 1152(sp)",
+            "count": 2
+          },
+          {
+            "text": "c_j 52",
+            "count": 2
+          },
+          {
+            "text": "ld a0, 1168(sp)",
+            "count": 6
+          },
+          {
+            "text": "bge a4, a0, -162",
+            "count": 6
+          }
+        ]
+      }
+    }
+  },
+  "b8_vs_b4_sixteen": {
+    "body_static_b4": 196,
+    "body_static_b8": 198,
+    "body_dynamic_b4": 60392,
+    "body_dynamic_b8": 60400,
+    "dynamic_profile_identical": false,
+    "only_in_b4": [
+      {
+        "text": "sd a4, 1112(sp)",
+        "count": 4
+      },
+      {
+        "text": "sub s7, a3, a4",
+        "count": 4
+      },
+      {
+        "text": "sd zero, 1176(sp)",
+        "count": 4
+      },
+      {
+        "text": "ld a0, 1120(sp)",
+        "count": 4
+      },
+      {
+        "text": "ld a0, 1120(sp)",
+        "count": 4
+      },
+      {
+        "text": "sd a0, 1160(sp)",
+        "count": 4
+      },
+      {
+        "text": "ld a0, 1128(sp)",
+        "count": 4
+      },
+      {
+        "text": "ld a0, 1128(sp)",
+        "count": 4
+      },
+      {
+        "text": "sd a0, 1152(sp)",
+        "count": 4
+      },
+      {
+        "text": "blt a0, s8, -124",
+        "count": 84
+      },
+      {
+        "text": "ld a2, 1152(sp)",
+        "count": 80
+      },
+      {
+        "text": "ld a5, 1176(sp)",
+        "count": 320
+      },
+      {
+        "text": "add a7, s4, a6",
+        "count": 1280
+      },
+      {
+        "text": "c_li s6, 0",
+        "count": 80
+      },
+      {
+        "text": "ld a0, 1136(sp)",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 840",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 840",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 576",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 576",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 312",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 312",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 48",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 48",
+        "count": 80
+      },
+      {
+        "text": "ld a2, 1144(sp)",
+        "count": 80
+      },
+      {
+        "text": "add s9, a2, a0",
+        "count": 80
+      },
+      {
+        "text": "ld s2, 1160(sp)",
+        "count": 80
+      },
+      {
+        "text": "sd a3, 1200(sp)",
+        "count": 320
+      },
+      {
+        "text": "c_li s3, 0",
+        "count": 320
+      },
+      {
+        "text": "sd s6, 1208(sp)",
+        "count": 320
+      },
+      {
+        "text": "sd s9, 1192(sp)",
+        "count": 320
+      },
+      {
+        "text": "sd s2, 1184(sp)",
+        "count": 320
+      },
+      {
+        "text": "blt s10, s3, -76",
+        "count": 1600
+      },
+      {
+        "text": "add a0, s5, s6",
+        "count": 1280
+      },
+      {
+        "text": "jalr ra, 1928(ra)",
+        "count": 256
+      },
+      {
+        "text": "c_add a0, s9",
+        "count": 128
+      },
+      {
+        "text": "c_add a0, s9",
+        "count": 128
+      },
+      {
+        "text": "c_addi s3, 1",
+        "count": 1280
+      },
+      {
+        "text": "c_addi s9, 4",
+        "count": 1280
+      },
+      {
+        "text": "c_addi s6, 4",
+        "count": 1280
+      },
+      {
+        "text": "ld a3, 1200(sp)",
+        "count": 320
+      },
+      {
+        "text": "ld s2, 1184(sp)",
+        "count": 320
+      },
+      {
+        "text": "ld s9, 1192(sp)",
+        "count": 320
+      },
+      {
+        "text": "addi s9, s9, 32",
+        "count": 320
+      },
+      {
+        "text": "ld s6, 1208(sp)",
+        "count": 320
+      },
+      {
+        "text": "c_addi s6, 16",
+        "count": 320
+      },
+      {
+        "text": "ld a1, 1168(sp)",
+        "count": 320
+      },
+      {
+        "text": "ld a0, 1176(sp)",
+        "count": 80
+      },
+      {
+        "text": "sd a0, 1176(sp)",
+        "count": 80
+      },
+      {
+        "text": "ld a0, 1152(sp)",
+        "count": 80
+      },
+      {
+        "text": "sd a0, 1152(sp)",
+        "count": 80
+      },
+      {
+        "text": "ld a0, 1160(sp)",
+        "count": 80
+      },
+      {
+        "text": "sd a0, 1160(sp)",
+        "count": 80
+      },
+      {
+        "text": "ld a4, 1112(sp)",
+        "count": 4
+      },
+      {
+        "text": "c_addi a4, 4",
+        "count": 4
+      },
+      {
+        "text": "sd a0, 1128(sp)",
+        "count": 4
+      },
+      {
+        "text": "sd a0, 1120(sp)",
+        "count": 4
+      },
+      {
+        "text": "ld a0, 1144(sp)",
+        "count": 4
+      },
+      {
+        "text": "sd a0, 1144(sp)",
+        "count": 4
+      },
+      {
+        "text": "ld a3, 1104(sp)",
+        "count": 4
+      }
+    ],
+    "only_in_b8": [
+      {
+        "text": "sd a4, 1176(sp)",
+        "count": 4
+      },
+      {
+        "text": "slli a0, a4, 2",
+        "count": 4
+      },
+      {
+        "text": "sub s7, a2, a0",
+        "count": 4
+      },
+      {
+        "text": "sd zero, 1240(sp)",
+        "count": 4
+      },
+      {
+        "text": "ld a0, 1192(sp)",
+        "count": 4
+      },
+      {
+        "text": "ld a0, 1192(sp)",
+        "count": 4
+      },
+      {
+        "text": "sd a0, 1224(sp)",
+        "count": 4
+      },
+      {
+        "text": "ld a0, 1184(sp)",
+        "count": 4
+      },
+      {
+        "text": "ld a0, 1184(sp)",
+        "count": 4
+      },
+      {
+        "text": "sd a0, 1216(sp)",
+        "count": 4
+      },
+      {
+        "text": "blt a0, s8, -136",
+        "count": 84
+      },
+      {
+        "text": "ld a2, 1216(sp)",
+        "count": 80
+      },
+      {
+        "text": "ld a5, 1240(sp)",
+        "count": 320
+      },
+      {
+        "text": "add a7, s3, a6",
+        "count": 1280
+      },
+      {
+        "text": "c_li s4, 0",
+        "count": 80
+      },
+      {
+        "text": "ld a0, 1200(sp)",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 856",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 856",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 592",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 592",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 328",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 328",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 64",
+        "count": 80
+      },
+      {
+        "text": "addi t0, sp, 64",
+        "count": 80
+      },
+      {
+        "text": "ld a2, 1208(sp)",
+        "count": 80
+      },
+      {
+        "text": "add s5, a2, a0",
+        "count": 80
+      },
+      {
+        "text": "ld s2, 1224(sp)",
+        "count": 80
+      },
+      {
+        "text": "sd a3, 1264(sp)",
+        "count": 320
+      },
+      {
+        "text": "c_li s9, 0",
+        "count": 320
+      },
+      {
+        "text": "sd s4, 1272(sp)",
+        "count": 320
+      },
+      {
+        "text": "sd s5, 1256(sp)",
+        "count": 320
+      },
+      {
+        "text": "sd s2, 1248(sp)",
+        "count": 320
+      },
+      {
+        "text": "blt s10, s9, -76",
+        "count": 1600
+      },
+      {
+        "text": "add a0, s6, s4",
+        "count": 1280
+      },
+      {
+        "text": "jalr ra, 1800(ra)",
+        "count": 256
+      },
+      {
+        "text": "c_add a0, s5",
+        "count": 128
+      },
+      {
+        "text": "c_add a0, s5",
+        "count": 128
+      },
+      {
+        "text": "c_addi s9, 1",
+        "count": 1280
+      },
+      {
+        "text": "c_addi s5, 4",
+        "count": 1280
+      },
+      {
+        "text": "c_addi s4, 4",
+        "count": 1280
+      },
+      {
+        "text": "ld a3, 1264(sp)",
+        "count": 320
+      },
+      {
+        "text": "ld s2, 1248(sp)",
+        "count": 320
+      },
+      {
+        "text": "ld s5, 1256(sp)",
+        "count": 320
+      },
+      {
+        "text": "addi s5, s5, 32",
+        "count": 320
+      },
+      {
+        "text": "ld s4, 1272(sp)",
+        "count": 320
+      },
+      {
+        "text": "c_addi s4, 16",
+        "count": 320
+      },
+      {
+        "text": "ld a1, 1232(sp)",
+        "count": 320
+      },
+      {
+        "text": "ld a0, 1240(sp)",
+        "count": 80
+      },
+      {
+        "text": "sd a0, 1240(sp)",
+        "count": 80
+      },
+      {
+        "text": "ld a0, 1216(sp)",
+        "count": 80
+      },
+      {
+        "text": "sd a0, 1216(sp)",
+        "count": 80
+      },
+      {
+        "text": "ld a0, 1224(sp)",
+        "count": 80
+      },
+      {
+        "text": "sd a0, 1224(sp)",
+        "count": 80
+      },
+      {
+        "text": "ld a4, 1176(sp)",
+        "count": 4
+      },
+      {
+        "text": "c_addi a4, 1",
+        "count": 4
+      },
+      {
+        "text": "sd a0, 1184(sp)",
+        "count": 4
+      },
+      {
+        "text": "sd a0, 1192(sp)",
+        "count": 4
+      },
+      {
+        "text": "ld a0, 1208(sp)",
+        "count": 4
+      },
+      {
+        "text": "sd a0, 1208(sp)",
+        "count": 4
+      },
+      {
+        "text": "ld a3, 1160(sp)",
+        "count": 4
+      },
+      {
+        "text": "ld a2, 1152(sp)",
+        "count": 4
+      }
+    ],
+    "text_sequence_similarity": 0.6548,
+    "mnemonic_sequence_similarity": 0.9949
+  },
+  "tail_probe": {
+    "b1": {
+      "instructions": {
+        "n8": 89879,
+        "n9": 101084,
+        "n11": 123497,
+        "n16": 179546,
+        "full_token": 11208.375,
+        "tail_block_1": 11205,
+        "tail_block_3": 33618,
+        "overhead_1": -3.375,
+        "overhead_3": -7.125
+      },
+      "kernel_ticks": {
+        "n8": 109240000,
+        "n9": 153483000,
+        "n11": 187523000,
+        "n16": 272645000,
+        "full_token": 20425625.0,
+        "tail_block_1": 44243000,
+        "tail_block_3": 78283000,
+        "overhead_1": 23817375.0,
+        "overhead_3": 17006125.0
+      }
+    },
+    "b2": {
+      "instructions": {
+        "n8": 59307,
+        "n9": 70511,
+        "n11": 85281,
+        "n16": 118402,
+        "full_token": 7386.875,
+        "tail_block_1": 11204,
+        "tail_block_3": 25974,
+        "overhead_1": 3817.125,
+        "overhead_3": 3813.375
+      },
+      "kernel_ticks": {
+        "n8": 72772000,
+        "n9": 106722000,
+        "n11": 129072000,
+        "n16": 179125000,
+        "full_token": 13294125.0,
+        "tail_block_1": 33950000,
+        "tail_block_3": 56300000,
+        "overhead_1": 20655875.0,
+        "overhead_3": 16417625.0
+      }
+    },
+    "b4": {
+      "instructions": {
+        "n8": 44021,
+        "n9": 55225,
+        "n11": 62352,
+        "n16": 87830,
+        "full_token": 5476.125,
+        "tail_block_1": 11204,
+        "tail_block_3": 18331,
+        "overhead_1": 5727.875,
+        "overhead_3": 1902.625
+      },
+      "kernel_ticks": {
+        "n8": 54538000,
+        "n9": 83342000,
+        "n11": 94002000,
+        "n16": 132365000,
+        "full_token": 9728375.0,
+        "tail_block_1": 28804000,
+        "tail_block_3": 39464000,
+        "overhead_1": 19075625.0,
+        "overhead_3": 10278875.0
+      }
+    },
+    "b8": {
+      "instructions": {
+        "n8": 44064,
+        "n9": 55303,
+        "n11": 62430,
+        "n16": 87912,
+        "full_token": 5481.0,
+        "tail_block_1": 11239,
+        "tail_block_3": 18366,
+        "overhead_1": 5758.0,
+        "overhead_3": 1923.0
+      },
+      "kernel_ticks": {
+        "n8": 54610000,
+        "n9": 83433000,
+        "n11": 94093000,
+        "n16": 132460000,
+        "full_token": 9731250.0,
+        "tail_block_1": 28823000,
+        "tail_block_3": 39483000,
+        "overhead_1": 19091750.0,
+        "overhead_3": 10289250.0
+      }
+    }
+  }
+}
