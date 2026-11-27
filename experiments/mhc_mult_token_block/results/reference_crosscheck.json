@@ -1,0 +1,1244 @@
+{
+  "pre_split_mixes": [
+    {
+      "set": "historical",
+      "id": "legacy-tail",
+      "m": 4,
+      "checks": {
+        "vs_host:pre": true,
+        "vs_host:post": true,
+        "vs_host:comb": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:pre": 0.0,
+        "vs_host:post": 0.0,
+        "vs_host:comb": 0.0,
+        "vs_kernel": 0.0
+      },
+      "bit_identical:pre": true,
+      "bit_identical:post": true,
+      "bit_identical:comb": true,
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "single-token",
+      "m": 4,
+      "checks": {
+        "vs_host:pre": true,
+        "vs_host:post": true,
+        "vs_host:comb": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:pre": 0.0,
+        "vs_host:post": 0.0,
+        "vs_host:comb": 0.0,
+        "vs_kernel": 0.0
+      },
+      "bit_identical:pre": true,
+      "bit_identical:post": true,
+      "bit_identical:comb": true,
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "single-block",
+      "m": 4,
+      "checks": {
+        "vs_host:pre": true,
+        "vs_host:post": true,
+        "vs_host:comb": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:pre": 0.0,
+        "vs_host:post": 0.0,
+        "vs_host:comb": 0.0,
+        "vs_kernel": 0.0
+      },
+      "bit_identical:pre": true,
+      "bit_identical:post": true,
+      "bit_identical:comb": true,
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "multi-block",
+      "m": 4,
+      "checks": {
+        "vs_host:pre": true,
+        "vs_host:post": true,
+        "vs_host:comb": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:pre": 0.0,
+        "vs_host:post": 0.0,
+        "vs_host:comb": 0.0,
+        "vs_kernel": 0.0
+      },
+      "bit_identical:pre": true,
+      "bit_identical:post": true,
+      "bit_identical:comb": true,
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "large-values-tail",
+      "m": 4,
+      "checks": {
+        "vs_host:pre": true,
+        "vs_host:post": true,
+        "vs_host:comb": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:pre": 0.0,
+        "vs_host:post": 0.0,
+        "vs_host:comb": 0.0,
+        "vs_kernel": 0.0
+      },
+      "bit_identical:pre": true,
+      "bit_identical:post": true,
+      "bit_identical:comb": true,
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "large-values-full",
+      "m": 4,
+      "checks": {
+        "vs_host:pre": true,
+        "vs_host:post": true,
+        "vs_host:comb": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:pre": 0.0,
+        "vs_host:post": 0.0,
+        "vs_host:comb": 0.0,
+        "vs_kernel": 0.0
+      },
+      "bit_identical:pre": true,
+      "bit_identical:post": true,
+      "bit_identical:comb": true,
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "four-tokens-zero-pre-scale",
+      "m": 4,
+      "checks": {
+        "vs_host:pre": true,
+        "vs_host:post": true,
+        "vs_host:comb": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:pre": 0.0,
+        "vs_host:post": 0.0,
+        "vs_host:comb": 0.0,
+        "vs_kernel": 0.0
+      },
+      "bit_identical:pre": true,
+      "bit_identical:post": true,
+      "bit_identical:comb": true,
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "five-tokens-zero-post-scale",
+      "m": 4,
+      "checks": {
+        "vs_host:pre": true,
+        "vs_host:post": true,
+        "vs_host:comb": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:pre": 0.0,
+        "vs_host:post": 0.0,
+        "vs_host:comb": 0.0,
+        "vs_kernel": 0.0
+      },
+      "bit_identical:pre": true,
+      "bit_identical:post": true,
+      "bit_identical:comb": true,
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "six-tokens-zero-comb-scale",
+      "m": 4,
+      "checks": {
+        "vs_host:pre": true,
+        "vs_host:post": true,
+        "vs_host:comb": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:pre": 0.0,
+        "vs_host:post": 3.725290298461914e-09,
+        "vs_host:comb": 0.0,
+        "vs_kernel": 0.0
+      },
+      "bit_identical:pre": true,
+      "bit_identical:post": false,
+      "bit_identical:comb": true,
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "seven-tokens-mixed-scales",
+      "m": 4,
+      "checks": {
+        "vs_host:pre": true,
+        "vs_host:post": true,
+        "vs_host:comb": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:pre": 0.0,
+        "vs_host:post": 0.0,
+        "vs_host:comb": 0.0,
+        "vs_kernel": 0.0
+      },
+      "bit_identical:pre": true,
+      "bit_identical:post": true,
+      "bit_identical:comb": true,
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "single-token",
+      "m": 4,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "two-tokens",
+      "m": 4,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "three-tokens-tail-b2",
+      "m": 4,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "four-tokens-full-b4",
+      "m": 4,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "five-tokens",
+      "m": 4,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "seven-tokens",
+      "m": 4,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 3.725290298461914e-09,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "eight-tokens-full-b8",
+      "m": 4,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "nine-tokens-tail-b8",
+      "m": 4,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "eleven-tokens-tail-b8",
+      "m": 4,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 7.450580596923828e-09,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "thirteen-tokens-quadrant",
+      "m": 4,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "fourteen-tokens-tail-b4",
+      "m": 4,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "sixteen-tokens-multi-full",
+      "m": 4,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 1.862645149230957e-09,
+        "vs_torch:post": 3.725290298461914e-09,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "seventeen-tokens-multi-tail",
+      "m": 4,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "single-token",
+      "m": 8,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "two-tokens",
+      "m": 8,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "three-tokens-tail-b2",
+      "m": 8,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "four-tokens-full-b4",
+      "m": 8,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "five-tokens",
+      "m": 8,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "seven-tokens",
+      "m": 8,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 1.862645149230957e-09,
+        "vs_torch:post": 3.725290298461914e-09,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "eight-tokens-full-b8",
+      "m": 8,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "nine-tokens-tail-b8",
+      "m": 8,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "eleven-tokens-tail-b8",
+      "m": 8,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 7.450580596923828e-09,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "thirteen-tokens-quadrant",
+      "m": 8,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "fourteen-tokens-tail-b4",
+      "m": 8,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 0.0,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "sixteen-tokens-multi-full",
+      "m": 8,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 1.862645149230957e-09,
+        "vs_torch:post": 3.725290298461914e-09,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "seventeen-tokens-multi-tail",
+      "m": 8,
+      "checks": {
+        "vs_torch:pre": true,
+        "vs_torch:post": true,
+        "vs_torch:comb": true
+      },
+      "max_abs_error": {
+        "vs_torch:pre": 0.0,
+        "vs_torch:post": 7.450580596923828e-09,
+        "vs_torch:comb": 0.0
+      },
+      "ok": true
+    }
+  ],
+  "pre_big_fuse": [
+    {
+      "set": "historical",
+      "id": "original",
+      "m": 4,
+      "checks": {
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0,
+        "vs_kernel": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "minimum",
+      "m": 4,
+      "checks": {
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0,
+        "vs_kernel": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "two-tokens-hidden-tail",
+      "m": 4,
+      "checks": {
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0,
+        "vs_kernel": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "four-tokens-hidden-aligned",
+      "m": 4,
+      "checks": {
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0,
+        "vs_kernel": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "five-tokens-zero-pre-scale",
+      "m": 4,
+      "checks": {
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0,
+        "vs_kernel": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "six-tokens-zero-post-scale",
+      "m": 4,
+      "checks": {
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0,
+        "vs_kernel": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "seven-tokens-hidden-tail",
+      "m": 4,
+      "checks": {
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0,
+        "vs_kernel": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "historical",
+      "id": "eight-tokens-multiple-blocks",
+      "m": 4,
+      "checks": {
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true,
+        "vs_kernel": true
+      },
+      "max_abs_error": {
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0,
+        "vs_kernel": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "single-token",
+      "m": 4,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true,
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 2.9802322387695312e-08,
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "two-tokens",
+      "m": 4,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true,
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 5.960464477539063e-08,
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "three-tokens-tail-b4",
+      "m": 4,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true,
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 5.960464477539063e-08,
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "four-tokens-full-b4",
+      "m": 4,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true,
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 8.940696716308594e-08,
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "five-tokens",
+      "m": 4,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true,
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 1.1920928955078125e-07,
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "seven-tokens",
+      "m": 4,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true,
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 1.1920928955078125e-07,
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "eight-tokens-full-b8",
+      "m": 4,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true,
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 5.960464477539063e-08,
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "nine-tokens-tail-b8",
+      "m": 4,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true,
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 8.940696716308594e-08,
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "eleven-tokens-tail-b8",
+      "m": 4,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true,
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 1.1920928955078125e-07,
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "thirteen-tokens-quadrant",
+      "m": 4,
+      "quadrant": true,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 8.940696716308594e-08
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "fourteen-tokens-tail-b4",
+      "m": 4,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true,
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 1.1920928955078125e-07,
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "sixteen-tokens-multi-full",
+      "m": 4,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true,
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 8.940696716308594e-08,
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "seventeen-tokens-multi-tail",
+      "m": 4,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true,
+        "vs_host:post_mix": true,
+        "vs_host:comb_mix": true,
+        "vs_host:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 8.940696716308594e-08,
+        "vs_host:post_mix": 0.0,
+        "vs_host:comb_mix": 0.0
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "single-token",
+      "m": 8,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 4.470348358154297e-08
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "two-tokens",
+      "m": 8,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 8.940696716308594e-08
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "three-tokens-tail-b4",
+      "m": 8,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 5.960464477539063e-08
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "four-tokens-full-b4",
+      "m": 8,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 8.940696716308594e-08
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "five-tokens",
+      "m": 8,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 8.940696716308594e-08
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "seven-tokens",
+      "m": 8,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 8.940696716308594e-08
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "eight-tokens-full-b8",
+      "m": 8,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 8.940696716308594e-08
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "nine-tokens-tail-b8",
+      "m": 8,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 1.1920928955078125e-07
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "eleven-tokens-tail-b8",
+      "m": 8,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 1.1920928955078125e-07
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "thirteen-tokens-quadrant",
+      "m": 8,
+      "quadrant": true,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 8.940696716308594e-08
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "fourteen-tokens-tail-b4",
+      "m": 8,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 8.940696716308594e-08
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "sixteen-tokens-multi-full",
+      "m": 8,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 1.1920928955078125e-07
+      },
+      "ok": true
+    },
+    {
+      "set": "new",
+      "id": "seventeen-tokens-multi-tail",
+      "m": 8,
+      "quadrant": false,
+      "checks": {
+        "vs_torch:post_mix": true,
+        "vs_torch:comb_mix": true,
+        "vs_torch:layer_bits": true
+      },
+      "max_abs_error": {
+        "vs_torch:post_mix": 0.0,
+        "vs_torch:comb_mix": 8.940696716308594e-08
+      },
+      "ok": true
+    }
+  ]
+}

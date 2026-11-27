@@ -189,7 +189,7 @@ def measure(run_dir, kernel):
     entry = f"_mlir_ciface_{kernel}"
     starts, end, last_symbol = [], None, None
     dynamic, classes, functions = Counter(), Counter(), Counter()
-    class_misaligned, function_misaligned = Counter(), Counter()
+    class_misaligned, function_misaligned, alignment = Counter(), Counter(), Counter()
     memory = Counter()          # (tile_buffer / stack_other / static, load / store)
     stack_offsets = Counter()   # (相对最深处 sp 的 64 字节块号, load / store)
     tile_bases = set()
@@ -216,6 +216,9 @@ def measure(run_dir, kernel):
             instructions += 1
             if address in addresses:
                 dynamic[addresses[address]] += 1
+                if not match[4].startswith("c_"):
+                    # 算子自己代码里 4 字节指令的两种对齐，用来估计整体平移 2 字节后的 ticks。
+                    alignment["at2" if address % 4 == 2 else "at0"] += 1
             skewed = address % 4 == 2 and not match[4].startswith("c_")
             # 入口指令自身的取指时间在区间开始之前，不计入。
             misaligned += skewed and symbol != entry
@@ -269,6 +272,8 @@ def measure(run_dir, kernel):
         "kernel_ticks": ticks, "kernel_us": ticks * 1e6 / sim_freq,
         "roi_instructions": instructions, "misaligned_fetches": misaligned,
         "tick_model_ok": ticks == 1000 * (instructions + misaligned),
+        # 布局敏感性（诊断）：算子代码整体平移 2 字节后，原本对齐的 4 字节指令变成跨界取指，反之亦然。
+        "kernel_ticks_shift2": ticks + 1000 * (alignment["at0"] - alignment["at2"]),
         "static_instructions": {op: sum(1 for m in addresses.values() if m == op) for op in ("mls.1r", "mss.1r", "msettyp")},
         "dynamic_instructions": {op: dynamic[op] for op in ("mls.1r", "mss.1r", "msettyp")},
         "classes": dict(sorted(classes.items())),

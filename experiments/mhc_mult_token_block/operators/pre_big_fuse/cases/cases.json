@@ -1,0 +1,225 @@
+{
+ "operator": "pre_big_fuse",
+ "numerics": {
+  "rms_eps": 1e-06,
+  "pre_eps": 1e-06,
+  "sinkhorn_eps": 1e-06,
+  "post_mult": 2,
+  "sinkhorn_repeat": 10
+ },
+ "bias_rule": "profile 0: (j % 9 - 4) / 16\uff1b\u5176\u5b83: ((j*(profile+4) + profile) % 23 - 11) / 8\uff1b\u56db\u8c61\u9650\u7528\u4f8b\u5728 comb \u533a\uff08j >= 2M\uff09\u52a0 (\u884c < M/2 ? +2 : -2) + (\u5217 < M/2 ? +1 : -1)",
+ "cases": {
+  "m4": [
+   {
+    "id": "single-token",
+    "splits": 1,
+    "tokens": 1,
+    "hidden": 1,
+    "profile": 0,
+    "quadrant": false
+   },
+   {
+    "id": "two-tokens",
+    "splits": 2,
+    "tokens": 2,
+    "hidden": 3,
+    "profile": 0,
+    "quadrant": false
+   },
+   {
+    "id": "three-tokens-tail-b4",
+    "splits": 3,
+    "tokens": 3,
+    "hidden": 9,
+    "profile": 0,
+    "quadrant": false
+   },
+   {
+    "id": "four-tokens-full-b4",
+    "splits": 4,
+    "tokens": 4,
+    "hidden": 8,
+    "profile": 0,
+    "quadrant": false
+   },
+   {
+    "id": "five-tokens",
+    "splits": 3,
+    "tokens": 5,
+    "hidden": 5,
+    "profile": 1,
+    "quadrant": false
+   },
+   {
+    "id": "seven-tokens",
+    "splits": 1,
+    "tokens": 7,
+    "hidden": 11,
+    "profile": 1,
+    "quadrant": false
+   },
+   {
+    "id": "eight-tokens-full-b8",
+    "splits": 5,
+    "tokens": 8,
+    "hidden": 16,
+    "profile": 2,
+    "quadrant": false
+   },
+   {
+    "id": "nine-tokens-tail-b8",
+    "splits": 2,
+    "tokens": 9,
+    "hidden": 7,
+    "profile": 2,
+    "quadrant": false
+   },
+   {
+    "id": "eleven-tokens-tail-b8",
+    "splits": 4,
+    "tokens": 11,
+    "hidden": 13,
+    "profile": 0,
+    "quadrant": false
+   },
+   {
+    "id": "thirteen-tokens-quadrant",
+    "splits": 3,
+    "tokens": 13,
+    "hidden": 6,
+    "profile": 0,
+    "quadrant": true
+   },
+   {
+    "id": "fourteen-tokens-tail-b4",
+    "splits": 5,
+    "tokens": 14,
+    "hidden": 12,
+    "profile": 1,
+    "quadrant": false
+   },
+   {
+    "id": "sixteen-tokens-multi-full",
+    "splits": 2,
+    "tokens": 16,
+    "hidden": 16,
+    "profile": 2,
+    "quadrant": false
+   },
+   {
+    "id": "seventeen-tokens-multi-tail",
+    "splits": 1,
+    "tokens": 17,
+    "hidden": 1,
+    "profile": 1,
+    "quadrant": false
+   }
+  ],
+  "m8": [
+   {
+    "id": "single-token",
+    "splits": 1,
+    "tokens": 1,
+    "hidden": 1,
+    "profile": 0,
+    "quadrant": false
+   },
+   {
+    "id": "two-tokens",
+    "splits": 2,
+    "tokens": 2,
+    "hidden": 3,
+    "profile": 0,
+    "quadrant": false
+   },
+   {
+    "id": "three-tokens-tail-b4",
+    "splits": 3,
+    "tokens": 3,
+    "hidden": 9,
+    "profile": 0,
+    "quadrant": false
+   },
+   {
+    "id": "four-tokens-full-b4",
+    "splits": 4,
+    "tokens": 4,
+    "hidden": 8,
+    "profile": 0,
+    "quadrant": false
+   },
+   {
+    "id": "five-tokens",
+    "splits": 3,
+    "tokens": 5,
+    "hidden": 5,
+    "profile": 1,
+    "quadrant": false
+   },
+   {
+    "id": "seven-tokens",
+    "splits": 1,
+    "tokens": 7,
+    "hidden": 11,
+    "profile": 1,
+    "quadrant": false
+   },
+   {
+    "id": "eight-tokens-full-b8",
+    "splits": 5,
+    "tokens": 8,
+    "hidden": 16,
+    "profile": 2,
+    "quadrant": false
+   },
+   {
+    "id": "nine-tokens-tail-b8",
+    "splits": 2,
+    "tokens": 9,
+    "hidden": 7,
+    "profile": 2,
+    "quadrant": false
+   },
+   {
+    "id": "eleven-tokens-tail-b8",
+    "splits": 4,
+    "tokens": 11,
+    "hidden": 13,
+    "profile": 0,
+    "quadrant": false
+   },
+   {
+    "id": "thirteen-tokens-quadrant",
+    "splits": 3,
+    "tokens": 13,
+    "hidden": 6,
+    "profile": 0,
+    "quadrant": true
+   },
+   {
+    "id": "fourteen-tokens-tail-b4",
+    "splits": 5,
+    "tokens": 14,
+    "hidden": 12,
+    "profile": 1,
+    "quadrant": false
+   },
+   {
+    "id": "sixteen-tokens-multi-full",
+    "splits": 2,
+    "tokens": 16,
+    "hidden": 16,
+    "profile": 2,
+    "quadrant": false
+   },
+   {
+    "id": "seventeen-tokens-multi-tail",
+    "splits": 1,
+    "tokens": 17,
+    "hidden": 1,
+    "profile": 1,
+    "quadrant": false
+   }
+  ]
+ }
+}
