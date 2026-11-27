@@ -86,3 +86,27 @@
 | fourteen-tokens-tail-b4 | 14 | pass | 238,629,000 | 157151 | 81478 |
 | sixteen-tokens-multi-full | 16 | pass | 272,605,000 | 179516 | 93089 |
 | seventeen-tokens-multi-tail | 17 | pass | 289,687,000 | 190769 | 98918 |
+### exp-4 — `pre_big_fuse` M=8 B=1 — `b1`
+
+- 父版本：operators/pre_big_fuse/m4/baseline/pre_big_fuse.m4.b1.mlir（M=4 的 B=1 基线）
+- 负责方：Claude Code（基线适配）
+- 实际改动：类型改 80/8/64，RMS 分母 8H，pre/post 各两个 4 列组，comb 用四个 4×4 tile 做仿射后合并进 8×8 缓冲，softmax 和 Sinkhorn 的归约覆盖 8 个元素，pre_apply 求和覆盖 8 个通道；块大小仍为 1
+- MLIR：`/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/m8/baseline/pre_big_fuse.m8.b1.mlir`（sha256 `10b378a90a68b054`）
+- 结果：passed=True，完成 13/13，合计 kernel_ticks = 7,422,455,000
+- 指令数：6,003,688 条，跨界取指 1,418,746 次；算子代码整体平移 2 字节后的合计 7,326,565,000（布局敏感性诊断，不参与排名）
+
+| 用例 | N | 状态 | kernel_ticks | 指令数 | 跨界取指 |
+|---|---|---|---|---|---|
+| single-token | 1 | pass | 61,982,000 | 51903 | 10078 |
+| two-tokens | 2 | pass | 126,269,000 | 105809 | 20459 |
+| three-tokens-tail-b4 | 3 | pass | 196,115,000 | 164199 | 31915 |
+| four-tokens-full-b4 | 4 | pass | 276,748,000 | 221354 | 55392 |
+| five-tokens | 5 | pass | 336,763,000 | 269845 | 66916 |
+| seven-tokens | 7 | pass | 464,853,000 | 373835 | 91016 |
+| eight-tokens-full-b8 | 8 | pass | 549,754,000 | 460302 | 89451 |
+| nine-tokens-tail-b8 | 9 | pass | 575,234,000 | 481419 | 93814 |
+| eleven-tokens-tail-b8 | 11 | pass | 772,626,000 | 617985 | 154639 |
+| thirteen-tokens-quadrant | 13 | pass | 877,903,000 | 703459 | 174442 |
+| fourteen-tokens-tail-b4 | 14 | pass | 995,875,000 | 795212 | 200661 |
+| sixteen-tokens-multi-full | 16 | pass | 1,098,071,000 | 881370 | 216699 |
+| seventeen-tokens-multi-tail | 17 | pass | 1,090,262,000 | 876996 | 213264 |
