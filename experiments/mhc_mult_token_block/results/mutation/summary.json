@@ -1,0 +1,362 @@
+[
+  {
+    "name": "big_fuse-m8-tile-sinkhorn",
+    "operator": "pre_big_fuse",
+    "mhc_mult": 8,
+    "block": 1,
+    "mode": "all",
+    "description": "M=8 的 comb 按四个 4×4 象限各自做 softmax 和 Sinkhorn，不合并跨 tile 的归约",
+    "mlir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/mutation/big_fuse-m8-tile-sinkhorn.mlir",
+    "mlir_sha256": "fe186ad93e7089dac9ae13c2a4ddc4b365ee8d4b345a9e76ce5a8195e0b898a9",
+    "cases_sha256": "89b802f902c87b14fbcea8ac3da985640f682600d647fba9c7b376886ba8902a",
+    "detected": true,
+    "cases": [
+      {
+        "case": "single-token",
+        "tokens": 1,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "two-tokens",
+        "tokens": 2,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "three-tokens-tail-b4",
+        "tokens": 3,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "four-tokens-full-b4",
+        "tokens": 4,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "five-tokens",
+        "tokens": 5,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "seven-tokens",
+        "tokens": 7,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "eight-tokens-full-b8",
+        "tokens": 8,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "nine-tokens-tail-b8",
+        "tokens": 9,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "eleven-tokens-tail-b8",
+        "tokens": 11,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "thirteen-tokens-quadrant",
+        "tokens": 13,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "fourteen-tokens-tail-b4",
+        "tokens": 14,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "sixteen-tokens-multi-full",
+        "tokens": 16,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "seventeen-tokens-multi-tail",
+        "tokens": 17,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      }
+    ],
+    "must_fail_cases": 13,
+    "failed_as_expected": 13
+  },
+  {
+    "name": "split-m8-swap-comb-halves",
+    "operator": "pre_split_mixes",
+    "mhc_mult": 8,
+    "block": 1,
+    "mode": "all",
+    "description": "M=8 的 comb 左右两个列块写反",
+    "mlir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/mutation/split-m8-swap-comb-halves.mlir",
+    "mlir_sha256": "f2454ef43737f397fbd5086f1effcb9147d05e6662a65537b2c412437ed52d83",
+    "cases_sha256": "dbb0fbb9d7cf40094c4aed8eadfaba1d77969c5d48f5b35ffe9225c28f3e653a",
+    "detected": true,
+    "cases": [
+      {
+        "case": "single-token",
+        "tokens": 1,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "two-tokens",
+        "tokens": 2,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "three-tokens-tail-b2",
+        "tokens": 3,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "four-tokens-full-b4",
+        "tokens": 4,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "five-tokens",
+        "tokens": 5,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "seven-tokens",
+        "tokens": 7,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "eight-tokens-full-b8",
+        "tokens": 8,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "nine-tokens-tail-b8",
+        "tokens": 9,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "eleven-tokens-tail-b8",
+        "tokens": 11,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "thirteen-tokens-quadrant",
+        "tokens": 13,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "fourteen-tokens-tail-b4",
+        "tokens": 14,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "sixteen-tokens-multi-full",
+        "tokens": 16,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "seventeen-tokens-multi-tail",
+        "tokens": 17,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      }
+    ],
+    "must_fail_cases": 13,
+    "failed_as_expected": 13
+  },
+  {
+    "name": "big_fuse-m8-swap-comb-halves",
+    "operator": "pre_big_fuse",
+    "mhc_mult": 8,
+    "block": 1,
+    "mode": "all",
+    "description": "M=8 的 comb 左右两个列块写反",
+    "mlir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/mutation/big_fuse-m8-swap-comb-halves.mlir",
+    "mlir_sha256": "085765905e52856e8eedc98b8b5d747ceed7c456d40208a52112b0b6caa32634",
+    "cases_sha256": "89b802f902c87b14fbcea8ac3da985640f682600d647fba9c7b376886ba8902a",
+    "detected": true,
+    "cases": [
+      {
+        "case": "single-token",
+        "tokens": 1,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "two-tokens",
+        "tokens": 2,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "three-tokens-tail-b4",
+        "tokens": 3,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "four-tokens-full-b4",
+        "tokens": 4,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "five-tokens",
+        "tokens": 5,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "seven-tokens",
+        "tokens": 7,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "eight-tokens-full-b8",
+        "tokens": 8,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "nine-tokens-tail-b8",
+        "tokens": 9,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "eleven-tokens-tail-b8",
+        "tokens": 11,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "thirteen-tokens-quadrant",
+        "tokens": 13,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "fourteen-tokens-tail-b4",
+        "tokens": 14,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "sixteen-tokens-multi-full",
+        "tokens": 16,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      },
+      {
+        "case": "seventeen-tokens-multi-tail",
+        "tokens": 17,
+        "expected": "fail",
+        "observed": "fail",
+        "ok": true,
+        "reason": "observed 1 output mismatch(es)"
+      }
+    ],
+    "must_fail_cases": 13,
+    "failed_as_expected": 13
+  }
+]

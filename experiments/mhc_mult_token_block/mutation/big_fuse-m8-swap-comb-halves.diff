@@ -1,0 +1,18 @@
+--- operators/pre_big_fuse/m8/baseline/pre_big_fuse.m8.b1.mlir
++++ mutation/big_fuse-m8-swap-comb-halves.mlir
+@@ -1,3 +1,4 @@
++// 【负对照：故意写错的实现，不参与排名】pre_big_fuse M=8：comb 左右两个列块写反。
+ // 手写 Ztt v0.6 基线，对应 _mhc_pre_big_fuse 内核。上游 GEMM 的分片结果是输入。
+ // 本轮实验的 M=8 B=1 基线。父版本是 M=4 的 B=1 基线（历史原始版的逐字节拷贝）。
+ // 这里只做基线适配，没有优化：固定 mhc_mult=8，N、H、分片数由 memref 传入。
+@@ -257,7 +258,9 @@
+         scf.for %r = %c0 to %c8 step %c1 {
+           %row_base = arith.muli %r, %c8 : index
+           scf.for %c = %c0 to %c8 step %c1 {
+-            %j = arith.addi %row_base, %c : index
++            // 错误：左右两个列块写反，列 c 换成 c XOR 4。
++            %c_swapped = arith.xori %c, %c4 : index
++            %j = arith.addi %row_base, %c_swapped : index
+             %v = memref.load %cm[%r, %c] : memref<8x8xf32>
+             memref.store %v, %comb[%tok, %j] : memref<?x64xf32>
+           }

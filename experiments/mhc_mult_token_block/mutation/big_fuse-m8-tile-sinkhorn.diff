@@ -1,0 +1,131 @@
+--- operators/pre_big_fuse/m8/baseline/pre_big_fuse.m8.b1.mlir
++++ mutation/big_fuse-m8-tile-sinkhorn.mlir
+@@ -1,3 +1,4 @@
++// 【负对照：故意写错的实现，不参与排名】pre_big_fuse M=8：comb 按四个 4×4 象限各自做 softmax 和 Sinkhorn。
+ // 手写 Ztt v0.6 基线，对应 _mhc_pre_big_fuse 内核。上游 GEMM 的分片结果是输入。
+ // 本轮实验的 M=8 B=1 基线。父版本是 M=4 的 B=1 基线（历史原始版的逐字节拷贝）。
+ // 这里只做基线适配，没有优化：固定 mhc_mult=8，N、H、分片数由 memref 传入。
+@@ -32,6 +33,32 @@
+         %v = memref.load %cm[%r, %c] : memref<8x8xf32>
+         %q = arith.divf %v, %den : f32
+         memref.store %q, %cm[%r, %c] : memref<8x8xf32>
++      }
++    }
++    return
++  }
++
++  // 4×4 的归一化步骤（与 M=4 原始版相同），供错误的“四个 4×4 各自归一化”使用。
++  func.func private @normalize_axis4(%cm: memref<4x4xf32>, %columns: i1, %eps: f32) {
++    %c0 = arith.constant 0 : index
++    %c1 = arith.constant 1 : index
++    %c4 = arith.constant 4 : index
++    %zero = arith.constant 0.0 : f32
++    scf.for %i = %c0 to %c4 step %c1 {
++      %sum = scf.for %j = %c0 to %c4 step %c1 iter_args(%acc = %zero) -> (f32) {
++        %r = arith.select %columns, %j, %i : index
++        %c = arith.select %columns, %i, %j : index
++        %v = memref.load %cm[%r, %c] : memref<4x4xf32>
++        %next = arith.addf %acc, %v : f32
++        scf.yield %next : f32
++      }
++      %den = arith.addf %sum, %eps : f32
++      scf.for %j = %c0 to %c4 step %c1 {
++        %r = arith.select %columns, %j, %i : index
++        %c = arith.select %columns, %i, %j : index
++        %v = memref.load %cm[%r, %c] : memref<4x4xf32>
++        %q = arith.divf %v, %den : f32
++        memref.store %q, %cm[%r, %c] : memref<4x4xf32>
+       }
+     }
+     return
+@@ -212,54 +239,46 @@
+             %affine = ame.madd.ew %cfg, %product, %bias_tile : (!tile, !tile, !tile) -> !tile
+             ame.mss.rm %affine, %tp : (!tile, !llvm.ptr) -> ()
+ 
+-            // 把这个象限的结果合并进 8×8 缓冲，行是 4qa + r，列是 4qb + c。
++            // 错误：每个 4×4 象限各自做 softmax 和 Sinkhorn，不合并跨象限的归约。
+             %qa_row = arith.muli %qa, %c4 : index
++            %qa_row_flat = arith.muli %qa_row, %c8 : index
+             scf.for %r = %c0 to %c4 step %c1 {
+-              %row = arith.addi %qa_row, %r : index
++              %first_value = memref.load %tile[%r, %c0] : memref<4x4xf32>
++              %max = scf.for %c = %c1 to %c4 step %c1 iter_args(%acc = %first_value) -> (f32) {
++                %v = memref.load %tile[%r, %c] : memref<4x4xf32>
++                %next = arith.maximumf %acc, %v : f32
++                scf.yield %next : f32
++              }
++              %sum = scf.for %c = %c0 to %c4 step %c1 iter_args(%acc = %z) -> (f32) {
++                %v = memref.load %tile[%r, %c] : memref<4x4xf32>
++                %shifted = arith.subf %v, %max : f32
++                %e = math.exp %shifted : f32
++                memref.store %e, %tile[%r, %c] : memref<4x4xf32>
++                %next = arith.addf %acc, %e : f32
++                scf.yield %next : f32
++              }
+               scf.for %c = %c0 to %c4 step %c1 {
+                 %v = memref.load %tile[%r, %c] : memref<4x4xf32>
+-                %col = arith.addi %qb_col, %c : index
+-                memref.store %v, %cm[%row, %col] : memref<8x8xf32>
+-              }
+-            }
+-          }
+-        }
+-
+-        // Sinkhorn 首轮：稳定行 softmax 后加 epsilon，再做带 epsilon 的列归一化。每行 8 个元素。
+-        scf.for %r = %c0 to %c8 step %c1 {
+-          %first_value = memref.load %cm[%r, %c0] : memref<8x8xf32>
+-          %max = scf.for %c = %c1 to %c8 step %c1 iter_args(%acc = %first_value) -> (f32) {
+-            %v = memref.load %cm[%r, %c] : memref<8x8xf32>
+-            %next = arith.maximumf %acc, %v : f32
+-            scf.yield %next : f32
+-          }
+-          %sum = scf.for %c = %c0 to %c8 step %c1 iter_args(%acc = %z) -> (f32) {
+-            %v = memref.load %cm[%r, %c] : memref<8x8xf32>
+-            %shifted = arith.subf %v, %max : f32
+-            %e = math.exp %shifted : f32
+-            memref.store %e, %cm[%r, %c] : memref<8x8xf32>
+-            %next = arith.addf %acc, %e : f32
+-            scf.yield %next : f32
+-          }
+-          scf.for %c = %c0 to %c8 step %c1 {
+-            %v = memref.load %cm[%r, %c] : memref<8x8xf32>
+-            %q = arith.divf %v, %sum : f32
+-            %next = arith.addf %q, %eps : f32
+-            memref.store %next, %cm[%r, %c] : memref<8x8xf32>
+-          }
+-        }
+-        func.call @normalize_axis(%cm, %cols, %eps) : (memref<8x8xf32>, i1, f32) -> ()
+-        // 剩余九轮按行、列交替归一化。这里的 epsilon 在分母内。
+-        scf.for %round = %c1 to %c10 step %c1 {
+-          func.call @normalize_axis(%cm, %rows, %eps) : (memref<8x8xf32>, i1, f32) -> ()
+-          func.call @normalize_axis(%cm, %cols, %eps) : (memref<8x8xf32>, i1, f32) -> ()
+-        }
+-        scf.for %r = %c0 to %c8 step %c1 {
+-          %row_base = arith.muli %r, %c8 : index
+-          scf.for %c = %c0 to %c8 step %c1 {
+-            %j = arith.addi %row_base, %c : index
+-            %v = memref.load %cm[%r, %c] : memref<8x8xf32>
+-            memref.store %v, %comb[%tok, %j] : memref<?x64xf32>
++                %q = arith.divf %v, %sum : f32
++                %next = arith.addf %q, %eps : f32
++                memref.store %next, %tile[%r, %c] : memref<4x4xf32>
++              }
++            }
++            func.call @normalize_axis4(%tile, %cols, %eps) : (memref<4x4xf32>, i1, f32) -> ()
++            scf.for %round = %c1 to %c10 step %c1 {
++              func.call @normalize_axis4(%tile, %rows, %eps) : (memref<4x4xf32>, i1, f32) -> ()
++              func.call @normalize_axis4(%tile, %cols, %eps) : (memref<4x4xf32>, i1, f32) -> ()
++            }
++            scf.for %r = %c0 to %c4 step %c1 {
++              %row_part = arith.muli %r, %c8 : index
++              scf.for %c = %c0 to %c4 step %c1 {
++                %j = arith.addi %qa_row_flat, %row_part : index
++                %j2 = arith.addi %j, %qb_col : index
++                %j3 = arith.addi %j2, %c : index
++                %v = memref.load %tile[%r, %c] : memref<4x4xf32>
++                memref.store %v, %comb[%tok, %j3] : memref<?x64xf32>
++              }
++            }
+           }
+         }
+ 
