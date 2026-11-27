@@ -110,3 +110,29 @@
 | fourteen-tokens-tail-b4 | 14 | pass | 995,875,000 | 795212 | 200661 |
 | sixteen-tokens-multi-full | 16 | pass | 1,098,071,000 | 881370 | 216699 |
 | seventeen-tokens-multi-tail | 17 | pass | 1,090,262,000 | 876996 | 213264 |
+### exp-5 — `pre_split_mixes` M=4 B=2 — `b2`
+
+- 父版本：本组 B=1 基线 m4/baseline/pre_split_mixes.m4.b1.mlir。文本上由 B=4 候选（m4/candidates/pre_split_mixes.m4.b4.mlir）用 scripts/derive_blocks.py 把块大小常量 4 改成 2 得到
+- 负责方：AKO4ALL
+- 实际改动：块大小 1 → 2（循环步长和有效行上限），其余不变。tile 行对应 token、列对应通道；超出有效行的行填零
+- MLIR：`/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_split_mixes/m4/candidates/pre_split_mixes.m4.b2.mlir`（sha256 `2b1bfb8a19e2e303`）
+- 结果：passed=True，完成 13/13，合计 kernel_ticks = 412,782,000
+- 指令数：294,899 条，跨界取指 117,883 次；算子代码整体平移 2 字节后的合计 400,323,000（布局敏感性诊断，不参与排名）
+- 相对本组 B=1 基线（550,552,000）：412,782,000，-25.02%（负数表示更快）
+- 与 B=1 基线的输出逐位一致（输出十六进制文本的 sha256 相同）：13/13 组
+
+| 用例 | N | 状态 | kernel_ticks | 指令数 | 跨界取指 |
+|---|---|---|---|---|---|
+| single-token | 1 | pass | 5,674,000 | 3910 | 1764 |
+| two-tokens | 2 | pass | 7,054,000 | 5346 | 1708 |
+| three-tokens-tail-b2 | 3 | pass | 13,071,000 | 9052 | 4019 |
+| four-tokens-full-b4 | 4 | pass | 15,052,000 | 10497 | 4555 |
+| five-tokens | 5 | pass | 18,649,000 | 14218 | 4431 |
+| seven-tokens | 7 | pass | 25,435,000 | 19348 | 6087 |
+| eight-tokens-full-b8 | 8 | pass | 29,878,000 | 20805 | 9073 |
+| nine-tokens-tail-b8 | 9 | pass | 32,273,000 | 24517 | 7756 |
+| eleven-tokens-tail-b8 | 11 | pass | 39,071,000 | 29656 | 9415 |
+| thirteen-tokens-quadrant | 13 | pass | 50,100,000 | 34795 | 15305 |
+| fourteen-tokens-tail-b4 | 14 | pass | 52,101,000 | 36255 | 15846 |
+| sixteen-tokens-multi-full | 16 | pass | 59,466,000 | 41373 | 18093 |
+| seventeen-tokens-multi-tail | 17 | pass | 64,958,000 | 45127 | 19831 |
