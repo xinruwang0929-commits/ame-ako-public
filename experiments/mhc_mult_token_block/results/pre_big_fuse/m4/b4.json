@@ -1,0 +1,4263 @@
+{
+  "operator": "pre_big_fuse",
+  "mhc_mult": 4,
+  "block": 4,
+  "label": "b4",
+  "mlir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/m4/candidates/pre_big_fuse.m4.b4.mlir",
+  "mlir_sha256": "2dd43a2ff7f54dae70b4589d4210519d4015cbaaceef94b68418ad55957ff82b",
+  "cases_file": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/cases/cases.json",
+  "cases_sha256": "89b802f902c87b14fbcea8ac3da985640f682600d647fba9c7b376886ba8902a",
+  "cases_frozen": true,
+  "scored": true,
+  "case_ids": [
+    "single-token",
+    "two-tokens",
+    "three-tokens-tail-b4",
+    "four-tokens-full-b4",
+    "five-tokens",
+    "seven-tokens",
+    "eight-tokens-full-b8",
+    "nine-tokens-tail-b8",
+    "eleven-tokens-tail-b8",
+    "thirteen-tokens-quadrant",
+    "fourteen-tokens-tail-b4",
+    "sixteen-tokens-multi-full",
+    "seventeen-tokens-multi-tail"
+  ],
+  "passed": true,
+  "kernel_ticks_total": 2050364000,
+  "completed": 13,
+  "case_count": 13,
+  "timing": "gem5 Atomic SE: C wrapper entry to first instruction back in main",
+  "toolchain": {
+    "buddy-opt": "LLVM (http://llvm.org/):",
+    "clang": "clang version 24.0.0git",
+    "gem5_commit": "6677b2c8f6e76363050427009d47c5481f9e53bf",
+    "features": "+m,+a,+f,+d,+c,+xame,+xame-gem5"
+  },
+  "driver": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/harness/gem5_driver.c",
+  "driver_sha256": "a3c6457078aa32b2514e42bfdbef610f98992bd5b8d55acc256c7bfb3bb8b189",
+  "kernel_stages": [
+    {
+      "stage": "lower-ame",
+      "command": [
+        "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/buddy/bin/buddy-opt",
+        "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/00_handwritten.mlir",
+        "--lower-ame",
+        "-o",
+        "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/01_ame_lowered.mlir"
+      ],
+      "exit_code": 0,
+      "seconds": 0.02,
+      "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/logs/00_lower-ame.log"
+    },
+    {
+      "stage": "lower-llvm",
+      "command": [
+        "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/buddy/bin/buddy-opt",
+        "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/01_ame_lowered.mlir",
+        "--convert-scf-to-cf",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-math-to-libm",
+        "--convert-math-to-llvm",
+        "--convert-arith-to-llvm",
+        "--convert-cf-to-llvm",
+        "--convert-func-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "-o",
+        "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/02_llvm.mlir"
+      ],
+      "exit_code": 0,
+      "seconds": 0.026,
+      "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/logs/01_lower-llvm.log"
+    },
+    {
+      "stage": "translate",
+      "command": [
+        "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/buddy/bin/buddy-translate",
+        "--buddy-to-llvmir",
+        "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/02_llvm.mlir",
+        "-o",
+        "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.ll"
+      ],
+      "exit_code": 0,
+      "seconds": 0.009,
+      "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/logs/02_translate.log"
+    },
+    {
+      "stage": "llc",
+      "command": [
+        "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/buddy/bin/buddy-llc",
+        "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.ll",
+        "-mtriple=riscv64-unknown-elf",
+        "-mattr=+m,+a,+f,+d,+c,+xame,+xame-gem5",
+        "-target-abi=lp64d",
+        "-code-model=medium",
+        "-verify-machineinstrs",
+        "-filetype=obj",
+        "-o",
+        "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.o"
+      ],
+      "exit_code": 0,
+      "seconds": 0.045,
+      "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/logs/03_llc.log"
+    }
+  ],
+  "failures": [],
+  "generated_at": "2026-11-27T15:16:15",
+  "cases": [
+    {
+      "case": {
+        "id": "single-token",
+        "splits": 1,
+        "tokens": 1,
+        "hidden": 1,
+        "profile": 0,
+        "quadrant": false
+      },
+      "run_dir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/single-token",
+      "anchors": {
+        "ame.acquire": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "msettyp": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mls.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mmul.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "madd.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mss.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "ame.release": {
+          "in_ir": true,
+          "in_dis": true
+        }
+      },
+      "gem5_exit_code": 0,
+      "entry_tick": 1363000,
+      "return_tick": 19919000,
+      "kernel_ticks": 18556000,
+      "kernel_us": 18.556,
+      "roi_instructions": 14703,
+      "misaligned_fetches": 3851,
+      "tick_model_ok": false,
+      "kernel_ticks_shift2": 18139000,
+      "static_instructions": {
+        "mls.1r": 8,
+        "mss.1r": 8,
+        "msettyp": 10
+      },
+      "dynamic_instructions": {
+        "mls.1r": 12,
+        "mss.1r": 12,
+        "msettyp": 15
+      },
+      "classes": {
+        "ame_ownership": 2,
+        "control": 2543,
+        "scalar_fp": 4080,
+        "scalar_int": 8009,
+        "tile_arith": 6,
+        "tile_config": 27,
+        "tile_load": 9,
+        "tile_reg_copy": 24,
+        "tile_store": 3
+      },
+      "class_misaligned": {
+        "control": 685,
+        "scalar_fp": 2349,
+        "scalar_int": 747,
+        "tile_arith": 6,
+        "tile_config": 27,
+        "tile_load": 9,
+        "tile_reg_copy": 24,
+        "tile_store": 3
+      },
+      "functions": {
+        "normalize_axis": 8749,
+        "pre_big_fuse": 3192,
+        "expf": 2538,
+        "_mlir_ciface_pre_big_fuse": 200,
+        ".L0": 24
+      },
+      "function_misaligned": {
+        "_mlir_ciface_pre_big_fuse": 44,
+        "expf": 1142,
+        "normalize_axis": 1463,
+        "pre_big_fuse": 1201
+      },
+      "memory": {
+        "stack_other_load": 935,
+        "stack_other_store": 640,
+        "static_load": 82,
+        "static_store": 23,
+        "tile_buffer_load": 1,
+        "tile_buffer_store": 1
+      },
+      "stack_blocks": {
+        "0": 2,
+        "64": 8,
+        "128": 8,
+        "192": 8,
+        "256": 12,
+        "320": 8,
+        "384": 10,
+        "448": 16,
+        "512": 20,
+        "576": 16,
+        "640": 13,
+        "704": 8,
+        "768": 11,
+        "832": 8,
+        "896": 8,
+        "960": 8,
+        "1024": 10,
+        "1088": 8,
+        "1152": 8,
+        "1216": 3,
+        "1344": 2,
+        "1600": 2,
+        "1856": 8,
+        "1920": 8,
+        "1984": 6,
+        "2112": 16,
+        "2176": 97,
+        "2240": 8,
+        "2304": 1016,
+        "2368": 48,
+        "2432": 48,
+        "2496": 48,
+        "2560": 5,
+        "2624": 4,
+        "2688": 6,
+        "2752": 8,
+        "2816": 6,
+        "2880": 8,
+        "2944": 4,
+        "3008": 15,
+        "3072": 2,
+        "3136": 1,
+        "3200": 5,
+        "3456": 3,
+        "3520": 8,
+        "3584": 2
+      },
+      "tile_buffer_count": 2,
+      "kernel_frame_bytes": 2032,
+      "kernel_mnemonics": {
+        "add": 587,
+        "addi": 496,
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "andi": 3,
+        "auipc": 43,
+        "beqz": 1,
+        "bge": 75,
+        "bgeu": 33,
+        "blez": 25,
+        "blt": 141,
+        "bltu": 1,
+        "bltz": 13,
+        "bne": 3,
+        "bnez": 32,
+        "csrr": 24,
+        "csrw": 24,
+        "fadd.s": 78,
+        "fcvt.s.lu": 1,
+        "fdiv.s": 26,
+        "feq.s": 24,
+        "fld": 7,
+        "flw": 137,
+        "fmax.s": 12,
+        "fmul.s": 28,
+        "fmv.s": 165,
+        "fmv.w.x": 7,
+        "fmv.x.w": 1,
+        "fsd": 7,
+        "fsqrt.s": 1,
+        "fsub.s": 24,
+        "fsw": 201,
+        "j": 68,
+        "jalr": 43,
+        "ld": 126,
+        "lh": 4,
+        "li": 211,
+        "lui": 117,
+        "lw": 12,
+        "madd.ew": 3,
+        "mgettyp": 12,
+        "mls.1r": 12,
+        "mls.rm": 9,
+        "mmul.ew": 3,
+        "msettyp": 15,
+        "mss.1r": 12,
+        "mss.rm": 3,
+        "mul": 31,
+        "mv": 23,
+        "ret": 1,
+        "sd": 47,
+        "sh": 1,
+        "slli": 201,
+        "srli": 2,
+        "srliw": 1,
+        "sub": 1,
+        "sw": 12
+      },
+      "tile_ops": {
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "madd.ew": 3,
+        "mgettyp": 12,
+        "mls.1r": 12,
+        "mls.rm": 9,
+        "mmul.ew": 3,
+        "msettyp": 15,
+        "mss.1r": 12,
+        "mss.rm": 3
+      },
+      "output_sha256": {
+        "post_mix": "16562ab49fbbc85f73a68a162d2893d4cd3a5f0a3a8f8c573fcc4a1969c2ec26",
+        "comb_mix": "706cddfc78d23a3c5bbb6658014397d0139c1eb14bd409179794dcd2e46a1283",
+        "layer_input": "9a13998b61cebf2a380f549ccf32e7315b11ad2f0da994e28f2867ceda623918"
+      },
+      "status": "pass",
+      "reason": "all 3 compared output leaf/leaves agree",
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": []
+      },
+      "max_abs_error": {
+        "post_mix": 0.0,
+        "comb_mix": 0.0
+      },
+      "layer_bit_mismatches": 0,
+      "nonfinite_outputs": 0,
+      "stages": [
+        {
+          "stage": "driver",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/clang",
+            "--target=riscv64-unknown-linux-gnu",
+            "-march=rv64gc",
+            "-mabi=lp64d",
+            "-DBIG_FUSE_SPLITS=1",
+            "-DBIG_FUSE_TOKENS=1",
+            "-DBIG_FUSE_HIDDEN=1",
+            "-DBIG_FUSE_PROFILE=0",
+            "-DBIG_FUSE_MHC_MULT=4",
+            "-DBIG_FUSE_QUADRANT=0",
+            "-O2",
+            "-ffreestanding",
+            "-fno-builtin",
+            "-ffp-contract=off",
+            "-fno-pic",
+            "-fno-pie",
+            "-c",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/harness/gem5_driver.c",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/single-token/driver.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.034,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/single-token/logs/00_driver.log"
+        },
+        {
+          "stage": "link",
+          "command": [
+            "/home/wangxinru/AME_gem5/toolchain/install/bin/ld.lld",
+            "-m",
+            "elf64lriscv",
+            "-static",
+            "-e",
+            "_start",
+            "--no-relax",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/start.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/guest_write.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/single-token/driver.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.o",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/single-token/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.011,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/single-token/logs/01_link.log"
+        },
+        {
+          "stage": "objdump",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/llvm-objdump",
+            "-d",
+            "--mattr=+m,+a,+f,+d,+c,+xame,+xame-gem5",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/single-token/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/single-token/pre_big_fuse.dis"
+        },
+        {
+          "stage": "gem5",
+          "command": [
+            "/home/wangxinru/AME_gem5/build/RISCV/gem5.opt",
+            "-d",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/single-token/m5out",
+            "--debug-flags=Exec",
+            "--debug-file=exec.log",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/run-se.py",
+            "--binary",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/single-token/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.289,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/single-token/run.log"
+        }
+      ],
+      "failed_stage": null
+    },
+    {
+      "case": {
+        "id": "two-tokens",
+        "splits": 2,
+        "tokens": 2,
+        "hidden": 3,
+        "profile": 0,
+        "quadrant": false
+      },
+      "run_dir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/two-tokens",
+      "anchors": {
+        "ame.acquire": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "msettyp": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mls.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mmul.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "madd.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mss.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "ame.release": {
+          "in_ir": true,
+          "in_dis": true
+        }
+      },
+      "gem5_exit_code": 0,
+      "entry_tick": 2594000,
+      "return_tick": 37931000,
+      "kernel_ticks": 35337000,
+      "kernel_us": 35.337,
+      "roi_instructions": 29113,
+      "misaligned_fetches": 6223,
+      "tick_model_ok": false,
+      "kernel_ticks_shift2": 35734000,
+      "static_instructions": {
+        "mls.1r": 8,
+        "mss.1r": 8,
+        "msettyp": 10
+      },
+      "dynamic_instructions": {
+        "mls.1r": 16,
+        "mss.1r": 16,
+        "msettyp": 20
+      },
+      "classes": {
+        "ame_ownership": 2,
+        "control": 5045,
+        "scalar_fp": 8121,
+        "scalar_int": 15853,
+        "tile_arith": 8,
+        "tile_config": 36,
+        "tile_load": 12,
+        "tile_reg_copy": 32,
+        "tile_store": 4
+      },
+      "class_misaligned": {
+        "ame_ownership": 2,
+        "control": 1438,
+        "scalar_fp": 3355,
+        "scalar_int": 1429
+      },
+      "functions": {
+        "normalize_axis": 17498,
+        "pre_big_fuse": 6285,
+        "expf": 5082,
+        "_mlir_ciface_pre_big_fuse": 200,
+        ".L0": 48
+      },
+      "function_misaligned": {
+        "_mlir_ciface_pre_big_fuse": 48,
+        "expf": 2286,
+        "normalize_axis": 2204,
+        "pre_big_fuse": 1686
+      },
+      "memory": {
+        "stack_other_load": 1690,
+        "stack_other_store": 1044,
+        "static_load": 223,
+        "static_store": 46,
+        "tile_buffer_load": 2,
+        "tile_buffer_store": 2
+      },
+      "stack_blocks": {
+        "0": 10,
+        "64": 8,
+        "128": 8,
+        "192": 8,
+        "256": 12,
+        "320": 8,
+        "384": 14,
+        "448": 16,
+        "512": 20,
+        "576": 16,
+        "640": 9,
+        "704": 8,
+        "768": 12,
+        "832": 8,
+        "896": 8,
+        "960": 8,
+        "1024": 12,
+        "1088": 8,
+        "1152": 6,
+        "1344": 4,
+        "1600": 4,
+        "1856": 6,
+        "1920": 8,
+        "1984": 8,
+        "2048": 2,
+        "2112": 22,
+        "2176": 144,
+        "2240": 32,
+        "2304": 2032,
+        "2368": 64,
+        "2432": 64,
+        "2496": 64,
+        "2560": 5,
+        "2624": 6,
+        "2688": 8,
+        "2752": 8,
+        "2816": 6,
+        "2880": 7,
+        "2944": 10,
+        "3008": 14,
+        "3072": 2,
+        "3136": 4,
+        "3200": 2,
+        "3456": 7,
+        "3520": 6
+      },
+      "tile_buffer_count": 2,
+      "kernel_frame_bytes": 2032,
+      "kernel_mnemonics": {
+        "add": 1238,
+        "addi": 1004,
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "andi": 8,
+        "auipc": 86,
+        "beqz": 1,
+        "bge": 163,
+        "bgeu": 38,
+        "blez": 50,
+        "blt": 278,
+        "bltu": 1,
+        "bltz": 30,
+        "bne": 3,
+        "bnez": 64,
+        "csrr": 32,
+        "csrw": 32,
+        "fadd.s": 222,
+        "fcvt.s.lu": 1,
+        "fdiv.s": 52,
+        "feq.s": 48,
+        "fld": 7,
+        "flw": 337,
+        "fmax.s": 24,
+        "fmul.s": 72,
+        "fmv.s": 238,
+        "fmv.w.x": 27,
+        "fmv.x.w": 6,
+        "fsd": 7,
+        "fsqrt.s": 2,
+        "fsub.s": 48,
+        "fsw": 306,
+        "j": 119,
+        "jalr": 86,
+        "ld": 167,
+        "lh": 24,
+        "li": 395,
+        "lui": 165,
+        "lw": 16,
+        "madd.ew": 4,
+        "mgettyp": 16,
+        "mls.1r": 16,
+        "mls.rm": 12,
+        "mmul.ew": 4,
+        "msettyp": 20,
+        "mss.1r": 16,
+        "mss.rm": 4,
+        "mul": 128,
+        "mv": 47,
+        "ret": 1,
+        "sd": 57,
+        "sh": 6,
+        "slli": 520,
+        "srli": 12,
+        "srliw": 6,
+        "sub": 1,
+        "sw": 16
+      },
+      "tile_ops": {
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "madd.ew": 4,
+        "mgettyp": 16,
+        "mls.1r": 16,
+        "mls.rm": 12,
+        "mmul.ew": 4,
+        "msettyp": 20,
+        "mss.1r": 16,
+        "mss.rm": 4
+      },
+      "output_sha256": {
+        "post_mix": "e47bad6b3852f083ecdc40e0106abb1b82dd5e6e133388bd041db5c3ab4fb39c",
+        "comb_mix": "b8a6ae47ba73f14c9d1fe8f75bb59109144b0b4194e527f8ad2aaafbe0b92883",
+        "layer_input": "b37a02f545e790257d440093410cd72e4dcb66b5be4e601a95f5d1d86791bedf"
+      },
+      "status": "pass",
+      "reason": "all 3 compared output leaf/leaves agree",
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": []
+      },
+      "max_abs_error": {
+        "post_mix": 0.0,
+        "comb_mix": 0.0
+      },
+      "layer_bit_mismatches": 0,
+      "nonfinite_outputs": 0,
+      "stages": [
+        {
+          "stage": "driver",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/clang",
+            "--target=riscv64-unknown-linux-gnu",
+            "-march=rv64gc",
+            "-mabi=lp64d",
+            "-DBIG_FUSE_SPLITS=2",
+            "-DBIG_FUSE_TOKENS=2",
+            "-DBIG_FUSE_HIDDEN=3",
+            "-DBIG_FUSE_PROFILE=0",
+            "-DBIG_FUSE_MHC_MULT=4",
+            "-DBIG_FUSE_QUADRANT=0",
+            "-O2",
+            "-ffreestanding",
+            "-fno-builtin",
+            "-ffp-contract=off",
+            "-fno-pic",
+            "-fno-pie",
+            "-c",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/harness/gem5_driver.c",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/two-tokens/driver.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.037,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/two-tokens/logs/00_driver.log"
+        },
+        {
+          "stage": "link",
+          "command": [
+            "/home/wangxinru/AME_gem5/toolchain/install/bin/ld.lld",
+            "-m",
+            "elf64lriscv",
+            "-static",
+            "-e",
+            "_start",
+            "--no-relax",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/start.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/guest_write.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/two-tokens/driver.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.o",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/two-tokens/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.01,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/two-tokens/logs/01_link.log"
+        },
+        {
+          "stage": "objdump",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/llvm-objdump",
+            "-d",
+            "--mattr=+m,+a,+f,+d,+c,+xame,+xame-gem5",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/two-tokens/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/two-tokens/pre_big_fuse.dis"
+        },
+        {
+          "stage": "gem5",
+          "command": [
+            "/home/wangxinru/AME_gem5/build/RISCV/gem5.opt",
+            "-d",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/two-tokens/m5out",
+            "--debug-flags=Exec",
+            "--debug-file=exec.log",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/run-se.py",
+            "--binary",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/two-tokens/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.386,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/two-tokens/run.log"
+        }
+      ],
+      "failed_stage": null
+    },
+    {
+      "case": {
+        "id": "three-tokens-tail-b4",
+        "splits": 3,
+        "tokens": 3,
+        "hidden": 9,
+        "profile": 0,
+        "quadrant": false
+      },
+      "run_dir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/three-tokens-tail-b4",
+      "anchors": {
+        "ame.acquire": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "msettyp": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mls.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mmul.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "madd.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mss.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "ame.release": {
+          "in_ir": true,
+          "in_dis": true
+        }
+      },
+      "gem5_exit_code": 0,
+      "entry_tick": 6980000,
+      "return_tick": 63934000,
+      "kernel_ticks": 56954000,
+      "kernel_us": 56.954,
+      "roi_instructions": 45516,
+      "misaligned_fetches": 11436,
+      "tick_model_ok": false,
+      "kernel_ticks_shift2": 56453000,
+      "static_instructions": {
+        "mls.1r": 8,
+        "mss.1r": 8,
+        "msettyp": 10
+      },
+      "dynamic_instructions": {
+        "mls.1r": 20,
+        "mss.1r": 20,
+        "msettyp": 25
+      },
+      "classes": {
+        "ame_ownership": 2,
+        "control": 7709,
+        "scalar_fp": 12547,
+        "scalar_int": 25143,
+        "tile_arith": 10,
+        "tile_config": 45,
+        "tile_load": 15,
+        "tile_reg_copy": 40,
+        "tile_store": 5
+      },
+      "class_misaligned": {
+        "control": 1993,
+        "scalar_fp": 7395,
+        "scalar_int": 1932,
+        "tile_arith": 10,
+        "tile_config": 45,
+        "tile_load": 15,
+        "tile_reg_copy": 40,
+        "tile_store": 5
+      },
+      "functions": {
+        "normalize_axis": 26247,
+        "pre_big_fuse": 11380,
+        "expf": 7617,
+        "_mlir_ciface_pre_big_fuse": 200,
+        ".L0": 72
+      },
+      "function_misaligned": {
+        "_mlir_ciface_pre_big_fuse": 44,
+        "expf": 3427,
+        "normalize_axis": 4389,
+        "pre_big_fuse": 3575
+      },
+      "memory": {
+        "stack_other_load": 2525,
+        "stack_other_store": 1446,
+        "static_load": 480,
+        "static_store": 87,
+        "tile_buffer_load": 3,
+        "tile_buffer_store": 3
+      },
+      "stack_blocks": {
+        "0": 10,
+        "64": 8,
+        "128": 8,
+        "192": 8,
+        "256": 12,
+        "320": 8,
+        "384": 14,
+        "448": 16,
+        "512": 20,
+        "576": 16,
+        "640": 9,
+        "704": 6,
+        "768": 4,
+        "896": 4,
+        "960": 8,
+        "1024": 14,
+        "1088": 8,
+        "1152": 8,
+        "1216": 8,
+        "1280": 8,
+        "1344": 10,
+        "1600": 6,
+        "1856": 8,
+        "1920": 8,
+        "1984": 8,
+        "2048": 2,
+        "2112": 44,
+        "2176": 191,
+        "2240": 120,
+        "2304": 3048,
+        "2368": 80,
+        "2432": 80,
+        "2496": 80,
+        "2560": 5,
+        "2624": 6,
+        "2688": 8,
+        "2752": 8,
+        "2816": 11,
+        "2880": 7,
+        "2944": 11,
+        "3008": 16,
+        "3072": 3,
+        "3136": 4,
+        "3200": 3,
+        "3456": 7,
+        "3520": 6
+      },
+      "tile_buffer_count": 2,
+      "kernel_frame_bytes": 2032,
+      "kernel_mnemonics": {
+        "add": 2373,
+        "addi": 1834,
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "andi": 29,
+        "auipc": 129,
+        "beqz": 1,
+        "bge": 331,
+        "bgeu": 59,
+        "blez": 75,
+        "blt": 465,
+        "bltu": 1,
+        "bltz": 63,
+        "bne": 3,
+        "bnez": 96,
+        "csrr": 40,
+        "csrw": 40,
+        "fadd.s": 480,
+        "fcvt.s.lu": 1,
+        "fdiv.s": 78,
+        "feq.s": 72,
+        "fld": 7,
+        "flw": 651,
+        "fmax.s": 36,
+        "fmul.s": 180,
+        "fmv.s": 327,
+        "fmv.w.x": 111,
+        "fmv.x.w": 27,
+        "fsd": 7,
+        "fsqrt.s": 3,
+        "fsub.s": 72,
+        "fsw": 411,
+        "j": 170,
+        "jalr": 129,
+        "ld": 226,
+        "lh": 108,
+        "li": 595,
+        "lui": 245,
+        "lw": 20,
+        "madd.ew": 5,
+        "mgettyp": 20,
+        "mls.1r": 20,
+        "mls.rm": 15,
+        "mmul.ew": 5,
+        "msettyp": 25,
+        "mss.1r": 20,
+        "mss.rm": 5,
+        "mul": 339,
+        "mv": 87,
+        "ret": 1,
+        "sd": 67,
+        "sh": 27,
+        "slli": 1145,
+        "srli": 54,
+        "srliw": 27,
+        "sub": 1,
+        "sw": 20
+      },
+      "tile_ops": {
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "madd.ew": 5,
+        "mgettyp": 20,
+        "mls.1r": 20,
+        "mls.rm": 15,
+        "mmul.ew": 5,
+        "msettyp": 25,
+        "mss.1r": 20,
+        "mss.rm": 5
+      },
+      "output_sha256": {
+        "post_mix": "bfdf69447aeeafedac882a9954b9afd6ff3530145ac32feb754a5a30cecff36b",
+        "comb_mix": "d1674c93f1928491d00699650693829ebba14a9f5d026838969f34baa8e0264b",
+        "layer_input": "9c1dbb96125fc486914116347522267786574f527d435642766fd05e93c11611"
+      },
+      "status": "pass",
+      "reason": "all 3 compared output leaf/leaves agree",
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": []
+      },
+      "max_abs_error": {
+        "post_mix": 0.0,
+        "comb_mix": 0.0
+      },
+      "layer_bit_mismatches": 0,
+      "nonfinite_outputs": 0,
+      "stages": [
+        {
+          "stage": "driver",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/clang",
+            "--target=riscv64-unknown-linux-gnu",
+            "-march=rv64gc",
+            "-mabi=lp64d",
+            "-DBIG_FUSE_SPLITS=3",
+            "-DBIG_FUSE_TOKENS=3",
+            "-DBIG_FUSE_HIDDEN=9",
+            "-DBIG_FUSE_PROFILE=0",
+            "-DBIG_FUSE_MHC_MULT=4",
+            "-DBIG_FUSE_QUADRANT=0",
+            "-O2",
+            "-ffreestanding",
+            "-fno-builtin",
+            "-ffp-contract=off",
+            "-fno-pic",
+            "-fno-pie",
+            "-c",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/harness/gem5_driver.c",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/three-tokens-tail-b4/driver.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.051,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/three-tokens-tail-b4/logs/00_driver.log"
+        },
+        {
+          "stage": "link",
+          "command": [
+            "/home/wangxinru/AME_gem5/toolchain/install/bin/ld.lld",
+            "-m",
+            "elf64lriscv",
+            "-static",
+            "-e",
+            "_start",
+            "--no-relax",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/start.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/guest_write.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/three-tokens-tail-b4/driver.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.o",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/three-tokens-tail-b4/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.01,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/three-tokens-tail-b4/logs/01_link.log"
+        },
+        {
+          "stage": "objdump",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/llvm-objdump",
+            "-d",
+            "--mattr=+m,+a,+f,+d,+c,+xame,+xame-gem5",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/three-tokens-tail-b4/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.006,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/three-tokens-tail-b4/pre_big_fuse.dis"
+        },
+        {
+          "stage": "gem5",
+          "command": [
+            "/home/wangxinru/AME_gem5/build/RISCV/gem5.opt",
+            "-d",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/three-tokens-tail-b4/m5out",
+            "--debug-flags=Exec",
+            "--debug-file=exec.log",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/run-se.py",
+            "--binary",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/three-tokens-tail-b4/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.456,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/three-tokens-tail-b4/run.log"
+        }
+      ],
+      "failed_stage": null
+    },
+    {
+      "case": {
+        "id": "four-tokens-full-b4",
+        "splits": 4,
+        "tokens": 4,
+        "hidden": 8,
+        "profile": 0,
+        "quadrant": false
+      },
+      "run_dir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/four-tokens-full-b4",
+      "anchors": {
+        "ame.acquire": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "msettyp": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mls.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mmul.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "madd.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mss.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "ame.release": {
+          "in_ir": true,
+          "in_dis": true
+        }
+      },
+      "gem5_exit_code": 0,
+      "entry_tick": 10741000,
+      "return_tick": 85274000,
+      "kernel_ticks": 74533000,
+      "kernel_us": 74.533,
+      "roi_instructions": 61130,
+      "misaligned_fetches": 13402,
+      "tick_model_ok": false,
+      "kernel_ticks_shift2": 74815000,
+      "static_instructions": {
+        "mls.1r": 8,
+        "mss.1r": 8,
+        "msettyp": 10
+      },
+      "dynamic_instructions": {
+        "mls.1r": 24,
+        "mss.1r": 24,
+        "msettyp": 30
+      },
+      "classes": {
+        "ame_ownership": 2,
+        "control": 10311,
+        "scalar_fp": 16792,
+        "scalar_int": 33887,
+        "tile_arith": 12,
+        "tile_config": 54,
+        "tile_load": 18,
+        "tile_reg_copy": 48,
+        "tile_store": 6
+      },
+      "class_misaligned": {
+        "ame_ownership": 2,
+        "control": 3102,
+        "scalar_fp": 6707,
+        "scalar_int": 3592
+      },
+      "functions": {
+        "normalize_axis": 34996,
+        "pre_big_fuse": 15665,
+        "expf": 10173,
+        "_mlir_ciface_pre_big_fuse": 200,
+        ".L0": 96
+      },
+      "function_misaligned": {
+        "_mlir_ciface_pre_big_fuse": 48,
+        "expf": 4575,
+        "normalize_axis": 4408,
+        "pre_big_fuse": 4372
+      },
+      "memory": {
+        "stack_other_load": 3280,
+        "stack_other_store": 1847,
+        "static_load": 725,
+        "static_store": 114,
+        "tile_buffer_load": 4,
+        "tile_buffer_store": 4
+      },
+      "stack_blocks": {
+        "0": 2,
+        "64": 8,
+        "128": 8,
+        "192": 8,
+        "256": 12,
+        "320": 8,
+        "384": 10,
+        "448": 16,
+        "512": 20,
+        "576": 16,
+        "640": 13,
+        "704": 8,
+        "768": 6,
+        "960": 4,
+        "1024": 16,
+        "1088": 8,
+        "1152": 8,
+        "1216": 8,
+        "1280": 8,
+        "1344": 16,
+        "1408": 4,
+        "1600": 8,
+        "1856": 14,
+        "1920": 8,
+        "1984": 6,
+        "2112": 50,
+        "2176": 239,
+        "2240": 144,
+        "2304": 4064,
+        "2368": 96,
+        "2432": 96,
+        "2496": 96,
+        "2560": 5,
+        "2624": 4,
+        "2688": 6,
+        "2752": 8,
+        "2816": 6,
+        "2880": 23,
+        "2944": 7,
+        "3008": 18,
+        "3072": 5,
+        "3136": 4,
+        "3200": 8,
+        "3456": 3,
+        "3520": 8,
+        "3584": 2
+      },
+      "tile_buffer_count": 2,
+      "kernel_frame_bytes": 2032,
+      "kernel_mnemonics": {
+        "add": 3417,
+        "addi": 2442,
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "andi": 34,
+        "auipc": 172,
+        "beqz": 1,
+        "bge": 419,
+        "bgeu": 64,
+        "blez": 100,
+        "blt": 702,
+        "bltu": 1,
+        "bltz": 80,
+        "bne": 3,
+        "bnez": 128,
+        "csrr": 48,
+        "csrw": 48,
+        "fadd.s": 724,
+        "fcvt.s.lu": 1,
+        "fdiv.s": 104,
+        "feq.s": 96,
+        "fld": 7,
+        "flw": 951,
+        "fmax.s": 48,
+        "fmul.s": 224,
+        "fmv.s": 400,
+        "fmv.w.x": 131,
+        "fmv.x.w": 32,
+        "fsd": 7,
+        "fsqrt.s": 4,
+        "fsub.s": 96,
+        "fsw": 516,
+        "j": 221,
+        "jalr": 172,
+        "ld": 271,
+        "lh": 128,
+        "li": 780,
+        "lui": 294,
+        "lw": 24,
+        "madd.ew": 6,
+        "mgettyp": 24,
+        "mls.1r": 24,
+        "mls.rm": 18,
+        "mmul.ew": 6,
+        "msettyp": 30,
+        "mss.1r": 24,
+        "mss.rm": 6,
+        "mul": 536,
+        "mv": 111,
+        "ret": 1,
+        "sd": 78,
+        "sh": 32,
+        "slli": 1756,
+        "srli": 64,
+        "srliw": 32,
+        "sub": 1,
+        "sw": 24
+      },
+      "tile_ops": {
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "madd.ew": 6,
+        "mgettyp": 24,
+        "mls.1r": 24,
+        "mls.rm": 18,
+        "mmul.ew": 6,
+        "msettyp": 30,
+        "mss.1r": 24,
+        "mss.rm": 6
+      },
+      "output_sha256": {
+        "post_mix": "03660dffc723e1a3d7bad9731ffffeecbc37138f1d0f7028c8c721647a46b4e9",
+        "comb_mix": "8d50cabb95ae6d4d18f3f1f3cce4ad10414a756575ea7d693b196ba4b0813ec1",
+        "layer_input": "8ce329fb02bf3914d0cdec6d9cb0887b4ba9499753c99711163aa73d0f1c3d9d"
+      },
+      "status": "pass",
+      "reason": "all 3 compared output leaf/leaves agree",
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": []
+      },
+      "max_abs_error": {
+        "post_mix": 0.0,
+        "comb_mix": 0.0
+      },
+      "layer_bit_mismatches": 0,
+      "nonfinite_outputs": 0,
+      "stages": [
+        {
+          "stage": "driver",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/clang",
+            "--target=riscv64-unknown-linux-gnu",
+            "-march=rv64gc",
+            "-mabi=lp64d",
+            "-DBIG_FUSE_SPLITS=4",
+            "-DBIG_FUSE_TOKENS=4",
+            "-DBIG_FUSE_HIDDEN=8",
+            "-DBIG_FUSE_PROFILE=0",
+            "-DBIG_FUSE_MHC_MULT=4",
+            "-DBIG_FUSE_QUADRANT=0",
+            "-O2",
+            "-ffreestanding",
+            "-fno-builtin",
+            "-ffp-contract=off",
+            "-fno-pic",
+            "-fno-pie",
+            "-c",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/harness/gem5_driver.c",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/four-tokens-full-b4/driver.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.048,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/four-tokens-full-b4/logs/00_driver.log"
+        },
+        {
+          "stage": "link",
+          "command": [
+            "/home/wangxinru/AME_gem5/toolchain/install/bin/ld.lld",
+            "-m",
+            "elf64lriscv",
+            "-static",
+            "-e",
+            "_start",
+            "--no-relax",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/start.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/guest_write.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/four-tokens-full-b4/driver.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.o",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/four-tokens-full-b4/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.012,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/four-tokens-full-b4/logs/01_link.log"
+        },
+        {
+          "stage": "objdump",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/llvm-objdump",
+            "-d",
+            "--mattr=+m,+a,+f,+d,+c,+xame,+xame-gem5",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/four-tokens-full-b4/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/four-tokens-full-b4/pre_big_fuse.dis"
+        },
+        {
+          "stage": "gem5",
+          "command": [
+            "/home/wangxinru/AME_gem5/build/RISCV/gem5.opt",
+            "-d",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/four-tokens-full-b4/m5out",
+            "--debug-flags=Exec",
+            "--debug-file=exec.log",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/run-se.py",
+            "--binary",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/four-tokens-full-b4/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.468,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/four-tokens-full-b4/run.log"
+        }
+      ],
+      "failed_stage": null
+    },
+    {
+      "case": {
+        "id": "five-tokens",
+        "splits": 3,
+        "tokens": 5,
+        "hidden": 5,
+        "profile": 1,
+        "quadrant": false
+      },
+      "run_dir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/five-tokens",
+      "anchors": {
+        "ame.acquire": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "msettyp": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mls.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mmul.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "madd.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mss.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "ame.release": {
+          "in_ir": true,
+          "in_dis": true
+        }
+      },
+      "gem5_exit_code": 0,
+      "entry_tick": 11132000,
+      "return_tick": 103868000,
+      "kernel_ticks": 92736000,
+      "kernel_us": 92.736,
+      "roi_instructions": 74209,
+      "misaligned_fetches": 18525,
+      "tick_model_ok": false,
+      "kernel_ticks_shift2": 92071000,
+      "static_instructions": {
+        "mls.1r": 8,
+        "mss.1r": 8,
+        "msettyp": 10
+      },
+      "dynamic_instructions": {
+        "mls.1r": 36,
+        "mss.1r": 36,
+        "msettyp": 45
+      },
+      "classes": {
+        "ame_ownership": 2,
+        "control": 12741,
+        "scalar_fp": 20611,
+        "scalar_int": 40648,
+        "tile_arith": 18,
+        "tile_config": 81,
+        "tile_load": 27,
+        "tile_reg_copy": 72,
+        "tile_store": 9
+      },
+      "class_misaligned": {
+        "control": 3249,
+        "scalar_fp": 12029,
+        "scalar_int": 3039,
+        "tile_arith": 18,
+        "tile_config": 81,
+        "tile_load": 27,
+        "tile_reg_copy": 72,
+        "tile_store": 9
+      },
+      "functions": {
+        "normalize_axis": 43745,
+        "pre_big_fuse": 17430,
+        "expf": 12714,
+        "_mlir_ciface_pre_big_fuse": 200,
+        ".L0": 120
+      },
+      "function_misaligned": {
+        "_mlir_ciface_pre_big_fuse": 44,
+        "expf": 5718,
+        "normalize_axis": 7315,
+        "pre_big_fuse": 5447
+      },
+      "memory": {
+        "stack_other_load": 4044,
+        "stack_other_store": 2361,
+        "static_load": 725,
+        "static_store": 129,
+        "tile_buffer_load": 5,
+        "tile_buffer_store": 5
+      },
+      "stack_blocks": {
+        "0": 4,
+        "64": 8,
+        "128": 8,
+        "192": 8,
+        "256": 16,
+        "320": 8,
+        "384": 12,
+        "448": 16,
+        "512": 24,
+        "576": 16,
+        "640": 11,
+        "704": 8,
+        "768": 8,
+        "960": 2,
+        "1024": 18,
+        "1088": 8,
+        "1152": 8,
+        "1216": 8,
+        "1280": 8,
+        "1344": 18,
+        "1408": 6,
+        "1600": 10,
+        "1856": 10,
+        "1920": 8,
+        "1984": 8,
+        "2048": 4,
+        "2112": 53,
+        "2176": 335,
+        "2240": 120,
+        "2304": 5080,
+        "2368": 144,
+        "2432": 144,
+        "2496": 144,
+        "2560": 5,
+        "2624": 4,
+        "2688": 8,
+        "2752": 8,
+        "2816": 19,
+        "2880": 13,
+        "2944": 18,
+        "3008": 21,
+        "3072": 11,
+        "3136": 7,
+        "3200": 5,
+        "3456": 5,
+        "3520": 8
+      },
+      "tile_buffer_count": 2,
+      "kernel_frame_bytes": 2032,
+      "kernel_mnemonics": {
+        "add": 3649,
+        "addi": 2740,
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "andi": 27,
+        "auipc": 215,
+        "beqz": 1,
+        "bge": 453,
+        "bgeu": 89,
+        "blez": 125,
+        "blt": 793,
+        "bltu": 2,
+        "bltz": 85,
+        "bne": 6,
+        "bnez": 160,
+        "csrr": 72,
+        "csrw": 72,
+        "fadd.s": 720,
+        "fcvt.s.lu": 1,
+        "fdiv.s": 130,
+        "feq.s": 120,
+        "fld": 7,
+        "flw": 1006,
+        "fmax.s": 60,
+        "fmul.s": 220,
+        "fmv.s": 557,
+        "fmv.w.x": 103,
+        "fmv.x.w": 25,
+        "fsd": 7,
+        "fsqrt.s": 5,
+        "fsub.s": 120,
+        "fsw": 717,
+        "j": 288,
+        "jalr": 215,
+        "ld": 365,
+        "lh": 100,
+        "li": 979,
+        "lui": 376,
+        "lw": 36,
+        "madd.ew": 9,
+        "mgettyp": 36,
+        "mls.1r": 36,
+        "mls.rm": 27,
+        "mmul.ew": 9,
+        "msettyp": 45,
+        "mss.1r": 36,
+        "mss.rm": 9,
+        "mul": 485,
+        "mv": 123,
+        "ret": 1,
+        "sd": 98,
+        "sh": 25,
+        "slli": 1730,
+        "srli": 50,
+        "srliw": 25,
+        "sub": 2,
+        "sw": 36
+      },
+      "tile_ops": {
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "madd.ew": 9,
+        "mgettyp": 36,
+        "mls.1r": 36,
+        "mls.rm": 27,
+        "mmul.ew": 9,
+        "msettyp": 45,
+        "mss.1r": 36,
+        "mss.rm": 9
+      },
+      "output_sha256": {
+        "post_mix": "2e4d8db8edf20135d66196ffeee16fda264d000b430d30b38d877e0a72d73654",
+        "comb_mix": "d8542d1c4c07394a7aa2cc1e395f5fae0d5e1a38873cb2d77e328a029e76d20f",
+        "layer_input": "59c85f9bead2304763c5f561f30ff844ed9d5647842e50113385eb95b7ce2c57"
+      },
+      "status": "pass",
+      "reason": "all 3 compared output leaf/leaves agree",
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": []
+      },
+      "max_abs_error": {
+        "post_mix": 0.0,
+        "comb_mix": 0.0
+      },
+      "layer_bit_mismatches": 0,
+      "nonfinite_outputs": 0,
+      "stages": [
+        {
+          "stage": "driver",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/clang",
+            "--target=riscv64-unknown-linux-gnu",
+            "-march=rv64gc",
+            "-mabi=lp64d",
+            "-DBIG_FUSE_SPLITS=3",
+            "-DBIG_FUSE_TOKENS=5",
+            "-DBIG_FUSE_HIDDEN=5",
+            "-DBIG_FUSE_PROFILE=1",
+            "-DBIG_FUSE_MHC_MULT=4",
+            "-DBIG_FUSE_QUADRANT=0",
+            "-O2",
+            "-ffreestanding",
+            "-fno-builtin",
+            "-ffp-contract=off",
+            "-fno-pic",
+            "-fno-pie",
+            "-c",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/harness/gem5_driver.c",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/five-tokens/driver.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.055,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/five-tokens/logs/00_driver.log"
+        },
+        {
+          "stage": "link",
+          "command": [
+            "/home/wangxinru/AME_gem5/toolchain/install/bin/ld.lld",
+            "-m",
+            "elf64lriscv",
+            "-static",
+            "-e",
+            "_start",
+            "--no-relax",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/start.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/guest_write.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/five-tokens/driver.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.o",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/five-tokens/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.014,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/five-tokens/logs/01_link.log"
+        },
+        {
+          "stage": "objdump",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/llvm-objdump",
+            "-d",
+            "--mattr=+m,+a,+f,+d,+c,+xame,+xame-gem5",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/five-tokens/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.006,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/five-tokens/pre_big_fuse.dis"
+        },
+        {
+          "stage": "gem5",
+          "command": [
+            "/home/wangxinru/AME_gem5/build/RISCV/gem5.opt",
+            "-d",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/five-tokens/m5out",
+            "--debug-flags=Exec",
+            "--debug-file=exec.log",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/run-se.py",
+            "--binary",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/five-tokens/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.521,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/five-tokens/run.log"
+        }
+      ],
+      "failed_stage": null
+    },
+    {
+      "case": {
+        "id": "seven-tokens",
+        "splits": 1,
+        "tokens": 7,
+        "hidden": 11,
+        "profile": 1,
+        "quadrant": false
+      },
+      "run_dir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seven-tokens",
+      "anchors": {
+        "ame.acquire": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "msettyp": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mls.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mmul.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "madd.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mss.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "ame.release": {
+          "in_ir": true,
+          "in_dis": true
+        }
+      },
+      "gem5_exit_code": 0,
+      "entry_tick": 11793000,
+      "return_tick": 140511000,
+      "kernel_ticks": 128718000,
+      "kernel_us": 128.718,
+      "roi_instructions": 102558,
+      "misaligned_fetches": 26158,
+      "tick_model_ok": false,
+      "kernel_ticks_shift2": 126805000,
+      "static_instructions": {
+        "mls.1r": 8,
+        "mss.1r": 8,
+        "msettyp": 10
+      },
+      "dynamic_instructions": {
+        "mls.1r": 44,
+        "mss.1r": 44,
+        "msettyp": 55
+      },
+      "classes": {
+        "ame_ownership": 2,
+        "control": 17689,
+        "scalar_fp": 28746,
+        "scalar_int": 55868,
+        "tile_arith": 22,
+        "tile_config": 99,
+        "tile_load": 33,
+        "tile_reg_copy": 88,
+        "tile_store": 11
+      },
+      "class_misaligned": {
+        "control": 4671,
+        "scalar_fp": 16749,
+        "scalar_int": 4484,
+        "tile_arith": 22,
+        "tile_config": 99,
+        "tile_load": 33,
+        "tile_reg_copy": 88,
+        "tile_store": 11
+      },
+      "functions": {
+        "normalize_axis": 61243,
+        "pre_big_fuse": 23154,
+        "expf": 17793,
+        "_mlir_ciface_pre_big_fuse": 200,
+        ".L0": 168
+      },
+      "function_misaligned": {
+        "_mlir_ciface_pre_big_fuse": 44,
+        "expf": 8003,
+        "normalize_axis": 10241,
+        "pre_big_fuse": 7869
+      },
+      "memory": {
+        "stack_other_load": 5746,
+        "stack_other_store": 3165,
+        "static_load": 829,
+        "static_store": 221,
+        "tile_buffer_load": 7,
+        "tile_buffer_store": 7
+      },
+      "stack_blocks": {
+        "0": 4,
+        "64": 8,
+        "128": 8,
+        "192": 8,
+        "256": 16,
+        "320": 8,
+        "384": 12,
+        "448": 16,
+        "512": 24,
+        "576": 16,
+        "640": 11,
+        "704": 8,
+        "768": 10,
+        "832": 8,
+        "896": 8,
+        "960": 8,
+        "1024": 22,
+        "1088": 8,
+        "1152": 8,
+        "1216": 6,
+        "1344": 14,
+        "1600": 14,
+        "1856": 14,
+        "1920": 8,
+        "1984": 8,
+        "2048": 4,
+        "2112": 107,
+        "2176": 429,
+        "2240": 336,
+        "2304": 7112,
+        "2368": 176,
+        "2432": 176,
+        "2496": 176,
+        "2560": 5,
+        "2624": 4,
+        "2688": 8,
+        "2752": 8,
+        "2816": 11,
+        "2880": 13,
+        "2944": 20,
+        "3008": 23,
+        "3072": 15,
+        "3136": 7,
+        "3200": 7,
+        "3456": 5,
+        "3520": 8
+      },
+      "tile_buffer_count": 2,
+      "kernel_frame_bytes": 2032,
+      "kernel_mnemonics": {
+        "add": 4335,
+        "addi": 4120,
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "andi": 79,
+        "auipc": 301,
+        "beqz": 1,
+        "bge": 839,
+        "bgeu": 141,
+        "blez": 175,
+        "blt": 717,
+        "bltu": 2,
+        "bltz": 161,
+        "bne": 6,
+        "bnez": 224,
+        "csrr": 88,
+        "csrw": 88,
+        "fadd.s": 826,
+        "fcvt.s.lu": 1,
+        "fdiv.s": 182,
+        "feq.s": 168,
+        "fld": 7,
+        "flw": 1224,
+        "fmax.s": 84,
+        "fmul.s": 476,
+        "fmv.s": 745,
+        "fmv.w.x": 311,
+        "fmv.x.w": 77,
+        "fsd": 7,
+        "fsqrt.s": 7,
+        "fsub.s": 168,
+        "fsw": 927,
+        "j": 390,
+        "jalr": 301,
+        "ld": 475,
+        "lh": 308,
+        "li": 1389,
+        "lui": 556,
+        "lw": 44,
+        "madd.ew": 11,
+        "mgettyp": 44,
+        "mls.1r": 44,
+        "mls.rm": 33,
+        "mmul.ew": 11,
+        "msettyp": 55,
+        "mss.1r": 44,
+        "mss.rm": 11,
+        "mul": 497,
+        "mv": 213,
+        "ret": 1,
+        "sd": 118,
+        "sh": 77,
+        "slli": 1766,
+        "srli": 154,
+        "srliw": 77,
+        "sub": 2,
+        "sw": 44
+      },
+      "tile_ops": {
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "madd.ew": 11,
+        "mgettyp": 44,
+        "mls.1r": 44,
+        "mls.rm": 33,
+        "mmul.ew": 11,
+        "msettyp": 55,
+        "mss.1r": 44,
+        "mss.rm": 11
+      },
+      "output_sha256": {
+        "post_mix": "67a3e99aed7ae31e6064ae4c4dc90613cc265852b04ff8a7513395147dc2b01b",
+        "comb_mix": "8d6eff3428f9af103c3fb6ae6ce7ab95f991cc509b4a1ec4eeaed70e92183f4c",
+        "layer_input": "4a27f50eabbc2ec4ba569c11332bf9c0d473d58b37594a98a94ffaf4def48e75"
+      },
+      "status": "pass",
+      "reason": "all 3 compared output leaf/leaves agree",
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": []
+      },
+      "max_abs_error": {
+        "post_mix": 0.0,
+        "comb_mix": 0.0
+      },
+      "layer_bit_mismatches": 0,
+      "nonfinite_outputs": 0,
+      "stages": [
+        {
+          "stage": "driver",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/clang",
+            "--target=riscv64-unknown-linux-gnu",
+            "-march=rv64gc",
+            "-mabi=lp64d",
+            "-DBIG_FUSE_SPLITS=1",
+            "-DBIG_FUSE_TOKENS=7",
+            "-DBIG_FUSE_HIDDEN=11",
+            "-DBIG_FUSE_PROFILE=1",
+            "-DBIG_FUSE_MHC_MULT=4",
+            "-DBIG_FUSE_QUADRANT=0",
+            "-O2",
+            "-ffreestanding",
+            "-fno-builtin",
+            "-ffp-contract=off",
+            "-fno-pic",
+            "-fno-pie",
+            "-c",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/harness/gem5_driver.c",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seven-tokens/driver.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.045,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seven-tokens/logs/00_driver.log"
+        },
+        {
+          "stage": "link",
+          "command": [
+            "/home/wangxinru/AME_gem5/toolchain/install/bin/ld.lld",
+            "-m",
+            "elf64lriscv",
+            "-static",
+            "-e",
+            "_start",
+            "--no-relax",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/start.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/guest_write.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seven-tokens/driver.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.o",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seven-tokens/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.012,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seven-tokens/logs/01_link.log"
+        },
+        {
+          "stage": "objdump",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/llvm-objdump",
+            "-d",
+            "--mattr=+m,+a,+f,+d,+c,+xame,+xame-gem5",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seven-tokens/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.006,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seven-tokens/pre_big_fuse.dis"
+        },
+        {
+          "stage": "gem5",
+          "command": [
+            "/home/wangxinru/AME_gem5/build/RISCV/gem5.opt",
+            "-d",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seven-tokens/m5out",
+            "--debug-flags=Exec",
+            "--debug-file=exec.log",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/run-se.py",
+            "--binary",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seven-tokens/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.599,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seven-tokens/run.log"
+        }
+      ],
+      "failed_stage": null
+    },
+    {
+      "case": {
+        "id": "eight-tokens-full-b8",
+        "splits": 5,
+        "tokens": 8,
+        "hidden": 16,
+        "profile": 2,
+        "quadrant": false
+      },
+      "run_dir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eight-tokens-full-b8",
+      "anchors": {
+        "ame.acquire": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "msettyp": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mls.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mmul.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "madd.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mss.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "ame.release": {
+          "in_ir": true,
+          "in_dis": true
+        }
+      },
+      "gem5_exit_code": 0,
+      "entry_tick": 35430000,
+      "return_tick": 194052000,
+      "kernel_ticks": 158622000,
+      "kernel_us": 158.622,
+      "roi_instructions": 129948,
+      "misaligned_fetches": 28673,
+      "tick_model_ok": false,
+      "kernel_ticks_shift2": 159660000,
+      "static_instructions": {
+        "mls.1r": 8,
+        "mss.1r": 8,
+        "msettyp": 10
+      },
+      "dynamic_instructions": {
+        "mls.1r": 48,
+        "mss.1r": 48,
+        "msettyp": 60
+      },
+      "classes": {
+        "ame_ownership": 2,
+        "control": 21263,
+        "scalar_fp": 35121,
+        "scalar_int": 73286,
+        "tile_arith": 24,
+        "tile_config": 108,
+        "tile_load": 36,
+        "tile_reg_copy": 96,
+        "tile_store": 12
+      },
+      "class_misaligned": {
+        "ame_ownership": 2,
+        "control": 6524,
+        "scalar_fp": 13490,
+        "scalar_int": 8657
+      },
+      "functions": {
+        "normalize_axis": 69992,
+        "pre_big_fuse": 39209,
+        "expf": 20355,
+        "_mlir_ciface_pre_big_fuse": 200,
+        ".L0": 192
+      },
+      "function_misaligned": {
+        "_mlir_ciface_pre_big_fuse": 48,
+        "expf": 9153,
+        "normalize_axis": 8816,
+        "pre_big_fuse": 10656
+      },
+      "memory": {
+        "stack_other_load": 6759,
+        "stack_other_store": 3568,
+        "static_load": 1906,
+        "static_store": 292,
+        "tile_buffer_load": 8,
+        "tile_buffer_store": 8
+      },
+      "stack_blocks": {
+        "0": 2,
+        "64": 8,
+        "128": 8,
+        "192": 8,
+        "256": 16,
+        "320": 8,
+        "384": 10,
+        "448": 16,
+        "512": 24,
+        "576": 16,
+        "640": 13,
+        "704": 8,
+        "768": 10,
+        "1024": 20,
+        "1088": 8,
+        "1152": 8,
+        "1216": 8,
+        "1280": 8,
+        "1344": 24,
+        "1408": 8,
+        "1472": 4,
+        "1600": 16,
+        "1856": 22,
+        "1920": 8,
+        "1984": 6,
+        "2112": 159,
+        "2176": 477,
+        "2240": 544,
+        "2304": 8128,
+        "2368": 192,
+        "2432": 192,
+        "2496": 192,
+        "2560": 5,
+        "2624": 4,
+        "2688": 6,
+        "2752": 8,
+        "2816": 6,
+        "2880": 53,
+        "2944": 14,
+        "3008": 31,
+        "3072": 9,
+        "3136": 8,
+        "3200": 15,
+        "3456": 3,
+        "3520": 8,
+        "3584": 2
+      },
+      "tile_buffer_count": 2,
+      "kernel_frame_bytes": 2032,
+      "kernel_mnemonics": {
+        "add": 8755,
+        "addi": 6160,
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "andi": 130,
+        "auipc": 344,
+        "beqz": 1,
+        "bge": 1157,
+        "bgeu": 192,
+        "blez": 200,
+        "blt": 1604,
+        "bltu": 2,
+        "bltz": 224,
+        "bne": 6,
+        "bnez": 256,
+        "csrr": 96,
+        "csrw": 96,
+        "fadd.s": 1904,
+        "fcvt.s.lu": 1,
+        "fdiv.s": 208,
+        "feq.s": 192,
+        "fld": 7,
+        "flw": 2358,
+        "fmax.s": 96,
+        "fmul.s": 704,
+        "fmv.s": 864,
+        "fmv.w.x": 515,
+        "fmv.x.w": 128,
+        "fsd": 7,
+        "fsqrt.s": 8,
+        "fsub.s": 192,
+        "fsw": 1032,
+        "j": 441,
+        "jalr": 344,
+        "ld": 592,
+        "lh": 512,
+        "li": 1620,
+        "lui": 697,
+        "lw": 48,
+        "madd.ew": 12,
+        "mgettyp": 48,
+        "mls.1r": 48,
+        "mls.rm": 36,
+        "mmul.ew": 12,
+        "msettyp": 60,
+        "mss.1r": 48,
+        "mss.rm": 12,
+        "mul": 1528,
+        "mv": 283,
+        "ret": 1,
+        "sd": 129,
+        "sh": 128,
+        "slli": 4735,
+        "srli": 256,
+        "srliw": 128,
+        "sub": 2,
+        "sw": 48
+      },
+      "tile_ops": {
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "madd.ew": 12,
+        "mgettyp": 48,
+        "mls.1r": 48,
+        "mls.rm": 36,
+        "mmul.ew": 12,
+        "msettyp": 60,
+        "mss.1r": 48,
+        "mss.rm": 12
+      },
+      "output_sha256": {
+        "post_mix": "c5eb6bac7304e3a237352070ced506d8fa8a797c604c2f8106880d4af82161ac",
+        "comb_mix": "03e393ea1d50e419341549e8c124f9f40a543ceaabb3177e707c8dafc82d05ad",
+        "layer_input": "1fdcd260276defec0b523b65239b346df70c52bf47af31f245bd81eb0d7eca91"
+      },
+      "status": "pass",
+      "reason": "all 3 compared output leaf/leaves agree",
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": []
+      },
+      "max_abs_error": {
+        "post_mix": 0.0,
+        "comb_mix": 0.0
+      },
+      "layer_bit_mismatches": 0,
+      "nonfinite_outputs": 0,
+      "stages": [
+        {
+          "stage": "driver",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/clang",
+            "--target=riscv64-unknown-linux-gnu",
+            "-march=rv64gc",
+            "-mabi=lp64d",
+            "-DBIG_FUSE_SPLITS=5",
+            "-DBIG_FUSE_TOKENS=8",
+            "-DBIG_FUSE_HIDDEN=16",
+            "-DBIG_FUSE_PROFILE=2",
+            "-DBIG_FUSE_MHC_MULT=4",
+            "-DBIG_FUSE_QUADRANT=0",
+            "-O2",
+            "-ffreestanding",
+            "-fno-builtin",
+            "-ffp-contract=off",
+            "-fno-pic",
+            "-fno-pie",
+            "-c",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/harness/gem5_driver.c",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eight-tokens-full-b8/driver.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.049,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eight-tokens-full-b8/logs/00_driver.log"
+        },
+        {
+          "stage": "link",
+          "command": [
+            "/home/wangxinru/AME_gem5/toolchain/install/bin/ld.lld",
+            "-m",
+            "elf64lriscv",
+            "-static",
+            "-e",
+            "_start",
+            "--no-relax",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/start.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/guest_write.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eight-tokens-full-b8/driver.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.o",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eight-tokens-full-b8/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.016,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eight-tokens-full-b8/logs/01_link.log"
+        },
+        {
+          "stage": "objdump",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/llvm-objdump",
+            "-d",
+            "--mattr=+m,+a,+f,+d,+c,+xame,+xame-gem5",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eight-tokens-full-b8/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eight-tokens-full-b8/pre_big_fuse.dis"
+        },
+        {
+          "stage": "gem5",
+          "command": [
+            "/home/wangxinru/AME_gem5/build/RISCV/gem5.opt",
+            "-d",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eight-tokens-full-b8/m5out",
+            "--debug-flags=Exec",
+            "--debug-file=exec.log",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/run-se.py",
+            "--binary",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eight-tokens-full-b8/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.754,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eight-tokens-full-b8/run.log"
+        }
+      ],
+      "failed_stage": null
+    },
+    {
+      "case": {
+        "id": "nine-tokens-tail-b8",
+        "splits": 2,
+        "tokens": 9,
+        "hidden": 7,
+        "profile": 2,
+        "quadrant": false
+      },
+      "run_dir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/nine-tokens-tail-b8",
+      "anchors": {
+        "ame.acquire": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "msettyp": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mls.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mmul.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "madd.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mss.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "ame.release": {
+          "in_ir": true,
+          "in_dis": true
+        }
+      },
+      "gem5_exit_code": 0,
+      "entry_tick": 14331000,
+      "return_tick": 179128000,
+      "kernel_ticks": 164797000,
+      "kernel_us": 164.797,
+      "roi_instructions": 131686,
+      "misaligned_fetches": 33109,
+      "tick_model_ok": false,
+      "kernel_ticks_shift2": 163138000,
+      "static_instructions": {
+        "mls.1r": 8,
+        "mss.1r": 8,
+        "msettyp": 10
+      },
+      "dynamic_instructions": {
+        "mls.1r": 60,
+        "mss.1r": 60,
+        "msettyp": 75
+      },
+      "classes": {
+        "ame_ownership": 2,
+        "control": 22762,
+        "scalar_fp": 36846,
+        "scalar_int": 71731,
+        "tile_arith": 30,
+        "tile_config": 135,
+        "tile_load": 45,
+        "tile_reg_copy": 120,
+        "tile_store": 15
+      },
+      "class_misaligned": {
+        "control": 5872,
+        "scalar_fp": 21419,
+        "scalar_int": 5473,
+        "tile_arith": 30,
+        "tile_config": 135,
+        "tile_load": 45,
+        "tile_reg_copy": 120,
+        "tile_store": 15
+      },
+      "functions": {
+        "normalize_axis": 78741,
+        "pre_big_fuse": 29633,
+        "expf": 22896,
+        ".L0": 216,
+        "_mlir_ciface_pre_big_fuse": 200
+      },
+      "function_misaligned": {
+        "_mlir_ciface_pre_big_fuse": 44,
+        "expf": 10296,
+        "normalize_axis": 13167,
+        "pre_big_fuse": 9602
+      },
+      "memory": {
+        "stack_other_load": 7212,
+        "stack_other_store": 4082,
+        "static_load": 1149,
+        "static_store": 249,
+        "tile_buffer_load": 9,
+        "tile_buffer_store": 9
+      },
+      "stack_blocks": {
+        "0": 2,
+        "64": 8,
+        "128": 8,
+        "192": 8,
+        "256": 20,
+        "320": 8,
+        "384": 10,
+        "448": 16,
+        "512": 28,
+        "576": 16,
+        "640": 13,
+        "704": 8,
+        "768": 14,
+        "896": 4,
+        "960": 8,
+        "1024": 26,
+        "1088": 8,
+        "1152": 8,
+        "1216": 8,
+        "1280": 8,
+        "1344": 22,
+        "1600": 18,
+        "1856": 24,
+        "1920": 8,
+        "1984": 6,
+        "2112": 104,
+        "2176": 573,
+        "2240": 288,
+        "2304": 9144,
+        "2368": 240,
+        "2432": 240,
+        "2496": 240,
+        "2560": 5,
+        "2624": 4,
+        "2688": 6,
+        "2752": 8,
+        "2816": 6,
+        "2880": 37,
+        "2944": 18,
+        "3008": 41,
+        "3072": 10,
+        "3136": 9,
+        "3200": 19,
+        "3456": 3,
+        "3520": 8,
+        "3584": 2
+      },
+      "tile_buffer_count": 2,
+      "kernel_frame_bytes": 2032,
+      "kernel_mnemonics": {
+        "add": 5885,
+        "addi": 4947,
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "andi": 65,
+        "auipc": 387,
+        "beqz": 1,
+        "bge": 901,
+        "bgeu": 159,
+        "blez": 225,
+        "blt": 1170,
+        "bltu": 3,
+        "bltz": 171,
+        "bne": 9,
+        "bnez": 288,
+        "csrr": 120,
+        "csrw": 120,
+        "fadd.s": 1143,
+        "fcvt.s.lu": 1,
+        "fdiv.s": 234,
+        "feq.s": 216,
+        "fld": 7,
+        "flw": 1656,
+        "fmax.s": 108,
+        "fmul.s": 468,
+        "fmv.s": 963,
+        "fmv.w.x": 255,
+        "fmv.x.w": 63,
+        "fsd": 7,
+        "fsqrt.s": 9,
+        "fsub.s": 216,
+        "fsw": 1233,
+        "j": 508,
+        "jalr": 387,
+        "ld": 607,
+        "lh": 252,
+        "li": 1761,
+        "lui": 663,
+        "lw": 60,
+        "madd.ew": 15,
+        "mgettyp": 60,
+        "mls.1r": 60,
+        "mls.rm": 45,
+        "mmul.ew": 15,
+        "msettyp": 75,
+        "mss.1r": 60,
+        "mss.rm": 15,
+        "mul": 720,
+        "mv": 237,
+        "ret": 1,
+        "sd": 149,
+        "sh": 63,
+        "slli": 2596,
+        "srli": 126,
+        "srliw": 63,
+        "sub": 3,
+        "sw": 60
+      },
+      "tile_ops": {
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "madd.ew": 15,
+        "mgettyp": 60,
+        "mls.1r": 60,
+        "mls.rm": 45,
+        "mmul.ew": 15,
+        "msettyp": 75,
+        "mss.1r": 60,
+        "mss.rm": 15
+      },
+      "output_sha256": {
+        "post_mix": "8c3723bdb84b7a13d294c9f8faae5d9370af8edf859180071fcef1374d30f6b6",
+        "comb_mix": "6db7aa30a033d274bca6f8c1c592484e419020af17de33c5b887d4ad8856dc4e",
+        "layer_input": "444be9245c32a7a7a43de3771b6a9e202702be8dc9cf8daf527c7243dba0fec7"
+      },
+      "status": "pass",
+      "reason": "all 3 compared output leaf/leaves agree",
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": []
+      },
+      "max_abs_error": {
+        "post_mix": 0.0,
+        "comb_mix": 0.0
+      },
+      "layer_bit_mismatches": 0,
+      "nonfinite_outputs": 0,
+      "stages": [
+        {
+          "stage": "driver",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/clang",
+            "--target=riscv64-unknown-linux-gnu",
+            "-march=rv64gc",
+            "-mabi=lp64d",
+            "-DBIG_FUSE_SPLITS=2",
+            "-DBIG_FUSE_TOKENS=9",
+            "-DBIG_FUSE_HIDDEN=7",
+            "-DBIG_FUSE_PROFILE=2",
+            "-DBIG_FUSE_MHC_MULT=4",
+            "-DBIG_FUSE_QUADRANT=0",
+            "-O2",
+            "-ffreestanding",
+            "-fno-builtin",
+            "-ffp-contract=off",
+            "-fno-pic",
+            "-fno-pie",
+            "-c",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/harness/gem5_driver.c",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/nine-tokens-tail-b8/driver.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.053,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/nine-tokens-tail-b8/logs/00_driver.log"
+        },
+        {
+          "stage": "link",
+          "command": [
+            "/home/wangxinru/AME_gem5/toolchain/install/bin/ld.lld",
+            "-m",
+            "elf64lriscv",
+            "-static",
+            "-e",
+            "_start",
+            "--no-relax",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/start.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/guest_write.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/nine-tokens-tail-b8/driver.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.o",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/nine-tokens-tail-b8/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.011,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/nine-tokens-tail-b8/logs/01_link.log"
+        },
+        {
+          "stage": "objdump",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/llvm-objdump",
+            "-d",
+            "--mattr=+m,+a,+f,+d,+c,+xame,+xame-gem5",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/nine-tokens-tail-b8/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/nine-tokens-tail-b8/pre_big_fuse.dis"
+        },
+        {
+          "stage": "gem5",
+          "command": [
+            "/home/wangxinru/AME_gem5/build/RISCV/gem5.opt",
+            "-d",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/nine-tokens-tail-b8/m5out",
+            "--debug-flags=Exec",
+            "--debug-file=exec.log",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/run-se.py",
+            "--binary",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/nine-tokens-tail-b8/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.696,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/nine-tokens-tail-b8/run.log"
+        }
+      ],
+      "failed_stage": null
+    },
+    {
+      "case": {
+        "id": "eleven-tokens-tail-b8",
+        "splits": 4,
+        "tokens": 11,
+        "hidden": 13,
+        "profile": 0,
+        "quadrant": false
+      },
+      "run_dir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eleven-tokens-tail-b8",
+      "anchors": {
+        "ame.acquire": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "msettyp": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mls.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mmul.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "madd.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mss.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "ame.release": {
+          "in_ir": true,
+          "in_dis": true
+        }
+      },
+      "gem5_exit_code": 0,
+      "entry_tick": 37665000,
+      "return_tick": 248008000,
+      "kernel_ticks": 210343000,
+      "kernel_us": 210.343,
+      "roi_instructions": 172603,
+      "misaligned_fetches": 37739,
+      "tick_model_ok": false,
+      "kernel_ticks_shift2": 211942000,
+      "static_instructions": {
+        "mls.1r": 8,
+        "mss.1r": 8,
+        "msettyp": 10
+      },
+      "dynamic_instructions": {
+        "mls.1r": 68,
+        "mss.1r": 68,
+        "msettyp": 85
+      },
+      "classes": {
+        "ame_ownership": 2,
+        "control": 28756,
+        "scalar_fp": 47187,
+        "scalar_int": 96267,
+        "tile_arith": 34,
+        "tile_config": 153,
+        "tile_load": 51,
+        "tile_reg_copy": 136,
+        "tile_store": 17
+      },
+      "class_misaligned": {
+        "ame_ownership": 2,
+        "control": 8642,
+        "scalar_fp": 18501,
+        "scalar_int": 10595
+      },
+      "functions": {
+        "normalize_axis": 96239,
+        "pre_big_fuse": 47919,
+        "expf": 27981,
+        ".L0": 264,
+        "_mlir_ciface_pre_big_fuse": 200
+      },
+      "function_misaligned": {
+        "_mlir_ciface_pre_big_fuse": 48,
+        "expf": 12583,
+        "normalize_axis": 12122,
+        "pre_big_fuse": 12987
+      },
+      "memory": {
+        "stack_other_load": 9094,
+        "stack_other_store": 4892,
+        "static_load": 2209,
+        "static_store": 363,
+        "tile_buffer_load": 11,
+        "tile_buffer_store": 11
+      },
+      "stack_blocks": {
+        "0": 18,
+        "64": 8,
+        "128": 8,
+        "192": 8,
+        "256": 20,
+        "320": 8,
+        "384": 14,
+        "448": 16,
+        "512": 28,
+        "576": 16,
+        "640": 9,
+        "704": 6,
+        "768": 12,
+        "896": 4,
+        "960": 8,
+        "1024": 30,
+        "1088": 8,
+        "1152": 8,
+        "1216": 8,
+        "1280": 8,
+        "1344": 26,
+        "1600": 22,
+        "1856": 24,
+        "1920": 8,
+        "1984": 8,
+        "2048": 2,
+        "2112": 186,
+        "2176": 667,
+        "2240": 616,
+        "2304": 11176,
+        "2368": 272,
+        "2432": 272,
+        "2496": 272,
+        "2560": 5,
+        "2624": 6,
+        "2688": 8,
+        "2752": 8,
+        "2816": 46,
+        "2880": 19,
+        "2944": 31,
+        "3008": 44,
+        "3072": 11,
+        "3136": 10,
+        "3200": 11,
+        "3456": 7,
+        "3520": 6
+      },
+      "tile_buffer_count": 2,
+      "kernel_frame_bytes": 2032,
+      "kernel_mnemonics": {
+        "add": 10407,
+        "addi": 7653,
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "andi": 145,
+        "auipc": 473,
+        "beqz": 1,
+        "bge": 1427,
+        "bgeu": 239,
+        "blez": 275,
+        "blt": 1944,
+        "bltu": 3,
+        "bltz": 275,
+        "bne": 9,
+        "bnez": 352,
+        "csrr": 136,
+        "csrw": 136,
+        "fadd.s": 2211,
+        "fcvt.s.lu": 1,
+        "fdiv.s": 286,
+        "feq.s": 264,
+        "fld": 7,
+        "flw": 2836,
+        "fmax.s": 132,
+        "fmul.s": 836,
+        "fmv.s": 1179,
+        "fmv.w.x": 575,
+        "fmv.x.w": 143,
+        "fsd": 7,
+        "fsqrt.s": 11,
+        "fsub.s": 264,
+        "fsw": 1443,
+        "j": 610,
+        "jalr": 473,
+        "ld": 779,
+        "lh": 572,
+        "li": 2199,
+        "lui": 899,
+        "lw": 68,
+        "madd.ew": 17,
+        "mgettyp": 68,
+        "mls.1r": 68,
+        "mls.rm": 51,
+        "mmul.ew": 17,
+        "msettyp": 85,
+        "mss.1r": 68,
+        "mss.rm": 17,
+        "mul": 1694,
+        "mv": 355,
+        "ret": 1,
+        "sd": 169,
+        "sh": 143,
+        "slli": 5394,
+        "srli": 286,
+        "srliw": 143,
+        "sub": 3,
+        "sw": 68
+      },
+      "tile_ops": {
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "madd.ew": 17,
+        "mgettyp": 68,
+        "mls.1r": 68,
+        "mls.rm": 51,
+        "mmul.ew": 17,
+        "msettyp": 85,
+        "mss.1r": 68,
+        "mss.rm": 17
+      },
+      "output_sha256": {
+        "post_mix": "cafe936c47354161808c1be4a08a5fd398a5723953f6447baf275c09660c7c13",
+        "comb_mix": "0c159ac17fe7a9084b369a36b3e7bf0c6087223ea968b7420b42d16cc8363c5d",
+        "layer_input": "9d2051d46fe2b0d1a512f784a27ac2855eda0d073c41515fe9bd2f378cbbd232"
+      },
+      "status": "pass",
+      "reason": "all 3 compared output leaf/leaves agree",
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": []
+      },
+      "max_abs_error": {
+        "post_mix": 0.0,
+        "comb_mix": 0.0
+      },
+      "layer_bit_mismatches": 0,
+      "nonfinite_outputs": 0,
+      "stages": [
+        {
+          "stage": "driver",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/clang",
+            "--target=riscv64-unknown-linux-gnu",
+            "-march=rv64gc",
+            "-mabi=lp64d",
+            "-DBIG_FUSE_SPLITS=4",
+            "-DBIG_FUSE_TOKENS=11",
+            "-DBIG_FUSE_HIDDEN=13",
+            "-DBIG_FUSE_PROFILE=0",
+            "-DBIG_FUSE_MHC_MULT=4",
+            "-DBIG_FUSE_QUADRANT=0",
+            "-O2",
+            "-ffreestanding",
+            "-fno-builtin",
+            "-ffp-contract=off",
+            "-fno-pic",
+            "-fno-pie",
+            "-c",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/harness/gem5_driver.c",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eleven-tokens-tail-b8/driver.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.045,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eleven-tokens-tail-b8/logs/00_driver.log"
+        },
+        {
+          "stage": "link",
+          "command": [
+            "/home/wangxinru/AME_gem5/toolchain/install/bin/ld.lld",
+            "-m",
+            "elf64lriscv",
+            "-static",
+            "-e",
+            "_start",
+            "--no-relax",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/start.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/guest_write.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eleven-tokens-tail-b8/driver.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.o",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eleven-tokens-tail-b8/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.012,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eleven-tokens-tail-b8/logs/01_link.log"
+        },
+        {
+          "stage": "objdump",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/llvm-objdump",
+            "-d",
+            "--mattr=+m,+a,+f,+d,+c,+xame,+xame-gem5",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eleven-tokens-tail-b8/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eleven-tokens-tail-b8/pre_big_fuse.dis"
+        },
+        {
+          "stage": "gem5",
+          "command": [
+            "/home/wangxinru/AME_gem5/build/RISCV/gem5.opt",
+            "-d",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eleven-tokens-tail-b8/m5out",
+            "--debug-flags=Exec",
+            "--debug-file=exec.log",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/run-se.py",
+            "--binary",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eleven-tokens-tail-b8/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.879,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/eleven-tokens-tail-b8/run.log"
+        }
+      ],
+      "failed_stage": null
+    },
+    {
+      "case": {
+        "id": "thirteen-tokens-quadrant",
+        "splits": 3,
+        "tokens": 13,
+        "hidden": 6,
+        "profile": 0,
+        "quadrant": true
+      },
+      "run_dir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/thirteen-tokens-quadrant",
+      "anchors": {
+        "ame.acquire": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "msettyp": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mls.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mmul.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "madd.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mss.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "ame.release": {
+          "in_ir": true,
+          "in_dis": true
+        }
+      },
+      "gem5_exit_code": 0,
+      "entry_tick": 23183000,
+      "return_tick": 263491000,
+      "kernel_ticks": 240308000,
+      "kernel_us": 240.308,
+      "roi_instructions": 192470,
+      "misaligned_fetches": 47836,
+      "tick_model_ok": false,
+      "kernel_ticks_shift2": 238877000,
+      "static_instructions": {
+        "mls.1r": 8,
+        "mss.1r": 8,
+        "msettyp": 10
+      },
+      "dynamic_instructions": {
+        "mls.1r": 84,
+        "mss.1r": 84,
+        "msettyp": 105
+      },
+      "classes": {
+        "ame_ownership": 2,
+        "control": 33072,
+        "scalar_fp": 53562,
+        "scalar_int": 105351,
+        "tile_arith": 42,
+        "tile_config": 189,
+        "tile_load": 63,
+        "tile_reg_copy": 168,
+        "tile_store": 21
+      },
+      "class_misaligned": {
+        "control": 8398,
+        "scalar_fp": 31282,
+        "scalar_int": 7672,
+        "tile_arith": 42,
+        "tile_config": 189,
+        "tile_load": 63,
+        "tile_reg_copy": 168,
+        "tile_store": 21
+      },
+      "functions": {
+        "normalize_axis": 113737,
+        "pre_big_fuse": 45158,
+        "expf": 33063,
+        ".L0": 312,
+        "_mlir_ciface_pre_big_fuse": 200
+      },
+      "function_misaligned": {
+        "_mlir_ciface_pre_big_fuse": 44,
+        "expf": 14869,
+        "normalize_axis": 19019,
+        "pre_big_fuse": 13903
+      },
+      "memory": {
+        "stack_other_load": 10283,
+        "stack_other_store": 5803,
+        "static_load": 1931,
+        "static_store": 346,
+        "tile_buffer_load": 13,
+        "tile_buffer_store": 13
+      },
+      "stack_blocks": {
+        "0": 4,
+        "64": 8,
+        "128": 8,
+        "192": 8,
+        "256": 24,
+        "320": 8,
+        "384": 12,
+        "448": 16,
+        "512": 32,
+        "576": 16,
+        "640": 11,
+        "704": 8,
+        "768": 16,
+        "896": 4,
+        "960": 8,
+        "1024": 34,
+        "1088": 8,
+        "1152": 8,
+        "1216": 8,
+        "1280": 8,
+        "1344": 30,
+        "1600": 26,
+        "1856": 26,
+        "1920": 8,
+        "1984": 8,
+        "2048": 4,
+        "2112": 132,
+        "2176": 811,
+        "2240": 364,
+        "2304": 13208,
+        "2368": 336,
+        "2432": 336,
+        "2496": 336,
+        "2560": 5,
+        "2624": 4,
+        "2688": 8,
+        "2752": 8,
+        "2816": 43,
+        "2880": 25,
+        "2944": 38,
+        "3008": 41,
+        "3072": 27,
+        "3136": 13,
+        "3200": 13,
+        "3456": 5,
+        "3520": 8
+      },
+      "tile_buffer_count": 2,
+      "kernel_frame_bytes": 2032,
+      "kernel_mnemonics": {
+        "add": 9471,
+        "addi": 7213,
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "andi": 80,
+        "auipc": 559,
+        "beqz": 1,
+        "bge": 1234,
+        "bgeu": 206,
+        "blez": 325,
+        "blt": 1997,
+        "bltu": 4,
+        "bltz": 234,
+        "bne": 12,
+        "bnez": 416,
+        "csrr": 168,
+        "csrw": 168,
+        "fadd.s": 1924,
+        "fcvt.s.lu": 1,
+        "fdiv.s": 338,
+        "feq.s": 312,
+        "fld": 7,
+        "flw": 2664,
+        "fmax.s": 156,
+        "fmul.s": 624,
+        "fmv.s": 1346,
+        "fmv.w.x": 315,
+        "fmv.x.w": 78,
+        "fsd": 7,
+        "fsqrt.s": 13,
+        "fsub.s": 312,
+        "fsw": 1749,
+        "j": 728,
+        "jalr": 559,
+        "ld": 844,
+        "lh": 312,
+        "li": 2520,
+        "lui": 904,
+        "lw": 84,
+        "madd.ew": 21,
+        "mgettyp": 84,
+        "mls.1r": 84,
+        "mls.rm": 63,
+        "mmul.ew": 21,
+        "msettyp": 105,
+        "mss.1r": 84,
+        "mss.rm": 21,
+        "mul": 1313,
+        "mv": 328,
+        "ret": 1,
+        "sd": 200,
+        "sh": 78,
+        "slli": 4546,
+        "srli": 156,
+        "srliw": 78,
+        "sub": 4,
+        "sw": 84
+      },
+      "tile_ops": {
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "madd.ew": 21,
+        "mgettyp": 84,
+        "mls.1r": 84,
+        "mls.rm": 63,
+        "mmul.ew": 21,
+        "msettyp": 105,
+        "mss.1r": 84,
+        "mss.rm": 21
+      },
+      "output_sha256": {
+        "post_mix": "eef58a53cbcbf1c3f88707cf279d368f2b4a3a6451f807f26a7818ee88bc079b",
+        "comb_mix": "79e34bf1576094df3c889f18bdbca485fdf1f0089735e6af7ee71c2566efe9a5",
+        "layer_input": "33ce3f1b12b3cd342cb85f6545c8defb4d6cba2938acd5b90ad0a3425a2d3757"
+      },
+      "status": "pass",
+      "reason": "all 3 compared output leaf/leaves agree",
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": []
+      },
+      "max_abs_error": {
+        "post_mix": 0.0,
+        "comb_mix": 0.0
+      },
+      "layer_bit_mismatches": 0,
+      "nonfinite_outputs": 0,
+      "stages": [
+        {
+          "stage": "driver",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/clang",
+            "--target=riscv64-unknown-linux-gnu",
+            "-march=rv64gc",
+            "-mabi=lp64d",
+            "-DBIG_FUSE_SPLITS=3",
+            "-DBIG_FUSE_TOKENS=13",
+            "-DBIG_FUSE_HIDDEN=6",
+            "-DBIG_FUSE_PROFILE=0",
+            "-DBIG_FUSE_MHC_MULT=4",
+            "-DBIG_FUSE_QUADRANT=1",
+            "-O2",
+            "-ffreestanding",
+            "-fno-builtin",
+            "-ffp-contract=off",
+            "-fno-pic",
+            "-fno-pie",
+            "-c",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/harness/gem5_driver.c",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/thirteen-tokens-quadrant/driver.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.048,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/thirteen-tokens-quadrant/logs/00_driver.log"
+        },
+        {
+          "stage": "link",
+          "command": [
+            "/home/wangxinru/AME_gem5/toolchain/install/bin/ld.lld",
+            "-m",
+            "elf64lriscv",
+            "-static",
+            "-e",
+            "_start",
+            "--no-relax",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/start.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/guest_write.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/thirteen-tokens-quadrant/driver.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.o",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/thirteen-tokens-quadrant/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.011,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/thirteen-tokens-quadrant/logs/01_link.log"
+        },
+        {
+          "stage": "objdump",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/llvm-objdump",
+            "-d",
+            "--mattr=+m,+a,+f,+d,+c,+xame,+xame-gem5",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/thirteen-tokens-quadrant/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.006,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/thirteen-tokens-quadrant/pre_big_fuse.dis"
+        },
+        {
+          "stage": "gem5",
+          "command": [
+            "/home/wangxinru/AME_gem5/build/RISCV/gem5.opt",
+            "-d",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/thirteen-tokens-quadrant/m5out",
+            "--debug-flags=Exec",
+            "--debug-file=exec.log",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/run-se.py",
+            "--binary",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/thirteen-tokens-quadrant/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.902,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/thirteen-tokens-quadrant/run.log"
+        }
+      ],
+      "failed_stage": null
+    },
+    {
+      "case": {
+        "id": "fourteen-tokens-tail-b4",
+        "splits": 5,
+        "tokens": 14,
+        "hidden": 12,
+        "profile": 1,
+        "quadrant": false
+      },
+      "run_dir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/fourteen-tokens-tail-b4",
+      "anchors": {
+        "ame.acquire": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "msettyp": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mls.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mmul.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "madd.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mss.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "ame.release": {
+          "in_ir": true,
+          "in_dis": true
+        }
+      },
+      "gem5_exit_code": 0,
+      "entry_tick": 52168000,
+      "return_tick": 330219000,
+      "kernel_ticks": 278051000,
+      "kernel_us": 278.051,
+      "roi_instructions": 222643,
+      "misaligned_fetches": 55406,
+      "tick_model_ok": false,
+      "kernel_ticks_shift2": 276850000,
+      "static_instructions": {
+        "mls.1r": 8,
+        "mss.1r": 8,
+        "msettyp": 10
+      },
+      "dynamic_instructions": {
+        "mls.1r": 88,
+        "mss.1r": 88,
+        "msettyp": 110
+      },
+      "classes": {
+        "ame_ownership": 2,
+        "control": 36869,
+        "scalar_fp": 60522,
+        "scalar_int": 124744,
+        "tile_arith": 44,
+        "tile_config": 198,
+        "tile_load": 66,
+        "tile_reg_copy": 176,
+        "tile_store": 22
+      },
+      "class_misaligned": {
+        "control": 9464,
+        "scalar_fp": 36410,
+        "scalar_int": 9025,
+        "tile_arith": 44,
+        "tile_config": 198,
+        "tile_load": 66,
+        "tile_reg_copy": 176,
+        "tile_store": 22
+      },
+      "functions": {
+        "normalize_axis": 122486,
+        "pre_big_fuse": 64047,
+        "expf": 35574,
+        ".L0": 336,
+        "_mlir_ciface_pre_big_fuse": 200
+      },
+      "function_misaligned": {
+        "_mlir_ciface_pre_big_fuse": 44,
+        "expf": 16002,
+        "normalize_axis": 20482,
+        "pre_big_fuse": 18877
+      },
+      "memory": {
+        "stack_other_load": 11489,
+        "stack_other_store": 6205,
+        "static_load": 3114,
+        "static_store": 456,
+        "tile_buffer_load": 14,
+        "tile_buffer_store": 14
+      },
+      "stack_blocks": {
+        "0": 2,
+        "64": 8,
+        "128": 8,
+        "192": 8,
+        "256": 24,
+        "320": 8,
+        "384": 10,
+        "448": 16,
+        "512": 32,
+        "576": 16,
+        "640": 13,
+        "704": 8,
+        "768": 18,
+        "1024": 32,
+        "1088": 8,
+        "1152": 8,
+        "1216": 8,
+        "1280": 8,
+        "1344": 36,
+        "1408": 8,
+        "1472": 4,
+        "1600": 28,
+        "1856": 34,
+        "1920": 8,
+        "1984": 6,
+        "2112": 223,
+        "2176": 858,
+        "2240": 728,
+        "2304": 14224,
+        "2368": 352,
+        "2432": 352,
+        "2496": 352,
+        "2560": 5,
+        "2624": 4,
+        "2688": 6,
+        "2752": 8,
+        "2816": 6,
+        "2880": 95,
+        "2944": 26,
+        "3008": 55,
+        "3072": 15,
+        "3136": 14,
+        "3200": 27,
+        "3456": 3,
+        "3520": 8,
+        "3584": 2
+      },
+      "tile_buffer_count": 2,
+      "kernel_frame_bytes": 2032,
+      "kernel_mnemonics": {
+        "add": 14396,
+        "addi": 9866,
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "andi": 170,
+        "auipc": 602,
+        "beqz": 1,
+        "bge": 1747,
+        "bgeu": 296,
+        "blez": 350,
+        "blt": 2834,
+        "bltu": 4,
+        "bltz": 336,
+        "bne": 12,
+        "bnez": 448,
+        "csrr": 176,
+        "csrw": 176,
+        "fadd.s": 3108,
+        "fcvt.s.lu": 1,
+        "fdiv.s": 364,
+        "feq.s": 336,
+        "fld": 7,
+        "flw": 3904,
+        "fmax.s": 168,
+        "fmul.s": 1008,
+        "fmv.s": 1504,
+        "fmv.w.x": 675,
+        "fmv.x.w": 168,
+        "fsd": 7,
+        "fsqrt.s": 14,
+        "fsub.s": 336,
+        "fsw": 1854,
+        "j": 779,
+        "jalr": 602,
+        "ld": 998,
+        "lh": 672,
+        "li": 2789,
+        "lui": 1122,
+        "lw": 88,
+        "madd.ew": 22,
+        "mgettyp": 88,
+        "mls.1r": 88,
+        "mls.rm": 66,
+        "mmul.ew": 22,
+        "msettyp": 110,
+        "mss.1r": 88,
+        "mss.rm": 22,
+        "mul": 2450,
+        "mv": 437,
+        "ret": 1,
+        "sd": 210,
+        "sh": 168,
+        "slli": 7759,
+        "srli": 336,
+        "srliw": 168,
+        "sub": 4,
+        "sw": 88
+      },
+      "tile_ops": {
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "madd.ew": 22,
+        "mgettyp": 88,
+        "mls.1r": 88,
+        "mls.rm": 66,
+        "mmul.ew": 22,
+        "msettyp": 110,
+        "mss.1r": 88,
+        "mss.rm": 22
+      },
+      "output_sha256": {
+        "post_mix": "7b28840f386b89b5ee8203ba7905b63c0722086ff25eeac8aca096ee4b9cacd9",
+        "comb_mix": "29b8d95dfeb32327775b57faea9d9d8b714edce6a194b2f4798eceb56ea0075f",
+        "layer_input": "3de8bd7331c9a4cf23def22d95b3586d4d87ab1202cc3605a87e92c98afa9209"
+      },
+      "status": "pass",
+      "reason": "all 3 compared output leaf/leaves agree",
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": []
+      },
+      "max_abs_error": {
+        "post_mix": 0.0,
+        "comb_mix": 0.0
+      },
+      "layer_bit_mismatches": 0,
+      "nonfinite_outputs": 0,
+      "stages": [
+        {
+          "stage": "driver",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/clang",
+            "--target=riscv64-unknown-linux-gnu",
+            "-march=rv64gc",
+            "-mabi=lp64d",
+            "-DBIG_FUSE_SPLITS=5",
+            "-DBIG_FUSE_TOKENS=14",
+            "-DBIG_FUSE_HIDDEN=12",
+            "-DBIG_FUSE_PROFILE=1",
+            "-DBIG_FUSE_MHC_MULT=4",
+            "-DBIG_FUSE_QUADRANT=0",
+            "-O2",
+            "-ffreestanding",
+            "-fno-builtin",
+            "-ffp-contract=off",
+            "-fno-pic",
+            "-fno-pie",
+            "-c",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/harness/gem5_driver.c",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/fourteen-tokens-tail-b4/driver.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.049,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/fourteen-tokens-tail-b4/logs/00_driver.log"
+        },
+        {
+          "stage": "link",
+          "command": [
+            "/home/wangxinru/AME_gem5/toolchain/install/bin/ld.lld",
+            "-m",
+            "elf64lriscv",
+            "-static",
+            "-e",
+            "_start",
+            "--no-relax",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/start.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/guest_write.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/fourteen-tokens-tail-b4/driver.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.o",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/fourteen-tokens-tail-b4/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.012,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/fourteen-tokens-tail-b4/logs/01_link.log"
+        },
+        {
+          "stage": "objdump",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/llvm-objdump",
+            "-d",
+            "--mattr=+m,+a,+f,+d,+c,+xame,+xame-gem5",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/fourteen-tokens-tail-b4/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/fourteen-tokens-tail-b4/pre_big_fuse.dis"
+        },
+        {
+          "stage": "gem5",
+          "command": [
+            "/home/wangxinru/AME_gem5/build/RISCV/gem5.opt",
+            "-d",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/fourteen-tokens-tail-b4/m5out",
+            "--debug-flags=Exec",
+            "--debug-file=exec.log",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/run-se.py",
+            "--binary",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/fourteen-tokens-tail-b4/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 1.072,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/fourteen-tokens-tail-b4/run.log"
+        }
+      ],
+      "failed_stage": null
+    },
+    {
+      "case": {
+        "id": "sixteen-tokens-multi-full",
+        "splits": 2,
+        "tokens": 16,
+        "hidden": 16,
+        "profile": 2,
+        "quadrant": false
+      },
+      "run_dir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/sixteen-tokens-multi-full",
+      "anchors": {
+        "ame.acquire": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "msettyp": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mls.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mmul.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "madd.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mss.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "ame.release": {
+          "in_ir": true,
+          "in_dis": true
+        }
+      },
+      "gem5_exit_code": 0,
+      "entry_tick": 45259000,
+      "return_tick": 353300000,
+      "kernel_ticks": 308041000,
+      "kernel_us": 308.041,
+      "roi_instructions": 245302,
+      "misaligned_fetches": 62737,
+      "tick_model_ok": false,
+      "kernel_ticks_shift2": 303587000,
+      "static_instructions": {
+        "mls.1r": 8,
+        "mss.1r": 8,
+        "msettyp": 10
+      },
+      "dynamic_instructions": {
+        "mls.1r": 96,
+        "mss.1r": 96,
+        "msettyp": 120
+      },
+      "classes": {
+        "ame_ownership": 2,
+        "control": 41319,
+        "scalar_fp": 67821,
+        "scalar_int": 135608,
+        "tile_arith": 48,
+        "tile_config": 216,
+        "tile_load": 72,
+        "tile_reg_copy": 192,
+        "tile_store": 24
+      },
+      "class_misaligned": {
+        "control": 11036,
+        "scalar_fp": 40302,
+        "scalar_int": 10847,
+        "tile_arith": 48,
+        "tile_config": 216,
+        "tile_load": 72,
+        "tile_reg_copy": 192,
+        "tile_store": 24
+      },
+      "functions": {
+        "normalize_axis": 139984,
+        "pre_big_fuse": 64033,
+        "expf": 40701,
+        ".L0": 384,
+        "_mlir_ciface_pre_big_fuse": 200
+      },
+      "function_misaligned": {
+        "_mlir_ciface_pre_big_fuse": 44,
+        "expf": 18303,
+        "normalize_axis": 23408,
+        "pre_big_fuse": 20982
+      },
+      "memory": {
+        "stack_other_load": 13341,
+        "stack_other_store": 7010,
+        "static_load": 2612,
+        "static_store": 584,
+        "tile_buffer_load": 16,
+        "tile_buffer_store": 16
+      },
+      "stack_blocks": {
+        "0": 2,
+        "64": 8,
+        "128": 8,
+        "192": 8,
+        "256": 24,
+        "320": 8,
+        "384": 10,
+        "448": 16,
+        "512": 32,
+        "576": 16,
+        "640": 13,
+        "704": 8,
+        "768": 18,
+        "832": 4,
+        "896": 8,
+        "960": 8,
+        "1024": 40,
+        "1088": 8,
+        "1152": 8,
+        "1216": 8,
+        "1280": 4,
+        "1344": 32,
+        "1600": 32,
+        "1856": 38,
+        "1920": 8,
+        "1984": 6,
+        "2112": 313,
+        "2176": 953,
+        "2240": 1088,
+        "2304": 16256,
+        "2368": 384,
+        "2432": 384,
+        "2496": 384,
+        "2560": 5,
+        "2624": 4,
+        "2688": 6,
+        "2752": 8,
+        "2816": 6,
+        "2880": 57,
+        "2944": 28,
+        "3008": 57,
+        "3072": 17,
+        "3136": 16,
+        "3200": 29,
+        "3456": 3,
+        "3520": 8,
+        "3584": 2
+      },
+      "tile_buffer_count": 2,
+      "kernel_frame_bytes": 2032,
+      "kernel_mnemonics": {
+        "add": 12791,
+        "addi": 11108,
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "andi": 258,
+        "auipc": 688,
+        "beqz": 1,
+        "bge": 2313,
+        "bgeu": 384,
+        "blez": 400,
+        "blt": 2008,
+        "bltu": 4,
+        "bltz": 448,
+        "bne": 12,
+        "bnez": 512,
+        "csrr": 192,
+        "csrw": 192,
+        "fadd.s": 2608,
+        "fcvt.s.lu": 1,
+        "fdiv.s": 416,
+        "feq.s": 384,
+        "fld": 7,
+        "flw": 3516,
+        "fmax.s": 192,
+        "fmul.s": 1408,
+        "fmv.s": 1728,
+        "fmv.w.x": 1027,
+        "fmv.x.w": 256,
+        "fsd": 7,
+        "fsqrt.s": 16,
+        "fsub.s": 384,
+        "fsw": 2064,
+        "j": 881,
+        "jalr": 688,
+        "ld": 1114,
+        "lh": 1024,
+        "li": 3236,
+        "lui": 1375,
+        "lw": 96,
+        "madd.ew": 24,
+        "mgettyp": 96,
+        "mls.1r": 96,
+        "mls.rm": 72,
+        "mmul.ew": 24,
+        "msettyp": 120,
+        "mss.1r": 96,
+        "mss.rm": 24,
+        "mul": 1856,
+        "mv": 563,
+        "ret": 1,
+        "sd": 231,
+        "sh": 256,
+        "slli": 5965,
+        "srli": 512,
+        "srliw": 256,
+        "sub": 4,
+        "sw": 96
+      },
+      "tile_ops": {
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "madd.ew": 24,
+        "mgettyp": 96,
+        "mls.1r": 96,
+        "mls.rm": 72,
+        "mmul.ew": 24,
+        "msettyp": 120,
+        "mss.1r": 96,
+        "mss.rm": 24
+      },
+      "output_sha256": {
+        "post_mix": "8ade18c31756128c1377fd153c650cf3ede23ba191e2395faabbdc06ac1ef73f",
+        "comb_mix": "8a9252e2f0cac341f970167ee4ac50cbc22bf56023e5789b23c394ea5b973bd3",
+        "layer_input": "b52db5c5ec39e23955774158d060f0bd905156a63a5b982b8bff5dc20e5abb14"
+      },
+      "status": "pass",
+      "reason": "all 3 compared output leaf/leaves agree",
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": []
+      },
+      "max_abs_error": {
+        "post_mix": 0.0,
+        "comb_mix": 0.0
+      },
+      "layer_bit_mismatches": 0,
+      "nonfinite_outputs": 0,
+      "stages": [
+        {
+          "stage": "driver",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/clang",
+            "--target=riscv64-unknown-linux-gnu",
+            "-march=rv64gc",
+            "-mabi=lp64d",
+            "-DBIG_FUSE_SPLITS=2",
+            "-DBIG_FUSE_TOKENS=16",
+            "-DBIG_FUSE_HIDDEN=16",
+            "-DBIG_FUSE_PROFILE=2",
+            "-DBIG_FUSE_MHC_MULT=4",
+            "-DBIG_FUSE_QUADRANT=0",
+            "-O2",
+            "-ffreestanding",
+            "-fno-builtin",
+            "-ffp-contract=off",
+            "-fno-pic",
+            "-fno-pie",
+            "-c",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/harness/gem5_driver.c",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/sixteen-tokens-multi-full/driver.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.052,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/sixteen-tokens-multi-full/logs/00_driver.log"
+        },
+        {
+          "stage": "link",
+          "command": [
+            "/home/wangxinru/AME_gem5/toolchain/install/bin/ld.lld",
+            "-m",
+            "elf64lriscv",
+            "-static",
+            "-e",
+            "_start",
+            "--no-relax",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/start.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/guest_write.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/sixteen-tokens-multi-full/driver.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.o",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/sixteen-tokens-multi-full/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.011,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/sixteen-tokens-multi-full/logs/01_link.log"
+        },
+        {
+          "stage": "objdump",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/llvm-objdump",
+            "-d",
+            "--mattr=+m,+a,+f,+d,+c,+xame,+xame-gem5",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/sixteen-tokens-multi-full/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/sixteen-tokens-multi-full/pre_big_fuse.dis"
+        },
+        {
+          "stage": "gem5",
+          "command": [
+            "/home/wangxinru/AME_gem5/build/RISCV/gem5.opt",
+            "-d",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/sixteen-tokens-multi-full/m5out",
+            "--debug-flags=Exec",
+            "--debug-file=exec.log",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/run-se.py",
+            "--binary",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/sixteen-tokens-multi-full/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 1.105,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/sixteen-tokens-multi-full/run.log"
+        }
+      ],
+      "failed_stage": null
+    },
+    {
+      "case": {
+        "id": "seventeen-tokens-multi-tail",
+        "splits": 1,
+        "tokens": 17,
+        "hidden": 1,
+        "profile": 1,
+        "quadrant": false
+      },
+      "run_dir": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seventeen-tokens-multi-tail",
+      "anchors": {
+        "ame.acquire": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "msettyp": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mls.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mmul.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "madd.ew": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "mss.rm": {
+          "in_ir": true,
+          "in_dis": true
+        },
+        "ame.release": {
+          "in_ir": true,
+          "in_dis": true
+        }
+      },
+      "gem5_exit_code": 0,
+      "entry_tick": 8543000,
+      "return_tick": 291911000,
+      "kernel_ticks": 283368000,
+      "kernel_us": 283.368,
+      "roi_instructions": 233774,
+      "misaligned_fetches": 49593,
+      "tick_model_ok": false,
+      "kernel_ticks_shift2": 285657000,
+      "static_instructions": {
+        "mls.1r": 8,
+        "mss.1r": 8,
+        "msettyp": 10
+      },
+      "dynamic_instructions": {
+        "mls.1r": 108,
+        "mss.1r": 108,
+        "msettyp": 135
+      },
+      "classes": {
+        "ame_ownership": 2,
+        "control": 41775,
+        "scalar_fp": 66753,
+        "scalar_int": 124623,
+        "tile_arith": 54,
+        "tile_config": 243,
+        "tile_load": 81,
+        "tile_reg_copy": 216,
+        "tile_store": 27
+      },
+      "class_misaligned": {
+        "ame_ownership": 2,
+        "control": 11726,
+        "scalar_fp": 28297,
+        "scalar_int": 9568
+      },
+      "functions": {
+        "normalize_axis": 148733,
+        "expf": 43209,
+        "pre_big_fuse": 41224,
+        ".L0": 408,
+        "_mlir_ciface_pre_big_fuse": 200
+      },
+      "function_misaligned": {
+        "_mlir_ciface_pre_big_fuse": 48,
+        "expf": 19435,
+        "normalize_axis": 18734,
+        "pre_big_fuse": 11376
+      },
+      "memory": {
+        "stack_other_load": 12908,
+        "stack_other_store": 7534,
+        "static_load": 1324,
+        "static_store": 357,
+        "tile_buffer_load": 50,
+        "tile_buffer_store": 17
+      },
+      "stack_blocks": {
+        "0": 28,
+        "64": 8,
+        "128": 8,
+        "192": 8,
+        "256": 28,
+        "320": 8,
+        "384": 16,
+        "448": 16,
+        "512": 36,
+        "576": 15,
+        "640": 8,
+        "704": 8,
+        "768": 28,
+        "832": 8,
+        "896": 8,
+        "960": 8,
+        "1024": 42,
+        "1088": 8,
+        "1152": 4,
+        "1344": 34,
+        "1600": 34,
+        "1856": 38,
+        "1920": 8,
+        "1984": 8,
+        "2112": 84,
+        "2176": 1049,
+        "2240": 136,
+        "2304": 17272,
+        "2368": 432,
+        "2432": 432,
+        "2496": 432,
+        "2560": 5,
+        "2624": 8,
+        "2688": 8,
+        "2752": 8,
+        "2816": 33,
+        "2880": 47,
+        "2944": 34,
+        "3008": 51,
+        "3072": 17,
+        "3136": 33,
+        "3392": 1,
+        "3456": 8,
+        "3520": 4
+      },
+      "tile_buffer_count": 3,
+      "kernel_frame_bytes": 2032,
+      "kernel_mnemonics": {
+        "add": 7475,
+        "addi": 7112,
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "andi": 19,
+        "auipc": 731,
+        "beqz": 1,
+        "bge": 1187,
+        "bgeu": 177,
+        "blez": 425,
+        "blt": 1749,
+        "bltu": 5,
+        "bltz": 221,
+        "bne": 15,
+        "bnez": 544,
+        "csrr": 216,
+        "csrw": 216,
+        "fadd.s": 1326,
+        "fcvt.s.lu": 1,
+        "fdiv.s": 442,
+        "feq.s": 408,
+        "fld": 7,
+        "flw": 2293,
+        "fmax.s": 204,
+        "fmul.s": 476,
+        "fmv.s": 1653,
+        "fmv.w.x": 71,
+        "fmv.x.w": 17,
+        "fsd": 7,
+        "fsqrt.s": 17,
+        "fsub.s": 408,
+        "fsw": 2265,
+        "j": 948,
+        "jalr": 731,
+        "ld": 962,
+        "lh": 68,
+        "li": 3203,
+        "lui": 993,
+        "lw": 108,
+        "madd.ew": 27,
+        "mgettyp": 108,
+        "mls.1r": 108,
+        "mls.rm": 81,
+        "mmul.ew": 27,
+        "msettyp": 135,
+        "mss.1r": 108,
+        "mss.rm": 27,
+        "mul": 527,
+        "mv": 343,
+        "ret": 1,
+        "sd": 251,
+        "sh": 17,
+        "slli": 2597,
+        "srli": 34,
+        "srliw": 17,
+        "sub": 5,
+        "sw": 108
+      },
+      "tile_ops": {
+        "ame.acquire": 1,
+        "ame.release": 1,
+        "madd.ew": 27,
+        "mgettyp": 108,
+        "mls.1r": 108,
+        "mls.rm": 81,
+        "mmul.ew": 27,
+        "msettyp": 135,
+        "mss.1r": 108,
+        "mss.rm": 27
+      },
+      "output_sha256": {
+        "post_mix": "389c912f64fd527f2243065699c16f75e98191cbedabc2a4ad3017401509d70c",
+        "comb_mix": "58a3ad4eb33a246700c163e9bd90f960aec4cafbbfe138ad840492e33c03453f",
+        "layer_input": "ffb4680b8ff390192e190c9e85ca6b975ca2e2ba8e01300397245dfe3d83aac1"
+      },
+      "status": "pass",
+      "reason": "all 3 compared output leaf/leaves agree",
+      "oracle": {
+        "status": "pass",
+        "compared_leaves": 3,
+        "mismatches": []
+      },
+      "max_abs_error": {
+        "post_mix": 0.0,
+        "comb_mix": 0.0
+      },
+      "layer_bit_mismatches": 0,
+      "nonfinite_outputs": 0,
+      "stages": [
+        {
+          "stage": "driver",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/clang",
+            "--target=riscv64-unknown-linux-gnu",
+            "-march=rv64gc",
+            "-mabi=lp64d",
+            "-DBIG_FUSE_SPLITS=1",
+            "-DBIG_FUSE_TOKENS=17",
+            "-DBIG_FUSE_HIDDEN=1",
+            "-DBIG_FUSE_PROFILE=1",
+            "-DBIG_FUSE_MHC_MULT=4",
+            "-DBIG_FUSE_QUADRANT=0",
+            "-O2",
+            "-ffreestanding",
+            "-fno-builtin",
+            "-ffp-contract=off",
+            "-fno-pic",
+            "-fno-pie",
+            "-c",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/operators/pre_big_fuse/harness/gem5_driver.c",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seventeen-tokens-multi-tail/driver.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.042,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seventeen-tokens-multi-tail/logs/00_driver.log"
+        },
+        {
+          "stage": "link",
+          "command": [
+            "/home/wangxinru/AME_gem5/toolchain/install/bin/ld.lld",
+            "-m",
+            "elf64lriscv",
+            "-static",
+            "-e",
+            "_start",
+            "--no-relax",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/start.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/guest_write.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seventeen-tokens-multi-tail/driver.o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/_kernels/2dd43a2ff7f54dae/kernel.o",
+            "-o",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seventeen-tokens-multi-tail/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.011,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seventeen-tokens-multi-tail/logs/01_link.log"
+        },
+        {
+          "stage": "objdump",
+          "command": [
+            "/home/wangxinru/ame-ako-public.xpeRNH/build/ame-dialect/llvm/bin/llvm-objdump",
+            "-d",
+            "--mattr=+m,+a,+f,+d,+c,+xame,+xame-gem5",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seventeen-tokens-multi-tail/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.005,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seventeen-tokens-multi-tail/pre_big_fuse.dis"
+        },
+        {
+          "stage": "gem5",
+          "command": [
+            "/home/wangxinru/AME_gem5/build/RISCV/gem5.opt",
+            "-d",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seventeen-tokens-multi-tail/m5out",
+            "--debug-flags=Exec",
+            "--debug-file=exec.log",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/_shared/run-se.py",
+            "--binary",
+            "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seventeen-tokens-multi-tail/pre_big_fuse.elf"
+          ],
+          "exit_code": 0,
+          "seconds": 0.999,
+          "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_big_fuse/m4/b4/seventeen-tokens-multi-tail/run.log"
+        }
+      ],
+      "failed_stage": null
+    }
+  ]
+}
