@@ -87,15 +87,19 @@ def run_case(task):
     return record
 
 
-def evaluate(op, m, block, mlir, label, jobs=4, keep_trace=False, only=None, out=None, allow_unfrozen=False):
+def evaluate(op, m, block, mlir, label, jobs=4, keep_trace=False, only=None, out=None, allow_unfrozen=False,
+             probe_cases=None):
     spec = load_opspec(op)
     cases = spec.cases(m)
     if only:
         cases = [case for case in cases if case["id"] in only]
+    if probe_cases is not None:
+        # 诊断用的探针用例（例如尾块开销），不属于冻结用例，结果不计分。
+        cases = probe_cases
     mlir = Path(mlir).resolve()
     digest = sha256_file(mlir)
     freeze = spec.freeze()
-    scored = freeze["frozen"] and only is None
+    scored = freeze["frozen"] and only is None and probe_cases is None
 
     kernel_dir = RUNS / op / f"m{m}" / "_kernels" / digest[:16]
     kernel_steps = Steps(kernel_dir / "logs")
@@ -160,14 +164,16 @@ def main():
     parser.add_argument("--cases", help="只跑这些用例（逗号分隔）。这样的结果不计分")
     parser.add_argument("--allow-unfrozen", action="store_true", help="用例未冻结时也运行，结果标记为不计分")
     parser.add_argument("--out", type=Path, help="结果 JSON 的路径，默认 results/<算子>/m<M>/<标签>.json")
+    parser.add_argument("--case-json", help="诊断探针：一段 JSON 数组，每个元素是一个用例。结果不计分")
     args = parser.parse_args()
     spec = load_opspec(args.operator)
     freeze = spec.freeze()
-    if not freeze["frozen"] and not (args.allow_unfrozen or args.cases):
+    probe_cases = json.loads(args.case_json) if args.case_json else None
+    if not freeze["frozen"] and not (args.allow_unfrozen or args.cases or probe_cases is not None):
         raise SystemExit("cases are not frozen; run gen_cases.py --freeze first (or pass --allow-unfrozen)")
-    only = args.cases.split(",") if args.cases else None
+    only = None if probe_cases is not None else (args.cases.split(",") if args.cases else None)
     report = evaluate(args.operator, args.m, args.block, args.mlir, args.label, args.jobs, args.keep_trace,
-                      only, args.out, args.allow_unfrozen)
+                      only, args.out, args.allow_unfrozen, probe_cases)
     return 0 if report["passed"] and report["scored"] else 1
 
 
