@@ -48,7 +48,7 @@
         "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/_kernels/8d2488c861a5df21/01_ame_lowered.mlir"
       ],
       "exit_code": 0,
-      "seconds": 0.014,
+      "seconds": 0.013,
       "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/_kernels/8d2488c861a5df21/logs/00_lower-ame.log"
     },
     {
@@ -70,7 +70,7 @@
         "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/_kernels/8d2488c861a5df21/02_llvm.mlir"
       ],
       "exit_code": 0,
-      "seconds": 0.02,
+      "seconds": 0.018,
       "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/_kernels/8d2488c861a5df21/logs/01_lower-llvm.log"
     },
     {
@@ -83,7 +83,7 @@
         "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/_kernels/8d2488c861a5df21/kernel.ll"
       ],
       "exit_code": 0,
-      "seconds": 0.007,
+      "seconds": 0.008,
       "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/_kernels/8d2488c861a5df21/logs/02_translate.log"
     },
     {
@@ -101,12 +101,12 @@
         "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/_kernels/8d2488c861a5df21/kernel.o"
       ],
       "exit_code": 0,
-      "seconds": 0.025,
+      "seconds": 0.027,
       "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/_kernels/8d2488c861a5df21/logs/03_llc.log"
     }
   ],
   "failures": [],
-  "generated_at": "2026-11-27T15:15:49",
+  "generated_at": "2026-11-27T15:22:57",
   "cases": [
     {
       "case": {
@@ -252,6 +252,7 @@
         "mss.1r": 80,
         "msettyp": 100
       },
+      "kernel_static_instructions": 267,
       "classes": {
         "ame_ownership": 2,
         "control": 1455,
@@ -272,9 +273,8 @@
       },
       "functions": {
         "pre_split_mixes": 9575,
-        "expf": 1682,
-        "_mlir_ciface_pre_split_mixes": 128,
-        ".L0": 16
+        "expf": 1698,
+        "_mlir_ciface_pre_split_mixes": 128
       },
       "function_misaligned": {
         "_mlir_ciface_pre_split_mixes": 15,
@@ -290,26 +290,26 @@
         "tile_buffer_store": 980
       },
       "stack_blocks": {
-        "0": 40,
-        "256": 40,
-        "576": 40,
-        "832": 40,
-        "1088": 56,
-        "1152": 424,
-        "1216": 80,
-        "1280": 320,
-        "1344": 320,
-        "1408": 320,
-        "1472": 2,
-        "1536": 8,
-        "1600": 16,
-        "1664": 28,
-        "1728": 29,
-        "1792": 8,
-        "1856": 64,
-        "1984": 1,
-        "2048": 8,
-        "2112": 4
+        "9223372036854772992": 40,
+        "9223372036854773248": 40,
+        "9223372036854773568": 40,
+        "9223372036854773824": 40,
+        "9223372036854774080": 56,
+        "9223372036854774144": 424,
+        "9223372036854774208": 80,
+        "9223372036854774272": 320,
+        "9223372036854774336": 320,
+        "9223372036854774400": 320,
+        "9223372036854774464": 2,
+        "9223372036854774528": 8,
+        "9223372036854774592": 16,
+        "9223372036854774656": 28,
+        "9223372036854774720": 29,
+        "9223372036854774784": 8,
+        "9223372036854774848": 64,
+        "9223372036854774976": 1,
+        "9223372036854775040": 8,
+        "9223372036854775104": 4
       },
       "tile_buffer_count": 6,
       "kernel_frame_bytes": 1664,
@@ -417,7 +417,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/single-token/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.026,
+          "seconds": 0.034,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/single-token/logs/00_driver.log"
         },
         {
@@ -438,7 +438,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/single-token/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.011,
+          "seconds": 0.012,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/single-token/logs/01_link.log"
         },
         {
@@ -466,7 +466,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/single-token/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.295,
+          "seconds": 0.305,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/single-token/run.log"
         }
       ],
@@ -616,6 +616,7 @@
         "mss.1r": 80,
         "msettyp": 100
       },
+      "kernel_static_instructions": 267,
       "classes": {
         "ame_ownership": 2,
         "control": 1899,
@@ -636,9 +637,8 @@
       },
       "functions": {
         "pre_split_mixes": 11440,
-        "expf": 3367,
-        "_mlir_ciface_pre_split_mixes": 128,
-        ".L0": 32
+        "expf": 3399,
+        "_mlir_ciface_pre_split_mixes": 128
       },
       "function_misaligned": {
         "_mlir_ciface_pre_split_mixes": 15,
@@ -654,26 +654,26 @@
         "tile_buffer_store": 980
       },
       "stack_blocks": {
-        "0": 40,
-        "256": 40,
-        "576": 40,
-        "832": 40,
-        "1088": 56,
-        "1152": 604,
-        "1216": 160,
-        "1280": 320,
-        "1344": 320,
-        "1408": 320,
-        "1472": 2,
-        "1536": 8,
-        "1600": 16,
-        "1664": 28,
-        "1728": 57,
-        "1792": 16,
-        "1856": 128,
-        "1984": 1,
-        "2048": 8,
-        "2112": 4
+        "9223372036854772992": 40,
+        "9223372036854773248": 40,
+        "9223372036854773568": 40,
+        "9223372036854773824": 40,
+        "9223372036854774080": 56,
+        "9223372036854774144": 604,
+        "9223372036854774208": 160,
+        "9223372036854774272": 320,
+        "9223372036854774336": 320,
+        "9223372036854774400": 320,
+        "9223372036854774464": 2,
+        "9223372036854774528": 8,
+        "9223372036854774592": 16,
+        "9223372036854774656": 28,
+        "9223372036854774720": 57,
+        "9223372036854774784": 16,
+        "9223372036854774848": 128,
+        "9223372036854774976": 1,
+        "9223372036854775040": 8,
+        "9223372036854775104": 4
       },
       "tile_buffer_count": 6,
       "kernel_frame_bytes": 1664,
@@ -781,7 +781,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/two-tokens/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.029,
+          "seconds": 0.035,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/two-tokens/logs/00_driver.log"
         },
         {
@@ -802,7 +802,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/two-tokens/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.011,
+          "seconds": 0.01,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/two-tokens/logs/01_link.log"
         },
         {
@@ -814,7 +814,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/two-tokens/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.004,
+          "seconds": 0.003,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/two-tokens/pre_split_mixes.dis"
         },
         {
@@ -830,7 +830,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/two-tokens/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.323,
+          "seconds": 0.337,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/two-tokens/run.log"
         }
       ],
@@ -980,6 +980,7 @@
         "mss.1r": 160,
         "msettyp": 200
       },
+      "kernel_static_instructions": 267,
       "classes": {
         "ame_ownership": 2,
         "control": 3347,
@@ -1000,9 +1001,8 @@
       },
       "functions": {
         "pre_split_mixes": 20946,
-        "expf": 5061,
-        "_mlir_ciface_pre_split_mixes": 128,
-        ".L0": 48
+        "expf": 5109,
+        "_mlir_ciface_pre_split_mixes": 128
       },
       "function_misaligned": {
         "_mlir_ciface_pre_split_mixes": 15,
@@ -1018,26 +1018,26 @@
         "tile_buffer_store": 1960
       },
       "stack_blocks": {
-        "0": 80,
-        "256": 80,
-        "576": 80,
-        "832": 80,
-        "1088": 107,
-        "1152": 1027,
-        "1216": 240,
-        "1280": 640,
-        "1344": 640,
-        "1408": 640,
-        "1472": 2,
-        "1536": 8,
-        "1600": 16,
-        "1664": 48,
-        "1728": 85,
-        "1792": 24,
-        "1856": 192,
-        "1984": 1,
-        "2048": 8,
-        "2112": 4
+        "9223372036854772992": 80,
+        "9223372036854773248": 80,
+        "9223372036854773568": 80,
+        "9223372036854773824": 80,
+        "9223372036854774080": 107,
+        "9223372036854774144": 1027,
+        "9223372036854774208": 240,
+        "9223372036854774272": 640,
+        "9223372036854774336": 640,
+        "9223372036854774400": 640,
+        "9223372036854774464": 2,
+        "9223372036854774528": 8,
+        "9223372036854774592": 16,
+        "9223372036854774656": 48,
+        "9223372036854774720": 85,
+        "9223372036854774784": 24,
+        "9223372036854774848": 192,
+        "9223372036854774976": 1,
+        "9223372036854775040": 8,
+        "9223372036854775104": 4
       },
       "tile_buffer_count": 6,
       "kernel_frame_bytes": 1664,
@@ -1166,7 +1166,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/three-tokens-tail-b2/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.01,
+          "seconds": 0.012,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/three-tokens-tail-b2/logs/01_link.log"
         },
         {
@@ -1194,7 +1194,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/three-tokens-tail-b2/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.384,
+          "seconds": 0.391,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/three-tokens-tail-b2/run.log"
         }
       ],
@@ -1344,6 +1344,7 @@
         "mss.1r": 160,
         "msettyp": 200
       },
+      "kernel_static_instructions": 267,
       "classes": {
         "ame_ownership": 2,
         "control": 3791,
@@ -1367,9 +1368,8 @@
       },
       "functions": {
         "pre_split_mixes": 22811,
-        "expf": 6758,
-        "_mlir_ciface_pre_split_mixes": 128,
-        ".L0": 64
+        "expf": 6822,
+        "_mlir_ciface_pre_split_mixes": 128
       },
       "function_misaligned": {
         "_mlir_ciface_pre_split_mixes": 9,
@@ -1385,26 +1385,26 @@
         "tile_buffer_store": 1960
       },
       "stack_blocks": {
-        "0": 80,
-        "256": 80,
-        "576": 80,
-        "832": 80,
-        "1088": 107,
-        "1152": 1207,
-        "1216": 320,
-        "1280": 640,
-        "1344": 640,
-        "1408": 640,
-        "1472": 2,
-        "1536": 8,
-        "1600": 16,
-        "1664": 48,
-        "1728": 113,
-        "1792": 32,
-        "1856": 256,
-        "1984": 1,
-        "2048": 8,
-        "2112": 4
+        "9223372036854772992": 80,
+        "9223372036854773248": 80,
+        "9223372036854773568": 80,
+        "9223372036854773824": 80,
+        "9223372036854774080": 107,
+        "9223372036854774144": 1207,
+        "9223372036854774208": 320,
+        "9223372036854774272": 640,
+        "9223372036854774336": 640,
+        "9223372036854774400": 640,
+        "9223372036854774464": 2,
+        "9223372036854774528": 8,
+        "9223372036854774592": 16,
+        "9223372036854774656": 48,
+        "9223372036854774720": 113,
+        "9223372036854774784": 32,
+        "9223372036854774848": 256,
+        "9223372036854774976": 1,
+        "9223372036854775040": 8,
+        "9223372036854775104": 4
       },
       "tile_buffer_count": 6,
       "kernel_frame_bytes": 1664,
@@ -1512,7 +1512,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/four-tokens-full-b4/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.025,
+          "seconds": 0.029,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/four-tokens-full-b4/logs/00_driver.log"
         },
         {
@@ -1533,7 +1533,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/four-tokens-full-b4/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.009,
+          "seconds": 0.012,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/four-tokens-full-b4/logs/01_link.log"
         },
         {
@@ -1545,7 +1545,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/four-tokens-full-b4/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.005,
+          "seconds": 0.004,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/four-tokens-full-b4/pre_split_mixes.dis"
         },
         {
@@ -1561,7 +1561,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/four-tokens-full-b4/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.402,
+          "seconds": 0.421,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/four-tokens-full-b4/run.log"
         }
       ],
@@ -1711,6 +1711,7 @@
         "mss.1r": 240,
         "msettyp": 300
       },
+      "kernel_static_instructions": 267,
       "classes": {
         "ame_ownership": 2,
         "control": 5239,
@@ -1734,9 +1735,8 @@
       },
       "functions": {
         "pre_split_mixes": 32317,
-        "expf": 8443,
-        "_mlir_ciface_pre_split_mixes": 128,
-        ".L0": 80
+        "expf": 8523,
+        "_mlir_ciface_pre_split_mixes": 128
       },
       "function_misaligned": {
         "_mlir_ciface_pre_split_mixes": 9,
@@ -1752,26 +1752,26 @@
         "tile_buffer_store": 2940
       },
       "stack_blocks": {
-        "0": 120,
-        "256": 120,
-        "576": 120,
-        "832": 120,
-        "1088": 158,
-        "1152": 1630,
-        "1216": 400,
-        "1280": 960,
-        "1344": 960,
-        "1408": 960,
-        "1472": 2,
-        "1536": 8,
-        "1600": 16,
-        "1664": 68,
-        "1728": 141,
-        "1792": 40,
-        "1856": 320,
-        "1984": 1,
-        "2048": 8,
-        "2112": 4
+        "9223372036854772992": 120,
+        "9223372036854773248": 120,
+        "9223372036854773568": 120,
+        "9223372036854773824": 120,
+        "9223372036854774080": 158,
+        "9223372036854774144": 1630,
+        "9223372036854774208": 400,
+        "9223372036854774272": 960,
+        "9223372036854774336": 960,
+        "9223372036854774400": 960,
+        "9223372036854774464": 2,
+        "9223372036854774528": 8,
+        "9223372036854774592": 16,
+        "9223372036854774656": 68,
+        "9223372036854774720": 141,
+        "9223372036854774784": 40,
+        "9223372036854774848": 320,
+        "9223372036854774976": 1,
+        "9223372036854775040": 8,
+        "9223372036854775104": 4
       },
       "tile_buffer_count": 6,
       "kernel_frame_bytes": 1664,
@@ -1900,7 +1900,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/five-tokens/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.015,
+          "seconds": 0.011,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/five-tokens/logs/01_link.log"
         },
         {
@@ -1928,7 +1928,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/five-tokens/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.486,
+          "seconds": 0.462,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/five-tokens/run.log"
         }
       ],
@@ -2078,6 +2078,7 @@
         "mss.1r": 320,
         "msettyp": 400
       },
+      "kernel_static_instructions": 267,
       "classes": {
         "ame_ownership": 2,
         "control": 7131,
@@ -2098,9 +2099,8 @@
       },
       "functions": {
         "pre_split_mixes": 43688,
-        "expf": 11792,
-        "_mlir_ciface_pre_split_mixes": 128,
-        ".L0": 112
+        "expf": 11904,
+        "_mlir_ciface_pre_split_mixes": 128
       },
       "function_misaligned": {
         "_mlir_ciface_pre_split_mixes": 15,
@@ -2116,26 +2116,26 @@
         "tile_buffer_store": 3920
       },
       "stack_blocks": {
-        "0": 160,
-        "256": 160,
-        "576": 160,
-        "832": 160,
-        "1088": 209,
-        "1152": 2233,
-        "1216": 560,
-        "1280": 1280,
-        "1344": 1280,
-        "1408": 1280,
-        "1472": 2,
-        "1536": 8,
-        "1600": 16,
-        "1664": 88,
-        "1728": 197,
-        "1792": 56,
-        "1856": 448,
-        "1984": 1,
-        "2048": 8,
-        "2112": 4
+        "9223372036854772992": 160,
+        "9223372036854773248": 160,
+        "9223372036854773568": 160,
+        "9223372036854773824": 160,
+        "9223372036854774080": 209,
+        "9223372036854774144": 2233,
+        "9223372036854774208": 560,
+        "9223372036854774272": 1280,
+        "9223372036854774336": 1280,
+        "9223372036854774400": 1280,
+        "9223372036854774464": 2,
+        "9223372036854774528": 8,
+        "9223372036854774592": 16,
+        "9223372036854774656": 88,
+        "9223372036854774720": 197,
+        "9223372036854774784": 56,
+        "9223372036854774848": 448,
+        "9223372036854774976": 1,
+        "9223372036854775040": 8,
+        "9223372036854775104": 4
       },
       "tile_buffer_count": 6,
       "kernel_frame_bytes": 1664,
@@ -2243,7 +2243,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/seven-tokens/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.032,
+          "seconds": 0.029,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/seven-tokens/logs/00_driver.log"
         },
         {
@@ -2264,7 +2264,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/seven-tokens/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.012,
+          "seconds": 0.011,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/seven-tokens/logs/01_link.log"
         },
         {
@@ -2292,7 +2292,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/seven-tokens/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.566,
+          "seconds": 0.548,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/seven-tokens/run.log"
         }
       ],
@@ -2442,6 +2442,7 @@
         "mss.1r": 320,
         "msettyp": 400
       },
+      "kernel_static_instructions": 267,
       "classes": {
         "ame_ownership": 2,
         "control": 7575,
@@ -2465,9 +2466,8 @@
       },
       "functions": {
         "pre_split_mixes": 45553,
-        "expf": 13507,
-        "_mlir_ciface_pre_split_mixes": 128,
-        ".L0": 128
+        "expf": 13635,
+        "_mlir_ciface_pre_split_mixes": 128
       },
       "function_misaligned": {
         "_mlir_ciface_pre_split_mixes": 9,
@@ -2483,26 +2483,26 @@
         "tile_buffer_store": 3920
       },
       "stack_blocks": {
-        "0": 160,
-        "256": 160,
-        "576": 160,
-        "832": 160,
-        "1088": 209,
-        "1152": 2413,
-        "1216": 640,
-        "1280": 1280,
-        "1344": 1280,
-        "1408": 1280,
-        "1472": 2,
-        "1536": 8,
-        "1600": 16,
-        "1664": 88,
-        "1728": 225,
-        "1792": 64,
-        "1856": 512,
-        "1984": 1,
-        "2048": 8,
-        "2112": 4
+        "9223372036854772992": 160,
+        "9223372036854773248": 160,
+        "9223372036854773568": 160,
+        "9223372036854773824": 160,
+        "9223372036854774080": 209,
+        "9223372036854774144": 2413,
+        "9223372036854774208": 640,
+        "9223372036854774272": 1280,
+        "9223372036854774336": 1280,
+        "9223372036854774400": 1280,
+        "9223372036854774464": 2,
+        "9223372036854774528": 8,
+        "9223372036854774592": 16,
+        "9223372036854774656": 88,
+        "9223372036854774720": 225,
+        "9223372036854774784": 64,
+        "9223372036854774848": 512,
+        "9223372036854774976": 1,
+        "9223372036854775040": 8,
+        "9223372036854775104": 4
       },
       "tile_buffer_count": 6,
       "kernel_frame_bytes": 1664,
@@ -2631,7 +2631,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/eight-tokens-full-b8/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.012,
+          "seconds": 0.013,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/eight-tokens-full-b8/logs/01_link.log"
         },
         {
@@ -2643,7 +2643,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/eight-tokens-full-b8/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.004,
+          "seconds": 0.005,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/eight-tokens-full-b8/pre_split_mixes.dis"
         },
         {
@@ -2659,7 +2659,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/eight-tokens-full-b8/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.613,
+          "seconds": 0.568,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/eight-tokens-full-b8/run.log"
         }
       ],
@@ -2809,6 +2809,7 @@
         "mss.1r": 400,
         "msettyp": 500
       },
+      "kernel_static_instructions": 267,
       "classes": {
         "ame_ownership": 2,
         "control": 9023,
@@ -2829,8 +2830,7 @@
       },
       "functions": {
         "pre_split_mixes": 55059,
-        "expf": 15192,
-        ".L0": 144,
+        "expf": 15336,
         "_mlir_ciface_pre_split_mixes": 128
       },
       "function_misaligned": {
@@ -2847,26 +2847,26 @@
         "tile_buffer_store": 4900
       },
       "stack_blocks": {
-        "0": 200,
-        "256": 200,
-        "576": 200,
-        "832": 200,
-        "1088": 260,
-        "1152": 2836,
-        "1216": 720,
-        "1280": 1600,
-        "1344": 1600,
-        "1408": 1600,
-        "1472": 2,
-        "1536": 8,
-        "1600": 16,
-        "1664": 108,
-        "1728": 253,
-        "1792": 72,
-        "1856": 576,
-        "1984": 1,
-        "2048": 8,
-        "2112": 4
+        "9223372036854772992": 200,
+        "9223372036854773248": 200,
+        "9223372036854773568": 200,
+        "9223372036854773824": 200,
+        "9223372036854774080": 260,
+        "9223372036854774144": 2836,
+        "9223372036854774208": 720,
+        "9223372036854774272": 1600,
+        "9223372036854774336": 1600,
+        "9223372036854774400": 1600,
+        "9223372036854774464": 2,
+        "9223372036854774528": 8,
+        "9223372036854774592": 16,
+        "9223372036854774656": 108,
+        "9223372036854774720": 253,
+        "9223372036854774784": 72,
+        "9223372036854774848": 576,
+        "9223372036854774976": 1,
+        "9223372036854775040": 8,
+        "9223372036854775104": 4
       },
       "tile_buffer_count": 6,
       "kernel_frame_bytes": 1664,
@@ -2974,7 +2974,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/nine-tokens-tail-b8/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.033,
+          "seconds": 0.03,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/nine-tokens-tail-b8/logs/00_driver.log"
         },
         {
@@ -2995,7 +2995,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/nine-tokens-tail-b8/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.019,
+          "seconds": 0.012,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/nine-tokens-tail-b8/logs/01_link.log"
         },
         {
@@ -3023,7 +3023,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/nine-tokens-tail-b8/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.637,
+          "seconds": 0.634,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/nine-tokens-tail-b8/run.log"
         }
       ],
@@ -3173,6 +3173,7 @@
         "mss.1r": 480,
         "msettyp": 600
       },
+      "kernel_static_instructions": 267,
       "classes": {
         "ame_ownership": 2,
         "control": 10915,
@@ -3193,8 +3194,7 @@
       },
       "functions": {
         "pre_split_mixes": 66430,
-        "expf": 18589,
-        ".L0": 176,
+        "expf": 18765,
         "_mlir_ciface_pre_split_mixes": 128
       },
       "function_misaligned": {
@@ -3211,26 +3211,26 @@
         "tile_buffer_store": 5880
       },
       "stack_blocks": {
-        "0": 240,
-        "256": 240,
-        "576": 240,
-        "832": 240,
-        "1088": 311,
-        "1152": 3439,
-        "1216": 880,
-        "1280": 1920,
-        "1344": 1920,
-        "1408": 1920,
-        "1472": 2,
-        "1536": 8,
-        "1600": 16,
-        "1664": 128,
-        "1728": 309,
-        "1792": 88,
-        "1856": 704,
-        "1984": 1,
-        "2048": 8,
-        "2112": 4
+        "9223372036854772992": 240,
+        "9223372036854773248": 240,
+        "9223372036854773568": 240,
+        "9223372036854773824": 240,
+        "9223372036854774080": 311,
+        "9223372036854774144": 3439,
+        "9223372036854774208": 880,
+        "9223372036854774272": 1920,
+        "9223372036854774336": 1920,
+        "9223372036854774400": 1920,
+        "9223372036854774464": 2,
+        "9223372036854774528": 8,
+        "9223372036854774592": 16,
+        "9223372036854774656": 128,
+        "9223372036854774720": 309,
+        "9223372036854774784": 88,
+        "9223372036854774848": 704,
+        "9223372036854774976": 1,
+        "9223372036854775040": 8,
+        "9223372036854775104": 4
       },
       "tile_buffer_count": 6,
       "kernel_frame_bytes": 1664,
@@ -3338,7 +3338,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/eleven-tokens-tail-b8/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.028,
+          "seconds": 0.029,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/eleven-tokens-tail-b8/logs/00_driver.log"
         },
         {
@@ -3359,7 +3359,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/eleven-tokens-tail-b8/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.01,
+          "seconds": 0.012,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/eleven-tokens-tail-b8/logs/01_link.log"
         },
         {
@@ -3387,7 +3387,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/eleven-tokens-tail-b8/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.67,
+          "seconds": 0.7,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/eleven-tokens-tail-b8/run.log"
         }
       ],
@@ -3537,6 +3537,7 @@
         "mss.1r": 560,
         "msettyp": 700
       },
+      "kernel_static_instructions": 267,
       "classes": {
         "ame_ownership": 2,
         "control": 12807,
@@ -3557,8 +3558,7 @@
       },
       "functions": {
         "pre_split_mixes": 77801,
-        "expf": 21917,
-        ".L0": 208,
+        "expf": 22125,
         "_mlir_ciface_pre_split_mixes": 128
       },
       "function_misaligned": {
@@ -3575,26 +3575,26 @@
         "tile_buffer_store": 6860
       },
       "stack_blocks": {
-        "0": 280,
-        "256": 280,
-        "576": 280,
-        "832": 280,
-        "1088": 362,
-        "1152": 4042,
-        "1216": 1040,
-        "1280": 2240,
-        "1344": 2240,
-        "1408": 2240,
-        "1472": 2,
-        "1536": 8,
-        "1600": 16,
-        "1664": 148,
-        "1728": 365,
-        "1792": 104,
-        "1856": 832,
-        "1984": 1,
-        "2048": 8,
-        "2112": 4
+        "9223372036854772992": 280,
+        "9223372036854773248": 280,
+        "9223372036854773568": 280,
+        "9223372036854773824": 280,
+        "9223372036854774080": 362,
+        "9223372036854774144": 4042,
+        "9223372036854774208": 1040,
+        "9223372036854774272": 2240,
+        "9223372036854774336": 2240,
+        "9223372036854774400": 2240,
+        "9223372036854774464": 2,
+        "9223372036854774528": 8,
+        "9223372036854774592": 16,
+        "9223372036854774656": 148,
+        "9223372036854774720": 365,
+        "9223372036854774784": 104,
+        "9223372036854774848": 832,
+        "9223372036854774976": 1,
+        "9223372036854775040": 8,
+        "9223372036854775104": 4
       },
       "tile_buffer_count": 6,
       "kernel_frame_bytes": 1664,
@@ -3702,7 +3702,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/thirteen-tokens-quadrant/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.028,
+          "seconds": 0.03,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/thirteen-tokens-quadrant/logs/00_driver.log"
         },
         {
@@ -3751,7 +3751,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/thirteen-tokens-quadrant/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.779,
+          "seconds": 0.778,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/thirteen-tokens-quadrant/run.log"
         }
       ],
@@ -3901,6 +3901,7 @@
         "mss.1r": 560,
         "msettyp": 700
       },
+      "kernel_static_instructions": 267,
       "classes": {
         "ame_ownership": 2,
         "control": 13251,
@@ -3921,8 +3922,7 @@
       },
       "functions": {
         "pre_split_mixes": 79666,
-        "expf": 23632,
-        ".L0": 224,
+        "expf": 23856,
         "_mlir_ciface_pre_split_mixes": 128
       },
       "function_misaligned": {
@@ -3939,26 +3939,26 @@
         "tile_buffer_store": 6860
       },
       "stack_blocks": {
-        "0": 280,
-        "256": 280,
-        "576": 280,
-        "832": 280,
-        "1088": 362,
-        "1152": 4222,
-        "1216": 1120,
-        "1280": 2240,
-        "1344": 2240,
-        "1408": 2240,
-        "1472": 2,
-        "1536": 8,
-        "1600": 16,
-        "1664": 148,
-        "1728": 393,
-        "1792": 112,
-        "1856": 896,
-        "1984": 1,
-        "2048": 8,
-        "2112": 4
+        "9223372036854772992": 280,
+        "9223372036854773248": 280,
+        "9223372036854773568": 280,
+        "9223372036854773824": 280,
+        "9223372036854774080": 362,
+        "9223372036854774144": 4222,
+        "9223372036854774208": 1120,
+        "9223372036854774272": 2240,
+        "9223372036854774336": 2240,
+        "9223372036854774400": 2240,
+        "9223372036854774464": 2,
+        "9223372036854774528": 8,
+        "9223372036854774592": 16,
+        "9223372036854774656": 148,
+        "9223372036854774720": 393,
+        "9223372036854774784": 112,
+        "9223372036854774848": 896,
+        "9223372036854774976": 1,
+        "9223372036854775040": 8,
+        "9223372036854775104": 4
       },
       "tile_buffer_count": 6,
       "kernel_frame_bytes": 1664,
@@ -4066,7 +4066,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/fourteen-tokens-tail-b4/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.027,
+          "seconds": 0.029,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/fourteen-tokens-tail-b4/logs/00_driver.log"
         },
         {
@@ -4087,7 +4087,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/fourteen-tokens-tail-b4/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.016,
+          "seconds": 0.01,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/fourteen-tokens-tail-b4/logs/01_link.log"
         },
         {
@@ -4115,7 +4115,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/fourteen-tokens-tail-b4/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.816,
+          "seconds": 0.812,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/fourteen-tokens-tail-b4/run.log"
         }
       ],
@@ -4265,6 +4265,7 @@
         "mss.1r": 640,
         "msettyp": 800
       },
+      "kernel_static_instructions": 267,
       "classes": {
         "ame_ownership": 2,
         "control": 15143,
@@ -4285,8 +4286,7 @@
       },
       "functions": {
         "pre_split_mixes": 91037,
-        "expf": 26951,
-        ".L0": 256,
+        "expf": 27207,
         "_mlir_ciface_pre_split_mixes": 128
       },
       "function_misaligned": {
@@ -4303,26 +4303,26 @@
         "tile_buffer_store": 7840
       },
       "stack_blocks": {
-        "0": 320,
-        "256": 320,
-        "576": 320,
-        "832": 320,
-        "1088": 413,
-        "1152": 4825,
-        "1216": 1280,
-        "1280": 2560,
-        "1344": 2560,
-        "1408": 2560,
-        "1472": 2,
-        "1536": 12,
-        "1600": 16,
-        "1664": 485,
-        "1728": 128,
-        "1792": 128,
-        "1856": 1024,
-        "1984": 3,
-        "2048": 8,
-        "2112": 2
+        "9223372036854772992": 320,
+        "9223372036854773248": 320,
+        "9223372036854773568": 320,
+        "9223372036854773824": 320,
+        "9223372036854774080": 413,
+        "9223372036854774144": 4825,
+        "9223372036854774208": 1280,
+        "9223372036854774272": 2560,
+        "9223372036854774336": 2560,
+        "9223372036854774400": 2560,
+        "9223372036854774464": 2,
+        "9223372036854774528": 12,
+        "9223372036854774592": 16,
+        "9223372036854774656": 485,
+        "9223372036854774720": 128,
+        "9223372036854774784": 128,
+        "9223372036854774848": 1024,
+        "9223372036854774976": 3,
+        "9223372036854775040": 8,
+        "9223372036854775104": 2
       },
       "tile_buffer_count": 6,
       "kernel_frame_bytes": 1664,
@@ -4430,7 +4430,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/sixteen-tokens-multi-full/driver.o"
           ],
           "exit_code": 0,
-          "seconds": 0.029,
+          "seconds": 0.028,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/sixteen-tokens-multi-full/logs/00_driver.log"
         },
         {
@@ -4451,7 +4451,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/sixteen-tokens-multi-full/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.011,
+          "seconds": 0.014,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/sixteen-tokens-multi-full/logs/01_link.log"
         },
         {
@@ -4463,7 +4463,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/sixteen-tokens-multi-full/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.004,
+          "seconds": 0.003,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/sixteen-tokens-multi-full/pre_split_mixes.dis"
         },
         {
@@ -4479,7 +4479,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/sixteen-tokens-multi-full/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 0.909,
+          "seconds": 0.924,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/sixteen-tokens-multi-full/run.log"
         }
       ],
@@ -4629,6 +4629,7 @@
         "mss.1r": 720,
         "msettyp": 900
       },
+      "kernel_static_instructions": 267,
       "classes": {
         "ame_ownership": 2,
         "control": 16591,
@@ -4649,8 +4650,7 @@
       },
       "functions": {
         "pre_split_mixes": 100543,
-        "expf": 28681,
-        ".L0": 272,
+        "expf": 28953,
         "_mlir_ciface_pre_split_mixes": 128
       },
       "function_misaligned": {
@@ -4667,26 +4667,26 @@
         "tile_buffer_store": 8820
       },
       "stack_blocks": {
-        "0": 360,
-        "256": 360,
-        "576": 360,
-        "832": 360,
-        "1088": 464,
-        "1152": 5248,
-        "1216": 1360,
-        "1280": 2880,
-        "1344": 2880,
-        "1408": 2880,
-        "1472": 2,
-        "1536": 12,
-        "1600": 16,
-        "1664": 525,
-        "1728": 136,
-        "1792": 136,
-        "1856": 1088,
-        "1984": 3,
-        "2048": 8,
-        "2112": 2
+        "9223372036854772992": 360,
+        "9223372036854773248": 360,
+        "9223372036854773568": 360,
+        "9223372036854773824": 360,
+        "9223372036854774080": 464,
+        "9223372036854774144": 5248,
+        "9223372036854774208": 1360,
+        "9223372036854774272": 2880,
+        "9223372036854774336": 2880,
+        "9223372036854774400": 2880,
+        "9223372036854774464": 2,
+        "9223372036854774528": 12,
+        "9223372036854774592": 16,
+        "9223372036854774656": 525,
+        "9223372036854774720": 136,
+        "9223372036854774784": 136,
+        "9223372036854774848": 1088,
+        "9223372036854774976": 3,
+        "9223372036854775040": 8,
+        "9223372036854775104": 2
       },
       "tile_buffer_count": 6,
       "kernel_frame_bytes": 1664,
@@ -4843,7 +4843,7 @@
             "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/seventeen-tokens-multi-tail/pre_split_mixes.elf"
           ],
           "exit_code": 0,
-          "seconds": 1.024,
+          "seconds": 0.943,
           "log": "/home/wangxinru/ame-ako-public.xpeRNH/experiments/mhc_mult_token_block/runs/pre_split_mixes/m8/b2/seventeen-tokens-multi-tail/run.log"
         }
       ],

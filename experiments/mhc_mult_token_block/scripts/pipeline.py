@@ -28,7 +28,9 @@ LOADS = {"lw", "ld", "flw", "fld", "lb", "lbu", "lh", "lhu", "lwu",
 STORES = {"sw", "sd", "fsw", "fsd", "sb", "sh", "c_sw", "c_sd", "c_swsp", "c_sdsp", "c_fswsp", "c_fsdsp"}
 CONTROL = {"beq", "bne", "blt", "bge", "bltu", "bgeu", "jal", "jalr", "j", "c_j", "c_jr", "c_jal", "c_jalr",
            "c_beqz", "c_bnez", "c_bltz", "c_bgez", "auipc"}
-SP_WRITES = {"addi", "add", "c_addi16sp", "c_addi4spni"}
+# 结果可能是地址的整数指令。用来识别 sp 的变化和算子栈帧里 64 字节对齐的 tile 缓冲区地址。
+INT_OPS = {"addi", "add", "andi", "ori", "xori", "sub", "slli", "srli", "srai", "lui", "auipc",
+           "c_addi", "c_add", "c_andi", "c_and", "c_or", "c_mv", "c_li", "c_slli", "c_addi16sp", "c_addi4spni"}
 
 
 def is_memory(mnemonic):
@@ -166,6 +168,32 @@ def sim_report(run_dir):
     return json.loads(path.read_text()) if path.is_file() else None
 
 
+def function_map(run):
+    """整份反汇编里的函数起始地址，用来把 .L 开头的局部标号归到所在的函数。"""
+    starts = []
+    for path in sorted(run.glob("*.dis")):
+        if path.name == "kernel.dis":
+            continue
+        for line in path.open():
+            match = re.match(r"^([0-9a-f]+) <(.+)>:$", line)
+            if match:
+                starts.append((int(match[1], 16), match[2]))
+    return sorted(starts)
+
+
+def owner_of(symbol, address, starts):
+    name = symbol.split("+")[0]
+    if not name.startswith("."):
+        return name
+    current = name
+    for base, candidate in starts:
+        if base <= address:
+            current = candidate
+        else:
+            break
+    return current
+
+
 def measure(run_dir, kernel):
     """C wrapper 入口到返回 main 后第一条指令的 ticks，以及区间内的指令构成。
 
@@ -174,8 +202,8 @@ def measure(run_dir, kernel):
     roi_instructions 是这一段的指令数，misaligned_fetches 是其中的跨界取指数，所以
     kernel_ticks = 1000 × (roi_instructions + misaligned_fetches)。
 
-    访存按地址分成三类：64 字节对齐的 tile 缓冲区、栈上的其它位置（spill 和保存的寄存器）、
-    静态数据（驱动的输入和输出数组）。
+    访存按地址分成三类：tile 缓冲区（算子栈帧内 64 字节对齐的 64 字节块，地址由某条整数指令算出）、
+    栈上的其它位置（spill、保存的寄存器、包装函数的栈帧）、静态数据（驱动的输入和输出数组）。
     """
     run = Path(run_dir)
     addresses = {}
@@ -185,15 +213,17 @@ def measure(run_dir, kernel):
             addresses[int(match[1], 16)] = match[2]
     if not addresses:
         raise ValueError(f"{run}: empty kernel disassembly")
+    starts_map = function_map(run)
 
     entry = f"_mlir_ciface_{kernel}"
     starts, end, last_symbol = [], None, None
     dynamic, classes, functions = Counter(), Counter(), Counter()
     class_misaligned, function_misaligned, alignment = Counter(), Counter(), Counter()
     memory = Counter()          # (tile_buffer / stack_other / static, load / store)
-    stack_offsets = Counter()   # (相对最深处 sp 的 64 字节块号, load / store)
+    stack_blocks = Counter()    # (绝对地址的 64 字节块相对最深处 sp 的偏移, load / store)
     tile_bases = set()
-    sp = sp_min = None
+    sp = sp_min = None          # 整个区间里最深的 sp
+    frame_top = frame_bottom = None   # 算子函数自己的栈帧：入口处的 sp 和最深的 sp
     instructions = misaligned = 0
     with (run / "m5out/exec.log").open() as stream:
         for line in stream:
@@ -214,31 +244,36 @@ def measure(run_dir, kernel):
                 continue
             last_symbol = symbol
             instructions += 1
-            if address in addresses:
-                dynamic[addresses[address]] += 1
-                if not match[4].startswith("c_"):
-                    # 算子自己代码里 4 字节指令的两种对齐，用来估计整体平移 2 字节后的 ticks。
-                    alignment["at2" if address % 4 == 2 else "at0"] += 1
-            skewed = address % 4 == 2 and not match[4].startswith("c_")
+            four_byte = not match[4].startswith("c_")
+            skewed = address % 4 == 2 and four_byte
             # 入口指令自身的取指时间在区间开始之前，不计入。
             misaligned += skewed and symbol != entry
             mnemonic, _, operands = match[4].partition(" ")
             kind = classify(mnemonic)
             classes[kind] += 1
             class_misaligned[kind] += skewed
-            name = symbol.split("+")[0]
-            functions[name] += 1
-            function_misaligned[name] += skewed
+            owner = owner_of(symbol, address, starts_map)
+            functions[owner] += 1
+            function_misaligned[owner] += skewed
+            if address in addresses:
+                dynamic[addresses[address]] += 1
+                # 算子自己代码里 4 字节指令的两种对齐，用来估计整体平移 2 字节后的 ticks。
+                if four_byte:
+                    alignment["at2" if address % 4 == 2 else "at0"] += 1
             value = TRACE_VALUE.search(match[6])
             if value:
                 number = int(value[1], 16)
                 compact = operands.replace(" ", "")
-                if mnemonic in SP_WRITES and compact.startswith("sp,sp"):
+                if mnemonic in INT_OPS and compact.startswith("sp,sp"):
                     sp = number
                     sp_min = number if sp_min is None else min(sp_min, number)
-                elif (sp_min is not None and mnemonic in ("addi", "add", "c_addi4spni")
-                      and compact.split(",")[1:2] == ["sp"] and number % 64 == 0
-                      and sp_min <= number < sp_min + 4096):
+                    if owner == kernel:
+                        frame_bottom = number if frame_bottom is None else min(frame_bottom, number)
+                        if frame_top is None and mnemonic == "addi":
+                            frame_top = number - int(compact.split(",")[2], 0)
+                elif (owner == kernel and frame_top is not None and frame_bottom is not None
+                      and mnemonic in INT_OPS and number % 64 == 0
+                      and frame_bottom <= number and number + 64 <= frame_top):
                     tile_bases.add(number)
             access = is_memory(mnemonic)
             if access:
@@ -248,11 +283,8 @@ def measure(run_dir, kernel):
                 at = int(where[1], 16)
                 if sp_min is not None and at >= sp_min:
                     block = at - at % 64
-                    if block in tile_bases:
-                        memory[("tile_buffer", access)] += 1
-                    else:
-                        memory[("stack_other", access)] += 1
-                    stack_offsets[(block - (sp_min - sp_min % 64), access)] += 1
+                    memory[("tile_buffer" if block in tile_bases else "stack_other", access)] += 1
+                    stack_blocks[block] += 1
                 else:
                     memory[("static", access)] += 1
     if len(starts) != 1 or end is None:
@@ -261,9 +293,6 @@ def measure(run_dir, kernel):
     stats = (run / "m5out/stats.txt").read_text()
     sim_freq = int(re.search(r"(?m)^simFreq\s+(\d+)", stats)[1])
     ticks = end - starts[0]
-    blocks = Counter()
-    for (block, _), count in stack_offsets.items():
-        blocks[block] += count
     tile_ops = {op: count for op, count in sorted(dynamic.items())
                 if op.startswith(("mls.", "mss.", "mmul", "madd", "msub", "mrec", "mexp", "mreduce",
                                   "msettyp", "mgettyp", "ame."))}
@@ -276,12 +305,13 @@ def measure(run_dir, kernel):
         "kernel_ticks_shift2": ticks + 1000 * (alignment["at0"] - alignment["at2"]),
         "static_instructions": {op: sum(1 for m in addresses.values() if m == op) for op in ("mls.1r", "mss.1r", "msettyp")},
         "dynamic_instructions": {op: dynamic[op] for op in ("mls.1r", "mss.1r", "msettyp")},
+        "kernel_static_instructions": len(addresses),
         "classes": dict(sorted(classes.items())),
         "class_misaligned": {k: v for k, v in sorted(class_misaligned.items()) if v},
         "functions": dict(functions.most_common()),
         "function_misaligned": {k: v for k, v in sorted(function_misaligned.items()) if v},
         "memory": {f"{place}_{access}": count for (place, access), count in sorted(memory.items())},
-        "stack_blocks": {str(block): blocks[block] for block in sorted(blocks)},
+        "stack_blocks": {str(block): stack_blocks[block] for block in sorted(stack_blocks)},
         "tile_buffer_count": len(tile_bases),
         "kernel_frame_bytes": frame_size(run / "kernel.dis"),
         "kernel_mnemonics": dict(sorted(dynamic.items())),
