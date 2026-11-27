@@ -1,0 +1,26 @@
+--- operators/pre_big_fuse/m8/candidates/pre_big_fuse.m8.b4.mlir
++++ mutation/big_fuse-m8-b4-drop-tail.mlir
+@@ -1,3 +1,4 @@
++// 【负对照：故意写错的实现，不参与排名】pre_big_fuse M=8 B=4：只处理完整的块，漏写尾块。
+ // 本轮实验的 M=8 B=4 候选，由 AKO4ALL 从本组的 B=1 基线派生。
+ // 父版本：m8/baseline/pre_big_fuse.m8.b1.mlir（本组 B=1 基线）。
+ // 只改 token 分块及其行映射、尾块控制：每块最多 4 个 token，最后一块可能只剩 1、2 或 3 个。
+@@ -73,6 +74,9 @@
+     %quiet = arith.constant 64 : i16
+     %splits = memref.dim %mul, %c0 : memref<?x?x80xf32>
+     %tokens = memref.dim %mul, %c1 : memref<?x?x80xf32>
++    // 错误：只处理完整的块，漏写尾块。
++    %full_count = arith.divui %tokens, %block : index
++    %full = arith.muli %full_count, %block : index
+     %hidden = memref.dim %residual, %c2 : memref<?x8x?xi16>
+     // RMS 分母是 mhc_mult × hidden = 8H。
+     %rms_count = arith.muli %hidden, %c8 : index
+@@ -113,7 +117,7 @@
+     %owned = arith.cmpi ne, %bit, %zero64 : i64
+     %status = scf.if %owned -> (i32) {
+       // 每块最多处理 %block 个 token，最后一块可能不满。
+-      scf.for %start = %c0 to %tokens step %block {
++      scf.for %start = %c0 to %full step %block {
+         %left = arith.subi %tokens, %start : index
+         %valid = arith.minui %left, %block : index
+         // ---- 块体开始（B=8 候选的子块体与这一段相同）----

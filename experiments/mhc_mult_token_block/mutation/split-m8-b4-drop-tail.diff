@@ -1,0 +1,26 @@
+--- operators/pre_split_mixes/m8/candidates/pre_split_mixes.m8.b4.mlir
++++ mutation/split-m8-b4-drop-tail.mlir
+@@ -1,3 +1,4 @@
++// 【负对照：故意写错的实现，不参与排名】pre_split_mixes M=8 B=4：只处理完整的块，漏写尾块。
+ // 本轮实验的 M=8 B=4 候选，由 AKO4ALL 用 scripts/derive_blocks.py 从本组的 B=1 基线派生。
+ // 父版本：m8/baseline/pre_split_mixes.m8.b1.mlir（本组 B=1 基线）。
+ // 只改 token 分块及其尾块控制：每块最多 4 个 token，最后一块可能只剩 1、2 或 3 个。
+@@ -45,6 +46,9 @@
+     %desc = arith.constant 540016928 : i64
+     // 从输入 memref 的第 0 维读取运行时 token 数。
+     %n = memref.dim %x, %c0 : memref<?x80xf32>
++    // 错误：只处理完整的块，漏写尾块。
++    %full_count = arith.divui %n, %block : index
++    %full = arith.muli %full_count, %block : index
+ 
+     // 四块 64 字节对齐的栈暂存区，分别存输入、广播后的 scale、bias 和乘加结果。
+     // 缓冲区在 tile 循环外分配，供各轮复用。
+@@ -73,7 +77,7 @@
+     %status = scf.if %owned -> (i32) {
+       // 每次处理最多 %block 个 token：tile 的第 r 行是块内第 r 个 token。
+       // 超出 valid 的行填零，不读输入也不写输出。
+-      scf.for %start = %c0 to %n step %block {
++      scf.for %start = %c0 to %full step %block {
+         %left = arith.subi %n, %start : index
+         %valid = arith.minui %left, %block : index
+         // ---- 块体开始（B=8 候选的子块体与这一段相同）----
